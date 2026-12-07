@@ -259,7 +259,7 @@ function details(e){
   const rows = [];
   rows.push(['Cost', e.cost ? esc(e.cost) : '<span class="gap">Not posted</span>']);
   const find = (e.address || e.venue || e.lat) ? ` <a class="inl" href="${parkingUrl(e)}" target="_blank" rel="noopener">Find parking nearby</a>` : '';
-  if (e.parking) rows.push(['Parking', esc(e.parking) + find]);
+  if (e.parking) rows.push(['Parking', esc(e.parking) + (e.parkingSure === 'low' ? ' <span class="gap">(not confirmed)</span>' : '') + (e.parkingSrc ? ` <a class="inl src" href="${esc(e.parkingSrc)}" target="_blank" rel="noopener">Source</a>` : '') + find]);
   else if (e.parkingNote) rows.push(['Parking', `<span class="note">${esc(e.parkingNote)}</span>${find}`]);
   else rows.push(['Parking', '<span class="gap">Not posted.</span>' + find]);
   const fd = e.food === 'Mentioned' && e.drinks === 'Mentioned' ? 'food and drinks mentioned in the post' : [e.food && ('food ' + lv(e.food)), e.drinks && ('drinks ' + lv(e.drinks))].filter(Boolean).join(', ');

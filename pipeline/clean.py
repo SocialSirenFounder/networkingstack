@@ -279,6 +279,26 @@ def add_history(events):
             e['lastTime'] = {'date': last['date'], 'n': last['n']}
 
 
+# ---------- researched parking per venue (data/parking.json)
+def add_parking(events):
+    pp = Path(OUT).parent / 'parking.json'
+    if not pp.exists():
+        return
+    rows = {r['key']: r for r in json.loads(pp.read_text())}
+    for e in events:
+        k = re.sub(r'\s+', ' ', (e['address'] or e['venue'] or '').lower().strip())
+        r = rows.get(k)
+        if not r or not r.get('parking'):
+            continue
+        note = r['parking'].strip().rstrip('.')
+        cost = (r.get('cost') or '').strip()
+        if cost and cost.lower() not in note.lower():
+            note += ' (' + cost + ')'
+        e['parking'] = note
+        e['parkingSrc'] = r.get('source')
+        e['parkingSure'] = r.get('confidence')
+
+
 def main():
     coll, raw_by_day = load_collector()
     ig = load_ig()
@@ -437,6 +457,7 @@ def main():
             ev['repeats'] = 'also on other days'
     events = sort_happy_hours(events)
     add_history(events)
+    add_parking(events)
     events.sort(key=lambda e: e['start'])
     stats = {}
     for d, n in raw_by_day.items():
