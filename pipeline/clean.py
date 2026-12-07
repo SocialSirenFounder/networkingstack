@@ -78,6 +78,9 @@ def words(t):
     return {w for w in norm(t).split() if len(w) > 2 and w not in stop}
 
 
+GENERIC = {'the','bar','grill','restaurant','brewing','brewery','cafe','lounge','pub','atlanta','roswell','alpharetta','halcyon','street','co','and','at','of','inside','studio','studios','kitchen','tavern','taproom','house','peachtree','city','station','atlantic','road','rd','ave','st','nw','ne','sw','se','crabapple','buckhead','midtown','decatur','marietta','sandy','springs','duluth','dunwoody','canton','milton','ga','georgia'}
+
+
 def similar(a, b):
     wa, wb = words(a), words(b)
     if wa and wb and len(wa & wb) / min(len(wa), len(wb)) >= 0.5:
@@ -318,9 +321,11 @@ def main():
             if ev['start'][:10] != r['date']:
                 continue
             same_time = st is None or abs((datetime.fromisoformat(ev['start']) - st).total_seconds()) <= 1800
-            vw = words(r['venue'])
-            same_place = vw and vw & words(ev['venue'] + ' ' + ev['address'])
-            if same_time and (same_place or similar(r['title'], ev['title'])) and (same_place or st is not None):
+            vw = words(r['venue']) - GENERIC
+            same_place = bool(vw and vw & (words(ev['venue'] + ' ' + ev['address']) - GENERIC))
+            strong = SequenceMatcher(None, norm(r['title']), norm(ev['title'])).ratio() > 0.85
+            # with a venue on both sides, the place must agree; with no venue, only a near-identical title counts
+            if same_time and ((same_place and (similar(r['title'], ev['title']) or st is not None)) or (not vw and strong and st is not None)):
                 match = ev
                 break
         src = {'platform': 'Instagram', 'url': r['post'], 'host': r['account']}
