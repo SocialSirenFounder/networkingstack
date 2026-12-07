@@ -1,0 +1,18 @@
+{
+  "_note": "Hand calls on listings the rules miss. Matched on title (regex, case-insensitive) and optionally host. action: drop | kind (+ specials).",
+  "rules": [
+    {"title": "^Cheers and Chips", "host": "Betty", "kind": "happyhour", "specials": ["Martini and bottomless fries"]},
+    {"title": "Taco Tuesday", "host": "Marquis", "kind": "happyhour", "specials": ["Taco Tuesday"]},
+    {"title": "Social Club: NeurIPS", "kind": "happyhour", "specials": ["10% off food stalls with a NeurIPS badge"]},
+    {"title": "Santa's Cocktail Club", "kind": "happyhour", "specials": ["Holiday pop-up bar in the lobby"]},
+    {"title": "Networking on the Rocks", "host": "Taste the Flavor", "kind": "happyhour", "specials": ["Food and drink specials, 4 to 7 PM"]},
+    {"title": "^Football Night$", "host": "buckheadbrewing", "drop": true},
+    {"title": "^Ladies'? Night$", "host": "Chef Rob", "drop": true},
+    {"title": "Male Revue", "drop": true},
+    {"title": "Family Session", "host": "Cascade Skating", "drop": true},
+    {"title": "Holiday PJs: Games & Christmas Karaoke", "drop": true},
+    {"title": "BuyBlackFridays", "drop": true},
+    {"title": "Christmas with Coro Vocati", "drop": true},
+    {"title": "Book Club", "kind": "social"}
+  ]
+}

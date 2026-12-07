@@ -220,6 +220,16 @@ HH_GROUP_DESC = re.compile(r"network|panel|speaker|singles|dating|founders|vendo
 SPECIAL = re.compile(r"(?:\$\s?\d+(?:\.\d\d)?|\d+\s?¢)\s*(?:off\b|[a-z&' ]{0,18}?\b(?:margaritas?|margs?|drinks?|beers?|wells?|wings?|tacos?|appetizers?|apps?|shots?|cocktails?|wines?|drafts?|mimosas?|bites|lemon drops|mugs|tallboys|plates?|sliders?|food|menu)\b(?: plates?\b)?)|half[- ]off(?: [a-z]+)?|\d+\s?% off(?: [a-z]+)?|\bbogo\b|2[- ]for[- ]1|two for one|free (?:appetizers|apps|wings|food|shots?)", re.I)
 
 
+VENUE_PROMO = re.compile(r"cocktail club|martini|bottomless|taco tuesday|wing (?:night|wednesday)|ladies.? night|watch party|football night|game day|happy hour|drink specials", re.I)
+_VSTOP = {'the','and','atl','atlanta','restaurant','bar','lounge','kitchen','group','llc','inc','events','event','grill','cafe'}
+
+
+def venue_is_host(e):
+    """The place posting the event is the place it happens at: a venue promoting itself."""
+    tok = lambda x: {w for w in re.findall(r'[a-z0-9]+', (x or '').lower()) if len(w) > 2 and w not in _VSTOP}
+    return bool(tok((e.get('host') or '').replace('@', '')) & tok(e.get('venue')))
+
+
 def find_specials(text):
     out = []
     for m in SPECIAL.finditer(text or ''):
@@ -238,11 +248,14 @@ def find_specials(text):
 def sort_happy_hours(events):
     kept = []
     for e in events:
+        if e.get('_override'):
+            kept.append(e); continue
         text = ' '.join([e['title'], e.get('desc') or '', e.get('pfd') or ''])
         sp = find_specials(text)
         if sp:
             e['specials'] = sp
-        if HH_TITLE.search(e['title']):
+        promo = VENUE_PROMO.search(e['title'] + ' ' + (e.get('desc') or '')[:160]) and venue_is_host(e)
+        if HH_TITLE.search(e['title']) or promo:
             plats = {s['platform'] for s in e['sources']}
             venue_run = not (plats & {'Luma', 'Meetup', 'Partiful'}) and not e.get('going') \
                 and not HH_GROUP.search(e['title']) and not HH_GROUP_DESC.search((e.get('desc') or '')[:240])
@@ -297,6 +310,26 @@ def add_parking(events):
         e['parking'] = note
         e['parkingSrc'] = r.get('source')
         e['parkingSure'] = r.get('confidence')
+
+
+# ---------- hand calls (data/overrides.json)
+def apply_overrides(events):
+    op = Path(OUT).parent / 'overrides.json'
+    if not op.exists():
+        return events
+    rules = json.loads(op.read_text())['rules']
+    out = []
+    for e in events:
+        r = next((r for r in rules if re.search(r['title'], e['title'], re.I) and (not r.get('host') or re.search(r['host'], e.get('host') or '', re.I))), None)
+        if r and r.get('drop'):
+            continue
+        if r and r.get('kind'):
+            e['kind'] = r['kind']
+            e['_override'] = True
+            if r.get('specials'):
+                e['specials'] = r['specials']
+        out.append(e)
+    return out
 
 
 def main():
@@ -455,7 +488,10 @@ def main():
             ev['repeats'] = 'every day'
         elif n >= 2 and not ev['repeats']:
             ev['repeats'] = 'also on other days'
+    events = apply_overrides(events)
     events = sort_happy_hours(events)
+    for e in events:
+        e.pop('_override', None)
     add_history(events)
     add_parking(events)
     gp = Path(OUT).parent / 'geocache.json'
