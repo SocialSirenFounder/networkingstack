@@ -208,8 +208,7 @@ function renderList(){
   const fc = filterCount();
   const loc = state.sort === 'near' ? `<div class="loc">${ICON.pin}<span style="flex:1"><b style="font-weight:600">${here ? esc(here.label) : 'Where are you?'}</b><br><span style="color:var(--muted)">${here && here.live ? 'Updates as you move.' : 'Stays on this phone.'}</span></span><select id="spot" aria-label="Pick a spot"><option value="">Change</option><option value="__me">My location</option>${Object.keys(SPOTS).map(s=>`<option>${s}</option>`).join('')}</select></div>` : '';
   $('#app').innerHTML = `
-    <div class="top"><span class="brand">${LOGO}NetworkingStack</span><span class="city">Atlanta</span></div>
-    <div class="hero"><h1>${title}</h1></div>
+    <div class="top"><span class="brand">${LOGO}<span class="bt"><b>NetworkingStack</b><small>Atlanta</small></span></span></div>
     <div class="sticky">
     <div class="days" role="tablist">${visibleDays.map(d => { const c = openCount(d); return `<button class="day ${d===state.day?'on':''}" data-day="${d}" role="tab" aria-selected="${d===state.day}"><small>${d===today?'Today':wk(d)}</small><b class="num">${dnum(d)}</b></button>`; }).join('')}</div>
     <div class="controls">
@@ -466,7 +465,7 @@ function renderStack(){
   const when = e => `${e._d===today?'Today':e._d===tomorrow?'Tomorrow':wk(e._d)}${e.timeShown ? ' ' + tfull(e._s) : ''}`;
   const mini = (e, right='') => `<div class="mini"><a href="#/e/${e.id}"><span class="mt">${esc(e.title)}</span><span class="ms num">${when(e)}${e.venue ? ' · ' + esc(e.venue) : ''}</span></a>${right}</div>`;
   const empty = t => `<p class="emptyline">${t}</p>`;
-  let html = `<div class="top"><span class="brand">${LOGO}NetworkingStack</span><span class="city">Atlanta</span></div>
+  let html = `<div class="top"><span class="brand">${LOGO}<span class="bt"><b>NetworkingStack</b><small>Atlanta</small></span></span></div>
     <div class="hero"><h1>My stack</h1><span class="count">Rooms you’re going to, saving or watching.</span></div>`;
   html += `<div class="sec">Going</div>` + (g.length ? g.map(e => mini(e, `<button class="add sm on" data-ungo="${e.id}" aria-label="Not going">${ICON.check}</button>`)).join('') : empty('After you sign up somewhere, mark that you’re going and it lands here.'));
   html += `<div class="sec">Saved</div>` + (s.length ? s.map(e => mini(e, `<button class="add sm on" data-add="${e.id}" aria-label="Remove">${ICON.check}</button>`)).join('') : empty('Tap + on any room to save it.'));

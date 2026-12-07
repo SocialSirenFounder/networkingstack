@@ -158,6 +158,21 @@ for kw in ['networking', 'mixer', 'founders', 'startup', 'social', 'singles', 'h
     except Exception as e:
         log.append(f'luma q {kw}: {e}')
 
+# Luma calendars we follow by name (small clubs rarely show in Luma's popular feed)
+LUMA_CALENDARS = {
+    'cal-rizZFeN2iWF4RwB': 'Thursday Social Club (Beltline Social Club, @beltlinesocialclub)',
+}
+for cal_id, label in LUMA_CALENDARS.items():
+    try:
+        j = S.get('https://api.lu.ma/calendar/get-items', params={'calendar_api_id': cal_id, 'period': 'future', 'pagination_limit': 50}, timeout=30).json()
+        ents = j.get('entries') or []
+        for en in ents:
+            luma_add(en, 'luma:cal:' + cal_id)
+        log.append(f'luma calendar {label}: {len(ents)} ({j.get("message", "ok")})')
+    except Exception as e:
+        log.append(f'luma calendar {label}: {e}')
+    time.sleep(1)
+
 # ---------------- Meetup
 MU_KW = ['networking', 'business', 'mixer', 'singles', 'speed dating', 'startup', 'entrepreneurs', 'real estate', 'happy hour',
          'young professionals', 'trivia', 'social', 'women in business', 'game night', 'dance social', 'run club', 'professionals', 'founders']
