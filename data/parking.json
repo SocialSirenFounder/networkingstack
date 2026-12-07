@@ -1020,5 +1020,509 @@
 "cost": "Free",
 "source": "https://www.tagvenue.com/us/venues/atlanta/16144/mutation-brewing-company",
 "confidence": "medium"
+},
+{
+"key": "1100 crescent avenue northeast, atlanta, ga 30309",
+"parking": "Metered street parking on Crescent Ave, $2 an hour until 10pm, free after",
+"cost": "$2 an hour",
+"source": "https://en.parkopedia.com/parking/meter/1120_crescent_avenue_northeast/30309/atlanta/",
+"confidence": "medium"
+},
+{
+"key": "1197 peachtree street northeast #ste 517, atlanta, ga 30305",
+"parking": "Colony Square garage underneath, entrances off Peachtree, 14th and 15th",
+"cost": "$8 to $16",
+"source": "https://parkmobile.io/parking/locations/ga/atlanta-parking/destination/colony-square",
+"confidence": "medium"
+},
+{
+"key": "818 juniper street northeast, atlanta, ga 30308",
+"parking": "Public lot or the garage next door; some street parking on Juniper",
+"cost": null,
+"source": "https://www.opentable.com/r/sebastian-pintxos-bar-atlanta",
+"confidence": "medium"
+},
+{
+"key": "349 decatur street southeast #suite c, atlanta, ga 30312",
+"parking": "Free on-site lot, about 50 spaces, plus free street parking",
+"cost": "Free",
+"source": "https://www.tagvenue.com/us/venues/atlanta/68596/stars-cafe",
+"confidence": "medium"
+},
+{
+"key": "the lola, 621 north avenue ne d-100, atlanta, ga 30308, usa",
+"parking": "Paid lots nearby, closest on North Ave from about $9",
+"cost": "$9 to $14",
+"source": "https://spothero.com/destination/atlanta/621-north-avenue-northeast-parking",
+"confidence": "low"
+},
+{
+"key": "6317 roswell road northeast, sandy springs, ga 30328",
+"parking": "Free on-site parking",
+"cost": "Free",
+"source": "https://www.tagvenue.com/us/venues/atlanta/18747/hudson-grille-sandy-springs",
+"confidence": "medium"
+},
+{
+"key": "135 riverside parkway, austell, ga 30168",
+"parking": "Free self parking on site",
+"cost": "Free",
+"source": "https://discoveratlanta.com/meetings/partner/riverside-epicenter/",
+"confidence": "high"
+},
+{
+"key": "2520 piedmont road northeast, atlanta, ga 30324",
+"parking": "Paid parking at the building: about $20 self park, $40 valet",
+"cost": "$20 to $40",
+"source": "https://www.atly.com/location/VisionHookahLounge",
+"confidence": "medium"
+},
+{
+"key": "ceviche (roswell, canton street)",
+"parking": "Free City Hall lot on Hill St; Canton St kiosks free 2 hours before 6pm",
+"cost": "Free to $4",
+"source": "https://www.roswellgov.com/i-want-to/find/parking-near-downtown-roswell",
+"confidence": "medium"
+},
+{
+"key": "1085 buckhead crossing suite 140, woodstock, ga",
+"parking": "Public lot at the Buckhead Crossing shopping center",
+"cost": null,
+"source": "https://www.opentable.com/r/keegans-irish-pub-woodstock",
+"confidence": "medium"
+},
+{
+"key": "cherry street (halcyon)",
+"parking": "Free six-level Halcyon deck; premium paid spots on Halcyon Way",
+"cost": "Free",
+"source": "https://www.visithalcyon.com/parking/",
+"confidence": "high"
+},
+{
+"key": "cobb county civic center, larry bell recreational center, 548 south marietta pkwy se, marietta, ga 30060, usa",
+"parking": "Ample parking on site at the civic center",
+"cost": null,
+"source": "https://www.cobbcounty.org/node/11797",
+"confidence": "medium"
+},
+{
+"key": "1255 canton st, roswell, ga 30075, usa, roswell, ga",
+"parking": "Free City Hall lot on Hill St; Canton St kiosks free 2 hours before 6pm",
+"cost": "Free to $4",
+"source": "https://www.roswellgov.com/i-want-to/find/parking-near-downtown-roswell",
+"confidence": "high"
+},
+{
+"key": "biltmore innovation center, 817 w peachtree st nw, atlanta, ga 30308, usa",
+"parking": "Tech Square deck off Spring St, about a block away, $3 to $18",
+"cost": "$3 to $18",
+"source": "https://s1.commercialization.gatech.edu/about/location",
+"confidence": "medium"
+},
+{
+"key": "rock 'n' taco (roswell, canton street)",
+"parking": "Free City Hall lot on Hill St; Canton St kiosks free 2 hours before 6pm",
+"cost": "Free to $4",
+"source": "https://www.roswellgov.com/i-want-to/find/parking-near-downtown-roswell",
+"confidence": "medium"
+},
+{
+"key": "415 east paces ferry road northeast, atlanta, ga 30305",
+"parking": "Hotel valet in the covered garage, from about $26",
+"cost": "$26",
+"source": "https://spothero.com/facility/148596/415-e-paces-fry-rd-ne-parking",
+"confidence": "high"
+},
+{
+"key": "925 north point parkway #suite 130, alpharetta, ga 30022",
+"parking": "Free parking at the office building",
+"cost": "Free",
+"source": "https://techalpharetta.com/13089-2",
+"confidence": "medium"
+},
+{
+"key": "chops lobster bar, 70 w paces ferry rd nw, atlanta, ga 30305, usa",
+"parking": "Valet at the door, or Buckhead Village District Garage from $5, 7 min walk",
+"cost": "From $5",
+"source": "https://parkmobile.io/parking/locations/ga/atlanta-parking/destination/chops-lobster-bar",
+"confidence": "medium"
+},
+{
+"key": "101 auburn avenue northeast, atlanta, ga 30303",
+"parking": "No free parking; paid library lot (limited) and other paid lots nearby",
+"cost": "Paid, price not posted",
+"source": "https://www.fulcolibrary.org/auburn-avenue-research-library",
+"confidence": "high"
+},
+{
+"key": "delbar - inman park, 870 inman vlg pkwy ne apt 1, atlanta, ga 30307, usa",
+"parking": "No onsite parking; Inman Quarter Garage from $7, 4 min walk",
+"cost": "From $7",
+"source": "https://parkmobile.io/parking/locations/ga/atlanta-parking/destination/delbar-inman-park",
+"confidence": "medium"
+},
+{
+"key": "933 lee street southwest, atlanta, ga",
+"parking": "Free parking at the Lee + White complex lots, per reviews",
+"cost": "Free",
+"source": "https://wanderlog.com/place/details/1410552/wild-heaven-beer-west-end-brewery--gardens",
+"confidence": "medium"
+},
+{
+"key": "3035 peachtree road northeast #suite a209, atlanta, ga 30305",
+"parking": "Buckhead Village District Garage from $5; limited metered street parking",
+"cost": "$5",
+"source": "https://parkmobile.io/parking/locations/ga/atlanta-parking/destination/sauce-buckhead",
+"confidence": "medium"
+},
+{
+"key": "638 n highland ave, ne 30306, atlanta, co 30306",
+"parking": "Nearby parking only, and it fills up fast during events",
+"cost": null,
+"source": "https://www.atly.com/location/TheSupermarket",
+"confidence": "low"
+},
+{
+"key": "2391 peachtree road, atlanta, ga 30305",
+"parking": "Parking nearby, reportedly easy to find",
+"cost": null,
+"source": "https://www.atly.com/location/WhitehallTavern",
+"confidence": "low"
+},
+{
+"key": "789 ponce de leon avenue northeast #rooftop, atlanta, ga 30306",
+"parking": "Hotel valet is for hotel guests only; bar guests use street parking or rideshare",
+"cost": null,
+"source": "https://ai.hotelclermont.com/h/hotel-clermont-atlanta-ga/faq",
+"confidence": "high"
+},
+{
+"key": "10595 old alabama conn road,, alpharetta, ga",
+"parking": "Big lot on site, room for over 100 cars, plus Tesla chargers",
+"cost": null,
+"source": "https://www.opentable.com/r/fire-and-brimstone-tavern-alpharetta",
+"confidence": "high"
+},
+{
+"key": "amasa (alpharetta)",
+"parking": "Street parking around Academy St in downtown Alpharetta",
+"cost": null,
+"source": "https://www.opentable.co.uk/r/amasa-mexican-kitchen-alpharetta",
+"confidence": "medium"
+},
+{
+"key": "lola's (roswell, canton street)",
+"parking": "Free City Hall lot on Hill St; Canton St kiosks free 2 hours before 6pm",
+"cost": "Free to $4",
+"source": "https://www.roswellgov.com/i-want-to/find/parking-near-downtown-roswell",
+"confidence": "medium"
+},
+{
+"key": "279 west crogan street, lawrenceville, ga 30046",
+"parking": "Free public parking downtown, including the city deck at 147 E Crogan St",
+"cost": "Free",
+"source": "https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/gwinnettga/EG_Lawrenceville_2025_print_40__0b38d416-46af-447e-9db5-a0cc9ce77d6a.pdf",
+"confidence": "medium"
+},
+{
+"key": "500 buford highway suite 1001, suwanee, ga 30024",
+"parking": "Free street parking out front; paid lots nearby",
+"cost": "Free",
+"source": "https://www.tagvenue.com/us/venues/atlanta/21540/thrive-downtown-suwanee",
+"confidence": "medium"
+},
+{
+"key": "602 n highland ave ne, atlanta, ga 30307, usa, atlanta, ga",
+"parking": "Customer lot behind Manuel's and across the street, tight and enforced",
+"cost": null,
+"source": "https://roughdraftatlanta.com/2019/05/06/selig-begins-work-on-townhome-development-in-former-manuels-tavern-parking-lot/",
+"confidence": "medium"
+},
+{
+"key": "4083 lavista rd, tucker, ga",
+"parking": "Free on-site self parking at the hotel",
+"cost": "Free",
+"source": "https://www.marriott.com/en-us/hotels/atlnl-courtyard-atlanta-northlake/overview/",
+"confidence": "high"
+},
+{
+"key": "1500 southland circle nw suite h, atlanta, ga 30318",
+"parking": "Free on-site lot, about 75 spaces",
+"cost": "Free",
+"source": "https://www.tagvenue.com/us/venues/atlanta/17886/the-bakery-cowork-1",
+"confidence": "high"
+},
+{
+"key": "2400 herodian way #suite 148, smyrna, ga 30080",
+"parking": "Office building with a surface lot and a covered deck",
+"cost": null,
+"source": "https://www.loopnet.ca/Listing/2400-Herodian-Way-SE-Smyrna-GA/26049938",
+"confidence": "medium"
+},
+{
+"key": "2400 herodian way, smyrna, ga 30080",
+"parking": "Office building with a surface lot and a covered deck",
+"cost": null,
+"source": "https://www.loopnet.ca/Listing/2400-Herodian-Way-SE-Smyrna-GA/26049938",
+"confidence": "medium"
+},
+{
+"key": "3000 windy hill road se, marietta, ga 30067",
+"parking": "Free parking at the venue",
+"cost": "Free",
+"source": "https://www.atly.com/location/PerfectNoteATLANTA",
+"confidence": "medium"
+},
+{
+"key": "2100 ray moss connector, johns creek, ga 30022",
+"parking": "Private lot at the restaurant",
+"cost": null,
+"source": "https://opentable.ca/r/persian-basket-kitchen-and-bar-johns-creek",
+"confidence": "medium"
+},
+{
+"key": "1038 white street southwest, atlanta, ga 30310",
+"parking": "Free parking at the Lee + White complex lots, per reviews",
+"cost": "Free",
+"source": "https://wanderlog.com/place/details/1410552/wild-heaven-beer-west-end-brewery--gardens",
+"confidence": "medium"
+},
+{
+"key": "41 irby avenue northwest, atlanta, ga 30305",
+"parking": "Buckhead Village District Garage from $5; limited metered street parking",
+"cost": "$5",
+"source": "https://parkmobile.io/parking/locations/ga/atlanta-parking/destination/sauce-buckhead",
+"confidence": "medium"
+},
+{
+"key": "burtons grill, buckhead",
+"parking": "Restaurant lot at Buckhead Landing, 3330 Piedmont Rd",
+"cost": null,
+"source": "https://burtonsgrill.com/?p=6956",
+"confidence": "high"
+},
+{
+"key": "620 glen iris drive northeast suite 1-a, atlanta, ga 30308",
+"parking": "Ponce City Market decks across the street, $3.60 first hour",
+"cost": "$4 to $6",
+"source": "https://poncecitymarket.com/getting-here",
+"confidence": "low"
+},
+{
+"key": "2799 piedmont road northeast, atlanta, ga 30305",
+"parking": "Indoor customer parking garage at the dealership; valet also offered",
+"cost": null,
+"source": "https://www.dealerrater.com/dealer/Mercedes-Benz-of-Buckhead-review-15272/page26/",
+"confidence": "medium"
+},
+{
+"key": "5825 roswell rd ne, sandy springs, ga",
+"parking": "Free on-site lot, about 100 spaces",
+"cost": "Free",
+"source": "https://www.tagvenue.com/us/venues/atlanta/16144/mutation-brewing-company",
+"confidence": "medium"
+},
+{
+"key": "curiosity lab, peachtree corners",
+"parking": "Free lots and deck at Peachtree Corners Town Center and Town Green",
+"cost": "Free",
+"source": "https://peachtreecornersga.gov/directory.aspx?did=18",
+"confidence": "low"
+},
+{
+"key": "933 lee street southwest, atlanta, ga 30310",
+"parking": "Free parking at the Lee + White complex lots, per reviews",
+"cost": "Free",
+"source": "https://wanderlog.com/place/details/1410552/wild-heaven-beer-west-end-brewery--gardens",
+"confidence": "medium"
+},
+{
+"key": "legacy test kitchen, 250 park ave w nw, atlanta, ga 30310, usa",
+"parking": "No onsite parking; street meters about $4 for 2 hours, or $6 lot nearby",
+"cost": "$4 to $6",
+"source": "https://www.spotangels.com/atlanta/legacy-test-kitchen-parking",
+"confidence": "medium"
+},
+{
+"key": "1995 windy hill road southeast #1, smyrna, ga 30080",
+"parking": "Parking can be very hard to find after 11pm",
+"cost": null,
+"source": "https://www.atly.com/location/LaPuraVida",
+"confidence": "low"
+},
+{
+"key": "79 poplar street northwest, atlanta, ga 30303",
+"parking": "No onsite parking; lot at 90 Forsyth St from $6, or 100 Luckie garage",
+"cost": "$6 to $10",
+"source": "https://parkmobile.io/parking/locations/ga/atlanta-parking/destination/sidebar",
+"confidence": "medium"
+},
+{
+"key": "65 atlanta st se, marietta, ga",
+"parking": "A few free spaces at the brewery; pay lot at 88 Waverly Way nearby",
+"cost": "Free, or paid lot nearby",
+"source": "https://gloverparkbrewery.squarespace.com/faq-1",
+"confidence": "high"
+},
+{
+"key": "10595 old alabama rd con #1,, alpharetta, ga",
+"parking": "Big lot on site, room for over 100 cars, plus Tesla chargers",
+"cost": null,
+"source": "https://www.opentable.com/r/fire-and-brimstone-tavern-alpharetta",
+"confidence": "high"
+},
+{
+"key": "990 brady avenue northwest, atlanta, ga 30318",
+"parking": "Street parking is limited; paid garages nearby, or rideshare to Brady Ave",
+"cost": "Paid, price not posted",
+"source": "https://www.vividseats.com/opium-atlanta-tickets/venue/40197/parking",
+"confidence": "medium"
+},
+{
+"key": "5900 sugarloaf parkway, lawrenceville, ga 30043",
+"parking": "Free lots all around the mall, plus a deck at Entrance 4",
+"cost": "Free",
+"source": "https://www.simon.com/mall/sugarloaf-mills/about/perks",
+"confidence": "high"
+},
+{
+"key": "587 north avenue nw, atlanta, ga 30318",
+"parking": "Free parking reported, and the valet is quick and cheap",
+"cost": "Free",
+"source": "https://www.atly.com/location/Avenue-Kitchen-Cocktail",
+"confidence": "medium"
+},
+{
+"key": "3330 piedmont road northeast #suite 26, atlanta, ga 30305",
+"parking": "Shared lot at the Buckhead Landing shopping center",
+"cost": null,
+"source": "https://burtonsgrill.com/?p=6956",
+"confidence": "medium"
+},
+{
+"key": "680 murphy avenue southwest #suite 4001, atlanta, ga 30310",
+"parking": "Free parking out front or in the lot by the MET's front entrance",
+"cost": "Free",
+"source": "https://cs-update.squarespace.com/faqs",
+"confidence": "high"
+},
+{
+"key": "1778 ellsworth industrial blvd nw, atlanta, ga 30318",
+"parking": "Paid parking at the club, about $20 to $80 depending on the night",
+"cost": "$20 to $80",
+"source": "https://www.atly.com/location/REVELATLANTA",
+"confidence": "medium"
+},
+{
+"key": "3115 buford hwy ne, atlanta, ga 30329",
+"parking": "Free parking, per our earlier note; not confirmed online",
+"cost": "Free",
+"source": null,
+"confidence": "low"
+},
+{
+"key": "4705 ashford dunwoody road northeast #suite c, atlanta, ga 30338",
+"parking": "Perimeter Village shopping center lot, outparcel row with Jason's Deli",
+"cost": null,
+"source": "https://www.tonetoatl.com/2026/02/Patrones-Authentic-Mexican-Restaurant-Opening-in-Dunwoody.html?m=1",
+"confidence": "low"
+},
+{
+"key": "cafe circa (rooftop)",
+"parking": "Paid lots along Edgewood nearby, about $5 to $12",
+"cost": "$5 to $12",
+"source": "https://parkmobile.io/parking/locations/ga/atlanta-parking/destination/cafe-circa-atlanta",
+"confidence": "low"
+},
+{
+"key": "1115 howell mill road #suite 372, atlanta, ga 30318",
+"parking": "Paid Interlock garage and surface lots; street spots on Howell Mill are scarce",
+"cost": "Paid, price not posted",
+"source": "https://parkmobile.io/parking/locations/ga/atlanta-parking/destination/velvet-taco-1115-howell-ml-rd",
+"confidence": "medium"
+},
+{
+"key": "1380 atlantic drive northwest, atlanta, ga 30363",
+"parking": "Atlantic Station deck under the shops, first 2 hours free, then $4 and up",
+"cost": "Free to $6",
+"source": "https://atlanticstation.com/parking/",
+"confidence": "medium"
+},
+{
+"key": "1100 alpharetta hwy, roswell, ga 30076",
+"parking": "On-site parking at You42 Studios, 11000 Alpharetta Hwy",
+"cost": null,
+"source": "https://www.visitroswellga.com/directory/you42-studios/",
+"confidence": "low"
+},
+{
+"key": "2769 delk road southeast, marietta, ga 30067",
+"parking": "Free on-site lot, about 250 spaces",
+"cost": "Free",
+"source": "https://www.tagvenue.com/us/venues/marietta/71224/timeless-kitchen-cocktails",
+"confidence": "high"
+},
+{
+"key": "3115 piedmont road northeast, atlanta, ga 30305",
+"parking": "Valet about $20, or paid parking around $20 for 2 hours",
+"cost": "$20",
+"source": "https://www.atly.com/location/RoseBar",
+"confidence": "medium"
+},
+{
+"key": "587 north avenue northwest, atlanta, ga 30318",
+"parking": "Free parking reported, and the valet is quick and cheap",
+"cost": "Free",
+"source": "https://www.atly.com/location/Avenue-Kitchen-Cocktail",
+"confidence": "medium"
+},
+{
+"key": "410 vision drive, cumming, ga",
+"parking": "Public lot at the restaurant",
+"cost": null,
+"source": "https://opentable.de/r/santa-maria-cumming",
+"confidence": "medium"
+},
+{
+"key": "494 plasters ave. ne ste 200, atlanta, ga",
+"parking": "Parking is tight; staff can point you to nearby spots",
+"cost": null,
+"source": "https://www.atly.com/location/WoofsSportsBar",
+"confidence": "low"
+},
+{
+"key": "1475 terrell mill rd se, marietta, ga",
+"parking": "Private lot at the restaurant in the Terrell Mill shopping center",
+"cost": null,
+"source": "https://opentable.com/r/vatica-indian-cuisine-marietta",
+"confidence": "medium"
+},
+{
+"key": "1010 mansell rd ste 180, roswell, ga 30076, usa, roswell, ga",
+"parking": "Plenty of parking at the brewery, per the venue",
+"cost": null,
+"source": "https://roswell.voodoobrewery.com/private-events",
+"confidence": "high"
+},
+{
+"key": "1425 market blvd #500, roswell, ga",
+"parking": "Free on-site lot, about 80 spaces",
+"cost": "Free",
+"source": "https://www.tagvenue.com/us/venues/roswell/43671/the-open-mind-center",
+"confidence": "high"
+},
+{
+"key": "5655 jimmy carter boulevard, norcross, ga 30071",
+"parking": "Free onsite self parking at the hotel",
+"cost": "Free",
+"source": "https://www.hotels.com/ho122957/hampton-inn-norcross-norcross-united-states-of-america/",
+"confidence": "high"
+},
+{
+"key": "patrones taqueria and bar (dunwoody)",
+"parking": "Perimeter Village shopping center lot, outparcel row with Jason's Deli",
+"cost": null,
+"source": "https://www.tonetoatl.com/2026/02/Patrones-Authentic-Mexican-Restaurant-Opening-in-Dunwoody.html?m=1",
+"confidence": "low"
 }
 ]
