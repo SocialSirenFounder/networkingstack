@@ -361,7 +361,7 @@ def main():
 
 
 def clean_title(t):
-    t = re.sub(r'[✨⚡\U0001F300-\U0001FAFF]', '', t)
+    t = re.sub('[\u2600-\u27BF\u2B00-\u2BFF\uFE0F\U0001F000-\U0001FAFF]', '', t)
     t = re.sub(r'\s*\|\s*', ' · ', t)
     t = re.sub(r'\s{2,}', ' ', t).strip(' ·-')
     if t.isupper() and len(t) > 8:
