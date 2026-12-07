@@ -332,6 +332,34 @@ def apply_overrides(events):
     return out
 
 
+# ---------- where is it? rooms with no real place go to the bottom, unless the address comes after sign-up
+CITY_ONLY = re.compile(r'^\s*(atlanta|atl|decatur|marietta|alpharetta|roswell|sandy springs|dunwoody|kennesaw|smyrna|duluth|lawrenceville|east cobb|gwinnett county|buckhead|midtown|metro atlanta|online)?\s*(,?\s*(ga|georgia))?\s*(,?\s*\d{5})?\s*(,?\s*(usa|us|united states))?\s*$', re.I)
+AFTER_SIGNUP = re.compile(r'(location|address|venue)[^.]{0,40}(after|upon|once you)[^.]{0,20}(regist|rsvp|approv|sign|book|purchas)|shared with (registered|approved) guests|provided after booking', re.I)
+ONLINE = re.compile(r'zoom meeting|join zoom|zoom\.us/|going live on the fb|facebook live|google meet', re.I)
+
+
+def place_check(events):
+    out = []
+    for e in events:
+        desc = e.get('desc') or ''
+        if ONLINE.search(desc[:400]) or re.search(r'\b(remote|virtual|online)\b', e['title'], re.I) or re.search(r'vendors wanted|call for vendors', e['title'], re.I):
+            continue
+        v, a = (e['venue'] or '').strip(), (e['address'] or '').strip()
+        known = (v and not CITY_ONLY.match(v)) or (a and re.search(r'\d+\s+\w', a) and not CITY_ONLY.match(a))
+        if not known:
+            m = re.search(r'(?:@|\bat)\s*((?:\$\d|[A-Z])[^|·()!]{2,40}?)(?:\s+\d{1,2}\s*(?:am|pm))?!*$', e['title'])
+            if m:
+                e['venue'] = m.group(1).strip(' !'); known = True
+        if not known:
+            plats = {s['platform'] for s in e['sources']}
+            if 'Luma' in plats or AFTER_SIGNUP.search(desc) or AFTER_SIGNUP.search(a):
+                e['addrAfter'] = True
+            else:
+                e['noPlace'] = True
+        out.append(e)
+    return out
+
+
 def main():
     coll, raw_by_day = load_collector()
     ig = load_ig()
@@ -494,6 +522,7 @@ def main():
         e.pop('_override', None)
     add_history(events)
     add_parking(events)
+    events = place_check(events)
     gp = Path(OUT).parent / 'geocache.json'
     if gp.exists():
         gc = json.loads(gp.read_text())

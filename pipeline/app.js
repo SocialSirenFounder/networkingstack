@@ -134,6 +134,7 @@ function closesLine(e){
 }
 function meta(e){
   const parts = [`<span class="kd k-${e.kind}"></span>${KSHORT[e.kind]}`];
+  if (e.addrAfter) parts.push('Address after sign-up');
   if (e.kind === 'happyhour' && e.specials) parts.push(esc(e.specials.slice(0, 2).join(', ')));
   else if (e.cost) parts.push(costShort(e));
   if (e.going >= 2) parts.push(`${e.going} going`);
@@ -241,7 +242,7 @@ function listBody(dayEvents, shown, isToday, n){
     if (unknown.length) body += `<div class="sec">Distance not known yet</div>` + unknown.map(row).join('');
     if (full.length) body += `<div class="sec">Full or sign-up closed</div>` + full.map(row).join('');
   } else {
-    const open_ = shown.filter(isRoom), full = shown.filter(isFull), hh = shown.filter(e => !isFull(e) && e.kind === 'happyhour');
+    const open_ = shown.filter(e => isRoom(e) && !e.noPlace), nop = shown.filter(e => isRoom(e) && e.noPlace), full = shown.filter(isFull), hh = shown.filter(e => !isFull(e) && e.kind === 'happyhour');
     const timed = open_.filter(e => e.timeShown), untimed = open_.filter(e => !e.timeShown);
     const groups = [];
     if (isToday) {
@@ -255,6 +256,7 @@ function listBody(dayEvents, shown, isToday, n){
     }
     groups.push(['Time not posted yet', untimed]);
     groups.push(['Happy hours and specials', hh]);
+    groups.push(['Place not posted yet', nop]);
     groups.push(['Full or sign-up closed', full]);
     groups.forEach(([h, list]) => { if (list.length) body += `<div class="sec">${h}</div>` + list.map(row).join(''); });
   }
@@ -308,7 +310,7 @@ function hostLine(e){
 }
 function placeLine(e){
   const m = distOf(e);
-  const place = [e.venue, e.area && e.area !== e.venue ? e.area : ''].filter(Boolean).join(', ') || 'Place not posted yet';
+  const place = e.addrAfter ? 'Address shared after you sign up' : [e.venue, e.area && e.area !== e.venue ? e.area : ''].filter(Boolean).join(', ') || 'Place not posted yet';
   const dir = (e.address || e.venue || e.lat) ? `<a class="dir" href="${directionsUrl(e)}" target="_blank" rel="noopener">${ICON.nav}Directions${m != null ? ' · ' + fmtDrive(m) : ''}</a>` : '';
   return `<div class="place"><span>${esc(place)}</span>${dir}</div>`;
 }
