@@ -3,6 +3,7 @@ into the clean list the site shows: atlanta/events.json.
 
 Usage: python clean.py events_current.jsonl ig.txt out.json [start_date] [end_date]
 """
+from pathlib import Path
 import json, re, sys, math, hashlib
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
@@ -253,6 +254,31 @@ def sort_happy_hours(events):
     return kept
 
 
+# ---------- how many went last time (data/history.json, written by history.py)
+def add_history(events):
+    hp = Path(OUT).parent / 'history.json'
+    if not hp.exists():
+        return
+    h = json.loads(hp.read_text())
+    ended = list(h.get('ended', {}).values())
+    for e in events:
+        d0 = e['start'][:10]
+        cands = []
+        url = e['signup']['url']
+        if e['signup']['platform'] == 'Meetup' and 'meetup.com/' in url:
+            past = h.get('meetup_groups', {}).get(url.split('meetup.com/')[1].split('/')[0], [])
+            past = [x for x in past if x['date'] < d0]
+            if past:
+                ns = sorted(x['n'] for x in past[:6])
+                e['groupTypical'] = ns[len(ns) // 2]
+            cands += past
+        cands += [x for x in ended if x['date'] < d0 and x.get('host') == e.get('host')]
+        same = [x for x in cands if similar(x['title'], e['title']) and SequenceMatcher(None, norm(x['title']), norm(e['title'])).ratio() > 0.6]
+        if same:
+            last = max(same, key=lambda x: x['date'])
+            e['lastTime'] = {'date': last['date'], 'n': last['n']}
+
+
 def main():
     coll, raw_by_day = load_collector()
     ig = load_ig()
@@ -410,6 +436,7 @@ def main():
         elif n >= 2 and not ev['repeats']:
             ev['repeats'] = 'also on other days'
     events = sort_happy_hours(events)
+    add_history(events)
     events.sort(key=lambda e: e['start'])
     stats = {}
     for d, n in raw_by_day.items():
