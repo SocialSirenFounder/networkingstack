@@ -3,8 +3,8 @@ const D = window.DATA, EV = D.events;
 const byId = Object.fromEntries(EV.map(e => [e.id, e]));
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KIND = {business:'Business', startup:'Startup and investor', realestate:'Real estate', singles:'Singles', social:'Social', games:'Trivia and games', happyhour:'Happy hours and specials'};
-const KSHORT = {business:'Business', startup:'Startup', realestate:'Real estate', singles:'Singles', social:'Social', games:'Games', happyhour:'Happy hour'};
+const KIND = {business:'Business', startup:'Startups', realestate:'Real estate', social:'Socials', games:'Trivia and games', happyhour:'Happy hours', singles:'Singles'};
+const KSHORT = {business:'Business', startup:'Startups', realestate:'Real estate', singles:'Singles', social:'Socials', games:'Trivia and games', happyhour:'Happy hour'};
 const ICON = {
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   bell:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>',
@@ -59,6 +59,13 @@ function countdown(ms){
   return m + 'm';
 }
 const isBlocked = e => !!e.host && [...blocked].some(b => hk(b) === hk(e.host));
+const costShort = e => {
+  const c = e.cost || ''; if (!c) return '';
+  const n = [...c.matchAll(/\$\s?(\d+(?:\.\d+)?)/g)].map(m => Math.round(+m[1]));
+  const lo = /free/i.test(c) ? 0 : n.length ? Math.min(...n) : null, hi = n.length ? Math.max(...n) : null;
+  if (lo == null) return /free/i.test(c) ? '$0' : esc(c);
+  return hi != null && hi > lo ? `$${lo} to $${hi}` : `$${lo}`;
+};
 const isFull = e => e.status === 'full' || e.status === 'closed';
 const nextOf = e => EV.filter(x => x !== e && x.title === e.title && x.host === e.host && x._s > e._s && !isFull(x) && !isOver(x)).sort((a,b) => a._s - b._s)[0];
 const isLive = e => now() >= e._s && now() < e._e;
@@ -69,7 +76,8 @@ const dayLabel = k => k === today ? 'today' : k === tomorrow ? 'tomorrow' : wk(k
 // ---------- state
 let state = Object.assign({day: null, sort: 'soon', quick: [], kinds: [], cost: 'any', starts: 'any', dist: 0, hideFull: false, singles: false, noDaily: false}, sess.get('state', {}));
 state.sort = 'soon';
-state.quick = (state.quick || []).filter(q => ['business','socials','happyhour','free'].includes(q));
+if (state.starts === 'now') state.starts = 'any';
+state.quick = (state.quick || []).filter(q => ['business','startup','realestate','socials','games','happyhour','free','soon2h'].includes(q));
 const saveState = () => sess.set('state', state);
 const days = [...new Set(EV.map(e => e._d))].sort();
 const today = dayKey(now()), tomorrow = dayKey(new Date(Date.now() + 864e5));
@@ -84,20 +92,18 @@ const fmtDrive = m => { const t = driveMin(m); return t < 60 ? t + ' min' : Math
 const fmtMi = m => m < 10 ? m.toFixed(1) : Math.round(m) + '';
 
 // ---------- filtering
-const QUICK = [['business','Business'],['socials','Socials'],['happyhour','Happy hour'],['free','$0']];
+const QUICK = [['business','Business'],['startup','Startups'],['realestate','Real estate'],['socials','Socials'],['games','Trivia and games'],['happyhour','Happy hour'],['free','$0'],['soon2h','Next 2 hours']];
 function passes(e){
   if (isBlocked(e)) return false;
   if (state.noDaily && cadence(e.repeats) === 'Daily') return false;
   if (e.kind === 'singles' && !state.singles && !state.kinds.includes('singles')) return false;
-  const k = new Set([...state.kinds, ...state.quick.filter(q => q !== 'free' && q !== 'socials')]);
-  if (state.quick.includes('socials')) { k.add('social'); k.add('games'); if (state.singles) k.add('singles'); }
-  if (state.quick.includes('business')) { k.add('startup'); k.add('realestate'); }
+  const k = new Set([...state.kinds, ...state.quick.filter(q => !['free','socials','soon2h'].includes(q))]);
+  if (state.quick.includes('socials')) { k.add('social'); if (state.singles) k.add('singles'); }
   if (k.size && !k.has(e.kind)) return false;
   if ((state.cost === 'free' || state.quick.includes('free')) && !e.free) return false;
   if (state.cost === 'u20' && !(e.free || (e.priceMin != null && e.priceMin < 20))) return false;
   if (state.hideFull && isFull(e)) return false;
-  if (state.starts === 'now' && !isLive(e)) return false;
-  if (state.starts === '2h' && !(isLive(e) || (e._s - now() < 2*3600e3 && e._s > now()))) return false;
+  if ((state.starts === '2h' || state.quick.includes('soon2h')) && !(isLive(e) || (e._s - now() < 2*3600e3 && e._s > now()))) return false;
   if (state.dist && here) { const m = distOf(e); if (m == null || m > state.dist) return false; }
   return true;
 }
@@ -129,7 +135,7 @@ function closesLine(e){
 function meta(e){
   const parts = [`<span class="kd k-${e.kind}"></span>${KSHORT[e.kind]}`];
   if (e.kind === 'happyhour' && e.specials) parts.push(esc(e.specials.slice(0, 2).join(', ')));
-  else if (e.cost) parts.push(esc(e.cost));
+  else if (e.cost) parts.push(costShort(e));
   if (e.going >= 2) parts.push(`${e.going} going`);
   if (e.status === 'few' && e.spots) parts.push(`<b class="warn">${e.spots} spot${e.spots>1?'s':''} left</b>`);
   return parts.join(' · ');
@@ -209,7 +215,6 @@ function renderList(){
       ${chipRow(fc)}
     </div>
     </div>
-    ${whereLine()}
     <div>${withCount(body, cnt)}</div>
     ${footNote()}`;
   document.title = 'NetworkingStack · Atlanta';
@@ -261,7 +266,7 @@ const lv = v => v === 'Mentioned' ? 'mentioned in the post' : v.toLowerCase();
 function parkingUrl(e){ const q = 'parking near ' + (e.address || [e.venue, e.area || 'Atlanta, GA'].filter(Boolean).join(', ')); return 'https://www.google.com/maps/search/' + encodeURIComponent(q); }
 function details(e){
   const rows = [];
-  rows.push(['Cost', e.cost ? esc(e.cost) : '<span class="gap">Not posted</span>']);
+  rows.push(['Cost', e.cost ? costShort(e) : '<span class="gap">Not posted</span>']);
   const find = (e.address || e.venue || e.lat) ? ` <a class="inl" href="${parkingUrl(e)}" target="_blank" rel="noopener">Find parking nearby</a>` : '';
   if (e.parking) rows.push(['Parking', esc(e.parking) + (e.parkingSure === 'low' ? ' <span class="gap">(not confirmed)</span>' : '') + (e.parkingSrc ? ` <a class="inl src" href="${esc(e.parkingSrc)}" target="_blank" rel="noopener">Source</a>` : '') + find]);
   else if (e.parkingNote) rows.push(['Parking', `<span class="note">${esc(e.parkingNote)}</span>${find}`]);
@@ -357,7 +362,7 @@ document.addEventListener('visibilitychange', () => {
   if (!e || going.has(id) || e.walkin) return;
   setTimeout(() => openSheet(`<h2>Did you sign up for ${esc(e.title)}?</h2>
     <p style="margin:0;color:var(--muted)">Mark it and it goes to My stack. We’ll watch it for changes, like a new time, a new place or a cancellation.</p>
-    <button class="btn primary" data-going="${id}">Yes, I’m going</button><button class="btn" data-close>Not yet</button>`), 400);
+    <button class="btn primary" data-going="${id}">Yes, I’m going</button><button class="btn" data-savelater="${id}">Save it for later</button>${e.host ? `<button class="blockhost" data-block="${esc(e.host)}">Not my kind of room? Block ${esc(e.host)}</button>` : ''}`), 400);
 });
 
 // ---------- LinkedIn post
@@ -417,8 +422,8 @@ function filters(){
   const cnt = EV.filter(e => e._d === state.day && !isOver(e) && passes(e)).length;
   openSheet(`<div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Filters</h2><button id="resetF" style="font-size:14px;font-weight:600;color:var(--muted)">Reset</button></div>
     <div class="fg"><p class="q">Kind of room</p><div class="pick">${Object.entries(KIND).map(([k,l]) => ch('kind',k,l,state.kinds.includes(k))).join('')}</div></div>
-    <div class="fg"><p class="q">Cost</p><div class="pick">${ch('cost','free','Free',state.cost==='free')}${ch('cost','u20','Under $20',state.cost==='u20')}${ch('cost','any','Any',state.cost==='any')}</div></div>
-    <div class="fg"><p class="q">Starts</p><div class="pick">${ch('starts','now','Happening now',state.starts==='now')}${ch('starts','2h','Next 2 hours',state.starts==='2h')}${ch('starts','any','Any time',state.starts==='any')}</div></div>
+    <div class="fg"><p class="q">Cost</p><div class="pick">${ch('cost','free','$0',state.cost==='free')}${ch('cost','u20','Under $20',state.cost==='u20')}${ch('cost','any','Any',state.cost==='any')}</div></div>
+    <div class="fg"><p class="q">Starts</p><div class="pick">${ch('starts','2h','Next 2 hours',state.starts==='2h')}${ch('starts','any','Any time',state.starts==='any')}</div></div>
     <div class="fg"><p class="q">Distance${here?'':' <span style="font-weight:400;color:var(--faint)">(needs your location)</span>'}</p><div class="pick">${[[3,'Within 3 mi'],[10,'10 mi'],[25,'25 mi'],[0,'Any']].map(([v,l]) => ch('dist',v,l,state.dist===v)).join('')}</div></div>
     <button id="hideFull" style="display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;width:100%">Hide currently full<span class="toggle ${state.hideFull?'on':''}"></span></button>
     <button id="showSingles" style="display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;width:100%;text-align:left">Show singles events<span class="toggle ${state.singles?'on':''}"></span></button>
@@ -456,7 +461,7 @@ function checkin(id){
 // ---------- sheet plumbing
 function openSheet(html, inplace){
   // wide screens: a sheet that is already open (filters, share mode) updates in place instead of re-opening
-  if (inplace && wide() && $('#sheet')) { const sh = $('#sheet'); sh.innerHTML = '<div class="grab"></div>' + html; dialogify(sh); return; }
+  if (inplace && $('#sheet') && $('#sheet').classList.contains('in')) { const sh = $('#sheet'); sh.innerHTML = '<div class="grab"></div>' + html; if (wide()) dialogify(sh); return; }
   const back = wide() ? (lastFocus || document.activeElement) : null;
   closeSheet(true);
   const shade = document.createElement('div'); shade.className = 'shade'; shade.id = 'shade';
@@ -607,12 +612,12 @@ function railHtml(stackV){
   const ch = (group, val, label, on) => `<button class="${on?'on':''}" data-f="${group}" data-v="${val}" aria-pressed="${on}">${label}</button>`;
   const grp = (label, inner, note='') => `<div class="fg"><p class="q">${label}${note}</p><div class="pick">${inner}</div></div>`;
   return `${days}
-    <div class="rgroup"><p class="rh">Where you are</p>${whereLine()}</div>
+
     <div class="rgroup"><p class="rh">Show</p><div class="rchips">${QUICK.map(([k,l]) => `<button class="chip ${state.quick.includes(k)?'on':''}" data-quick="${k}" aria-pressed="${state.quick.includes(k)}">${l}</button>`).join('')}</div></div>
     <div class="rgroup rfilters"><p class="rh">Filters${anyFilter() ? `<button id="resetF" class="rreset">Reset</button>` : ''}</p>
       ${grp('Kind of room', Object.entries(KIND).map(([k,l]) => ch('kind',k,l,state.kinds.includes(k))).join(''))}
-      ${grp('Cost', ch('cost','free','Free',state.cost==='free') + ch('cost','u20','Under $20',state.cost==='u20') + ch('cost','any','Any',state.cost==='any'))}
-      ${grp('Starts', ch('starts','now','Happening now',state.starts==='now') + ch('starts','2h','Next 2 hours',state.starts==='2h') + ch('starts','any','Any time',state.starts==='any'))}
+      ${grp('Cost', ch('cost','free','$0',state.cost==='free') + ch('cost','u20','Under $20',state.cost==='u20') + ch('cost','any','Any',state.cost==='any'))}
+      ${grp('Starts', ch('starts','2h','Next 2 hours',state.starts==='2h') + ch('starts','any','Any time',state.starts==='any'))}
       ${grp('Distance', [[3,'Within 3 mi'],[10,'10 mi'],[25,'25 mi'],[0,'Any']].map(([v,l]) => ch('dist',v,l,state.dist===v)).join(''), here ? '' : ' <span class="qnote">(needs your location)</span>')}
       <button id="hideFull" class="rtoggle" aria-pressed="${state.hideFull}">Hide currently full<span class="toggle ${state.hideFull?'on':''}"></span></button>
       <button id="showSingles" class="rtoggle" aria-pressed="${state.singles}">Show singles events<span class="toggle ${state.singles?'on':''}"></span></button>
@@ -640,7 +645,7 @@ function wideListHtml(){
   const top = shell === 'desk'
     ? `<div class="dk-head">${head}</div>`
     : `<div class="sticky">${dayStrip()}<div class="controls">${chipRow(fc)}</div>${terms.length ? `<div class="listbar">${head}</div>` : ''}</div>`;
-  return `${top}${shell === 'desk' ? '' : whereLine()}<div class="dk-rows">${body}</div>${footNote()}`;
+  return `${top}<div class="dk-rows">${body}</div>${footNote()}`;
 }
 
 function wideStackHtml(){
@@ -733,7 +738,7 @@ function wideClick(ev, t, d){
   if (t.id === 'clearQ') { clearSearch(); sel = null; history.replaceState(null, '', '#/'); renderWide(); window.scrollTo(0, 0); $('#q').focus(); return true; }
   if (d.quick) { const k = d.quick; state.quick = state.quick.includes(k) ? state.quick.filter(x => x !== k) : [...state.quick, k]; }
   else if (d.sort) { state.sort = d.sort; if (d.sort === 'near') locate(); }
-  else if (d.f) { const g = d.f, v = d.v; if (g === 'kind') state.kinds = state.kinds.includes(v) ? state.kinds.filter(x => x !== v) : [...state.kinds, v]; else if (g === 'dist') { state.dist = +v; if (+v && !here) locate(); } else state[g] = v; }
+  else if (d.f) { const g = d.f, v = d.v; if (g === 'kind') state.kinds = state.kinds.includes(v) ? state.kinds.filter(x => x !== v) : [...state.kinds, v]; else if (g === 'dist') { state.dist = state.dist === +v ? 0 : +v; if (state.dist && !here) locate(); } else state[g] = state[g] === v ? 'any' : v; }
   else if (t.id === 'resetF') Object.assign(state, {kinds:[], cost:'any', starts:'any', dist:0, hideFull:false, singles:false, noDaily:false, quick:[]});
   else if (t.id === 'hideFull') state.hideFull = !state.hideFull;
   else if (t.id === 'showSingles') state.singles = !state.singles;
@@ -790,15 +795,15 @@ function refreshButtons(){
   document.querySelectorAll('[data-add]').forEach(b => { const on = inStack(b.dataset.add); b.classList.toggle('on', on); b.innerHTML = on ? ICON.check : ICON.stackadd; b.setAttribute('aria-pressed', on); });
   document.querySelectorAll('button.bell[data-watch]').forEach(b => { const on = watching.has(b.dataset.watch); b.classList.toggle('on', on); b.innerHTML = on ? ICON.bellOn : ICON.bellIco; b.setAttribute('aria-pressed', on); });
 }
-function locate(){
-  if (!navigator.geolocation) { toast('Location is not available here. Pick a spot instead.'); return; }
+function locate(quiet){
+  if (!navigator.geolocation) { if (!quiet) toast('Location is not available here.'); return; }
   if (watchId != null) navigator.geolocation.clearWatch(watchId);
   watchId = navigator.geolocation.watchPosition(p => {
     const ll = [p.coords.latitude, p.coords.longitude];
     const moved = !here || !here.live || miles(here.ll, ll) > 0.25;
     here = {label:'Near you', ll, live:true}; sess.set('here', here);
     if (moved && !$('#sheet') && (wide() || !(location.hash||'').startsWith('#/e/'))) renderList();
-  }, () => toast('Location is off. Pick a spot instead.'), {enableHighAccuracy:false, timeout:10000, maximumAge:120000});
+  }, () => { if (!quiet) toast('Location is off, so drive times are hidden.'); }, {enableHighAccuracy:false, timeout:10000, maximumAge:120000});
 }
 document.addEventListener('click', ev => {
   const t = ev.target.closest('button,a'); if (!t) return;
@@ -809,6 +814,7 @@ document.addEventListener('click', ev => {
   if (d.watch) { ev.preventDefault(); const e = byId[d.watch]; if (watching.has(d.watch)) { watching.delete(d.watch); toast('Alert off.'); } else { watching.add(d.watch); toast(isFull(e) ? 'Alert on. We\u2019ll tell you if a spot opens.' : 'Alert on. We\u2019ll remind you before sign-up closes.'); } persist(); refreshButtons(); if (!$('#sheet')) rerender(); else if (t.classList.contains('btn')) closeSheet(); return; }
   if (d.going) { going.add(d.going); saved.delete(d.going); persist(); closeSheet(); toast('Marked as going. It’s in My stack.'); rerender(); return; }
   if (d.ungo) { going.delete(d.ungo); persist(); renderStack(); return; }
+  if (d.savelater) { saved.add(d.savelater); persist(); closeSheet(); refreshButtons(); toast('Saved to your stack.'); return; }
   if (d.undoblock) { blocked.delete(d.undoblock); persist(); toastOff(); toast('Unblocked ' + d.undoblock + '.'); rerender(); return; }
   if (d.block) { const h = d.block; const n = EV.filter(x => hk(x.host) === hk(h) && !isOver(x)).length; blocked.add(h); following.delete(h); persist(); closeSheet(true); toastUndo(`Blocked ${h}. ${n} room${n===1?'':'s'} hidden, now and from now on.`, h); if ((location.hash||'').startsWith('#/e/')) location.hash = '#/'; else { sel = null; rerender(); } return; }
   if (d.unblock) { blocked.delete(d.unblock); persist(); toast('Unblocked ' + d.unblock + '.'); rerender(); const dl = document.querySelector('details.blocklist'); if (dl) dl.open = true; return; }
@@ -819,7 +825,7 @@ document.addEventListener('click', ev => {
   if (d.quick) { const q = d.quick; state.quick = state.quick.includes(q) ? state.quick.filter(x => x !== q) : [...state.quick, q]; saveState(); renderList(); return; }
   if (t.id === 'openFilters') { filters(); return; }
   if (t.id === 'useLoc') { locate(); return; }
-  if (d.f) { const g = d.f, v = d.v; if (g === 'kind') state.kinds = state.kinds.includes(v) ? state.kinds.filter(x => x !== v) : [...state.kinds, v]; else if (g === 'dist') { state.dist = +v; if (+v && !here) locate(); } else state[g] = v; saveState(); filters(); renderList(); return; }
+  if (d.f) { const g = d.f, v = d.v; if (g === 'kind') state.kinds = state.kinds.includes(v) ? state.kinds.filter(x => x !== v) : [...state.kinds, v]; else if (g === 'dist') { state.dist = state.dist === +v ? 0 : +v; if (state.dist && !here) locate(); } else state[g] = state[g] === v ? 'any' : v; saveState(); filters(); renderList(); return; }
   if (t.id === 'resetF') { Object.assign(state, {kinds:[], cost:'any', starts:'any', dist:0, hideFull:false, singles:false, noDaily:false, quick:[]}); saveState(); filters(); renderList(); return; }
   if (t.id === 'hideFull') { state.hideFull = !state.hideFull; saveState(); filters(); renderList(); return; }
   if (t.id === 'showSingles') { state.singles = !state.singles; saveState(); filters(); renderList(); return; }
@@ -840,7 +846,9 @@ document.addEventListener('change', ev => {
 });
 window.addEventListener('hashchange', route);
 setInterval(() => { if (!$('#sheet') && (wide() || !(location.hash||'').startsWith('#/e/'))) rerender(); }, 60000);
-if (here && here.live) locate();
+// drive times: use the phone's location when it is allowed; ask once per visit, never nag
+if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({name:'geolocation'}).then(st => { if (st.state === 'granted' || (st.state === 'prompt' && !sess.get('askedLoc', false))) { sess.set('askedLoc', true); locate(true); } }).catch(() => {});
+else if (here && here.live) locate(true);
 route();
 const due = Object.keys(signedUp).find(i => byId[i] && isOver(byId[i]) && !checkins[i]);
 if (due && !(location.hash||'').startsWith('#/e/')) setTimeout(() => checkin(due), 900);

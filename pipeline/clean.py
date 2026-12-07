@@ -458,6 +458,14 @@ def main():
     events = sort_happy_hours(events)
     add_history(events)
     add_parking(events)
+    gp = Path(OUT).parent / 'geocache.json'
+    if gp.exists():
+        gc = json.loads(gp.read_text())
+        for e in events:
+            if e.get('lat') is None:
+                ll = gc.get(re.sub(r'\s+', ' ', (e['address'] or e['venue'] or '').lower().strip()))
+                if ll:
+                    e['lat'], e['lng'] = ll
     events.sort(key=lambda e: e['start'])
     stats = {}
     for d, n in raw_by_day.items():
