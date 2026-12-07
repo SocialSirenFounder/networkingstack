@@ -3,8 +3,8 @@ const D = window.DATA, EV = D.events;
 const byId = Object.fromEntries(EV.map(e => [e.id, e]));
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const KIND = {business:'Business', startup:'Startup and investor', realestate:'Real estate', singles:'Singles', social:'Social', games:'Trivia and games'};
-const KSHORT = {business:'Business', startup:'Startup', realestate:'Real estate', singles:'Singles', social:'Social', games:'Games'};
+const KIND = {business:'Business', startup:'Startup and investor', realestate:'Real estate', singles:'Singles', social:'Social', games:'Trivia and games', happyhour:'Happy hours and specials'};
+const KSHORT = {business:'Business', startup:'Startup', realestate:'Real estate', singles:'Singles', social:'Social', games:'Games', happyhour:'Happy hour'};
 const ICON = {
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   bell:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>',
@@ -46,7 +46,7 @@ const tfull = d => new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',m
 const wk = (k, f='short') => new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:f}).format(new Date(k+'T12:00:00Z'));
 const dnum = k => +k.slice(8);
 const mon = k => new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric'}).format(new Date(k+'T12:00:00Z'));
-EV.forEach(e => { e.walkin = e.signup.platform === 'Instagram'; e._s = new Date(e.start); e._e = e.end ? new Date(e.end) : new Date(e._s.getTime() + 2*3600e3); e._d = dayKey(e._s); });
+EV.forEach(e => { e.walkin = e.signup.platform === 'Instagram' || e.kind === 'happyhour'; e._s = new Date(e.start); e._e = e.end ? new Date(e.end) : new Date(e._s.getTime() + 2*3600e3); e._d = dayKey(e._s); });
 const now = () => new Date();
 function countdown(ms){
   const m = Math.max(0, Math.round(ms/60000));
@@ -77,7 +77,7 @@ const fmtMi = m => m < 10 ? m.toFixed(1) : Math.round(m) + '';
 const QUICK = [['business','Business'],['social','Social'],['singles','Singles'],['free','Free']];
 function passes(e){
   const k = new Set([...state.kinds, ...state.quick.filter(q => q !== 'free')]);
-  if (state.quick.includes('social')) k.add('games');
+  if (state.quick.includes('social')) { k.add('games'); k.add('happyhour'); }
   if (state.quick.includes('business')) { k.add('startup'); k.add('realestate'); }
   if (k.size && !k.has(e.kind)) return false;
   if ((state.cost === 'free' || state.quick.includes('free')) && !e.free) return false;
@@ -116,7 +116,9 @@ function closesLine(e){
 function meta(e){
   const parts = [`<span class="kd k-${e.kind}"></span>${KSHORT[e.kind]}`];
   if (state.sort === 'near') { if (e.timeShown) parts.push(tfull(e._s)); const a = e.area || e.venue; if (a) parts.push(esc(a)); }
-  if (e.cost) parts.push(esc(e.cost));
+  if (e.kind === 'happyhour' && e.specials) parts.push(esc(e.specials.slice(0, 2).join(', ')));
+  else if (e.cost) parts.push(esc(e.cost));
+  if (e.going >= 2) parts.push(`${e.going} going`);
   if (e.status === 'few' && e.spots) parts.push(`<b class="warn">${e.spots} spot${e.spots>1?'s':''} left</b>`);
   return parts.join(' · ');
 }
@@ -168,13 +170,14 @@ function stacksHtml(dayEvents){
 
 // ---------- main list
 const LOGO = '<svg class="logo" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4.2" rx="2.1" fill="currentColor"/><rect x="3" y="10" width="14" height="4.2" rx="2.1" fill="var(--accent)"/><rect x="3" y="16" width="10" height="4.2" rx="2.1" fill="currentColor" opacity=".35"/></svg>';
-const openCount = d => EV.filter(e => e._d === d && !isOver(e) && !isFull(e)).length;
+const isRoom = e => !isFull(e) && e.kind !== 'happyhour';
+const openCount = d => EV.filter(e => e._d === d && !isOver(e) && isRoom(e)).length;
 function renderList(){
   if (wide()) return renderWide();
   const n = now();
   const dayEvents = EV.filter(e => e._d === state.day && !isOver(e));
   const shown = dayEvents.filter(passes);
-  const open = dayEvents.filter(e => !isFull(e)).length;
+  const open = dayEvents.filter(isRoom).length;
   const isToday = state.day === today;
   const body = listBody(dayEvents, shown, isToday, n);
   const fc = filterCount();
@@ -213,7 +216,7 @@ function listBody(dayEvents, shown, isToday, n){
     if (unknown.length) body += `<div class="sec">Distance not known yet</div>` + unknown.map(row).join('');
     if (full.length) body += `<div class="sec">Currently full</div>` + full.map(row).join('');
   } else {
-    const open_ = shown.filter(e => !isFull(e)), full = shown.filter(isFull);
+    const open_ = shown.filter(isRoom), full = shown.filter(isFull), hh = shown.filter(e => !isFull(e) && e.kind === 'happyhour');
     const timed = open_.filter(e => e.timeShown), untimed = open_.filter(e => !e.timeShown);
     const groups = [];
     if (isToday) {
@@ -226,6 +229,7 @@ function listBody(dayEvents, shown, isToday, n){
       groups.push(['Evening', timed.filter(e => hour(e._s) >= 17)]);
     }
     groups.push(['Time not posted yet', untimed]);
+    groups.push(['Happy hours and specials', hh]);
     groups.push(['Currently full', full]);
     groups.forEach(([h, list]) => { if (list.length) body += `<div class="sec">${h}</div>` + list.map(row).join(''); });
   }
@@ -243,7 +247,8 @@ function details(e){
   else if (e.parkingNote) rows.push(['Parking', `<span class="note">${esc(e.parkingNote)}</span>${find}`]);
   else rows.push(['Parking', '<span class="gap">Not posted.</span>' + find]);
   const fd = [e.food && ('food ' + lv(e.food)), e.drinks && ('drinks ' + lv(e.drinks))].filter(Boolean).join(', ');
-  rows.push(['Food or drinks', fd ? esc(fd.charAt(0).toUpperCase() + fd.slice(1)) : '<span class="gap">Not posted</span>']);
+  if (e.specials) rows.push(['Specials', esc(e.specials.join(', '))]);
+  else rows.push(['Food or drinks', fd ? esc(fd.charAt(0).toUpperCase() + fd.slice(1)) : '<span class="gap">Not posted</span>']);
   const cad = cadence(e.repeats);
   if (cad) rows.push(['How often', cad + (cad === 'Daily' && e.host ? ` <span class="gap">\u00b7 ${esc(e.host)} lists it every day</span>` : '')]);
   rows.push(['Ratings', '<span class="gap">No ratings yet</span>']);
@@ -259,6 +264,7 @@ function statusPills(e){
   const p = [];
   if (e.status === 'full') p.push('<span class="pill off">Currently full</span>');
   else if (e.status === 'closed') p.push('<span class="pill off">Sign-up closed</span>');
+  else if (e.kind === 'happyhour') p.push('<span class="pill">Walk in, no sign-up</span>');
   else if (e.walkin) p.push('<span class="pill">No sign-up posted</span>');
   else {
     if (isLive(e)) p.push('<span class="pill ok">Happening now</span>');
@@ -281,7 +287,7 @@ function placeLine(e){
   const dir = (e.address || e.venue || e.lat) ? `<a class="dir" href="${directionsUrl(e)}" target="_blank" rel="noopener">${ICON.nav}Directions${m != null ? ' · ' + fmtMi(m) + ' mi' : ''}</a>` : '';
   return `<div class="place"><span>${esc(place)}</span>${dir}</div>`;
 }
-function signupLabel(e){ return e.signup.platform === 'Instagram' ? 'See the post on Instagram' : e.signup.platform === 'their site' ? 'Sign up on their site' : 'Sign up on ' + e.signup.platform; }
+function signupLabel(e){ if (e.kind === 'happyhour') return 'See the specials on ' + e.signup.platform; return e.signup.platform === 'Instagram' ? 'See the post on Instagram' : e.signup.platform === 'their site' ? 'Sign up on their site' : 'Sign up on ' + e.signup.platform; }
 function directionsUrl(e){ const q = e.address || [e.venue, e.area || 'Atlanta, GA'].filter(Boolean).join(', '); return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(e.lat ? e.lat + ',' + e.lng : q); }
 function headIcons(e){
   const on = inStack(e.id);
@@ -594,7 +600,7 @@ function wideListHtml(){
   } else {
     const dayEvents = EV.filter(e => e._d === state.day && !isOver(e));
     const shown = dayEvents.filter(passes);
-    const open = dayEvents.filter(e => !isFull(e)).length;
+    const open = dayEvents.filter(isRoom).length;
     body = listBody(dayEvents, shown, state.day === today, n);
     head = `<span class="count"><b class="num">${open}</b> open room${open===1?'':'s'} <span class="dk-day">${dayName(state.day)}, ${mon(state.day)}</span></span>`;
   }

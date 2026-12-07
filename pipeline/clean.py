@@ -210,6 +210,49 @@ def to_dt(date, t):
     return datetime.fromisoformat(date).replace(hour=h, minute=mi, tzinfo=ET)
 
 
+# ---------- venue happy hours and specials
+# A venue's own happy hour or brunch is not a room people go to meet each other. Keep it only when the
+# post names real specials (prices, half off, free apps), and file it under its own kind; drop the rest.
+HH_TITLE = re.compile(r"happy hour|yappy hour|social hour|taco tuesday|wing (?:night|wednesday)|ladies night|brunch|bottomless|\bspecials?\b|daily deals", re.I)
+HH_GROUP = re.compile(r"network|meetup|mixer|single|dating|founder|startup|investor|recruit|\bdata\b|\bai\b|tech|club|communit|women|professional|alumni|chamber|neurips|member|group|friends|introvert|gals|guys|bingo|trivia|karaoke|karoake|game|drag|show|class|making|paint|r&b|rnb|hris|leaders", re.I)
+HH_GROUP_DESC = re.compile(r"network|panel|speaker|singles|dating|founders|vendors|meetup|members|rsvp", re.I)
+SPECIAL = re.compile(r"(?:\$\s?\d+(?:\.\d\d)?|\d+\s?¢)\s*(?:off\b|[a-z&' ]{0,18}?\b(?:margaritas?|margs?|drinks?|beers?|wells?|wings?|tacos?|appetizers?|apps?|shots?|cocktails?|wines?|drafts?|mimosas?|bites|lemon drops|mugs|tallboys|plates?|sliders?|food|menu)\b(?: plates?\b)?)|half[- ]off(?: [a-z]+)?|\d+\s?% off(?: [a-z]+)?|\bbogo\b|2[- ]for[- ]1|two for one|free (?:appetizers|apps|wings|food|shots?)", re.I)
+
+
+def find_specials(text):
+    out = []
+    for m in SPECIAL.finditer(text or ''):
+        t = re.sub(r'\s+', ' ', m.group(0)).strip(' ,.;')
+        t = re.sub(r'\s+(at|for|the|with|on|of|and)$', '', t, flags=re.I)
+        if re.search(r'\boff\b', t, re.I) and not re.search(r'app|food|drink|wing|taco|beer|wine|cocktail|marg|menu', t, re.I):
+            continue  # a discount code or store discount, not a food or drink special
+        n = re.search(r'\$\s?(\d+)', t)
+        if n and int(n.group(1)) > 25:
+            continue  # bottle and table packages are not happy hour specials
+        if t.lower() not in [x.lower() for x in out]:
+            out.append(t)
+    return out[:3]
+
+
+def sort_happy_hours(events):
+    kept = []
+    for e in events:
+        text = ' '.join([e['title'], e.get('desc') or '', e.get('pfd') or ''])
+        sp = find_specials(text)
+        if sp:
+            e['specials'] = sp
+        if HH_TITLE.search(e['title']):
+            plats = {s['platform'] for s in e['sources']}
+            venue_run = not (plats & {'Luma', 'Meetup', 'Partiful'}) and not e.get('going') \
+                and not HH_GROUP.search(e['title']) and not HH_GROUP_DESC.search((e.get('desc') or '')[:240])
+            if venue_run:
+                if not sp:
+                    continue
+                e['kind'] = 'happyhour'
+        kept.append(e)
+    return kept
+
+
 def main():
     coll, raw_by_day = load_collector()
     ig = load_ig()
@@ -366,6 +409,7 @@ def main():
             ev['repeats'] = 'every day'
         elif n >= 2 and not ev['repeats']:
             ev['repeats'] = 'also on other days'
+    events = sort_happy_hours(events)
     events.sort(key=lambda e: e['start'])
     stats = {}
     for d, n in raw_by_day.items():
