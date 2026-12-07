@@ -117,6 +117,25 @@ def find_drinks(t):
     return None
 
 
+def parking_note(t):
+    t = re.sub('[\u2600-\u27BF\u2B00-\u2BFF\uFE0F\U0001F000-\U0001FAFF]', ' ', t or '')
+    t = re.sub(r'\s+', ' ', t)
+    m = re.search(r'parking|garage|valet|\bpark (in|at|on|behind|across|for free)', t, re.I)
+    if not m:
+        return None
+    start = max(0, t.rfind('.', 0, m.start()) + 1, m.start() - 90)
+    end = t.find('.', m.end())
+    end = min(len(t), end + 1 if end != -1 else len(t), m.end() + 110)
+    if start > 0 and start == m.start() - 90:
+        sp = t.find(' ', start)
+        start = sp + 1 if sp != -1 and sp < m.start() else start
+    note = t[start:end].strip(' ,;-')
+    letters = [c for c in note if c.isalpha()]
+    if not note or (letters and sum(c.isupper() for c in letters) / len(letters) > 0.5):
+        return None
+    return note[0].upper() + note[1:]
+
+
 def money(v):
     if v is None:
         return None
@@ -243,9 +262,7 @@ def main():
             flags.append({'kind': 'venue', 'short': 'Venue doesn’t match',
                           'long': 'The listing says %s. Its description says %s.' % (main['venue_name'], m.group(1).strip())})
         sd = max((x.get('series_dates') or 0) for x in g)
-        if sd >= 5:
-            flags.append({'kind': 'series', 'short': 'Listed on %d dates' % sd,
-                          'long': 'The organizer lists this on %d different dates. It may be a standing listing rather than a real event every day, so check the date with the host before you go.' % sd})
+        cadence = 'every day' if sd >= 5 else None
         if pmin is None:
             cost = None
         elif pmax == 0:
@@ -289,7 +306,7 @@ def main():
             'host': ' and '.join(hosts[:2]) if len(hosts) <= 2 else hosts[0] + ' and %d others' % (len(hosts) - 1),
             'listings': len(g), 'flags': flags,
             'parking': find_parking(desc_all), 'food': find_food(desc_all), 'drinks': find_drinks(desc_all),
-            'desc': short(main.get('description_snippet') or ''), 'repeats': None, 'approval': bool(main.get('require_approval')),
+            'desc': short(main.get('description_snippet') or ''), 'repeats': cadence, 'parkingNote': parking_note(desc_all), 'approval': bool(main.get('require_approval')),
             'going': max((x.get('going_count') or 0) for x in g) or None,
         })
 
@@ -341,9 +358,7 @@ def main():
         k = (norm(ev['title'])[:40], norm(ev['venue'])[:20])
         n = len(seen[k])
         if n >= 5 and not ev['repeats']:
-            ev['repeats'] = 'every day this week'
-            if not any(f['kind'] == 'series' for f in ev['flags']):
-                ev['flags'].append({'kind': 'series', 'short': 'Listed every day', 'long': 'This is listed for every day this week. It may be a standing listing, so check the date with the host before you go.'})
+            ev['repeats'] = 'every day'
         elif n >= 2 and not ev['repeats']:
             ev['repeats'] = 'also on other days'
     events.sort(key=lambda e: e['start'])

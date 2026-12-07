@@ -55,6 +55,7 @@ function countdown(ms){
 const isFull = e => e.status === 'full' || e.status === 'closed';
 const isLive = e => now() >= e._s && now() < e._e;
 const isOver = e => now() >= e._e;
+const cadence = r => !r ? '' : /every day|daily/i.test(r) ? 'Daily' : /month/i.test(r) ? 'Monthly' : /other|bi-?weekly/i.test(r) ? 'Every other week' : /every|weekly/i.test(r) ? 'Weekly' : '';
 const dayLabel = k => k === today ? 'today' : k === tomorrow ? 'tomorrow' : wk(k, 'long');
 
 // ---------- state
@@ -95,9 +96,9 @@ function bellBtn(e, cls=''){
   return `<button class="bell ${cls} ${on?'on':''}" data-watch="${e.id}" aria-label="${label}" aria-pressed="${on}">${on?ICON.bellOn:ICON.bellIco}</button>`;
 }
 function addBtn(e){
-  if (isFull(e)) return bellBtn(e);
+  if (isFull(e)) return `<div class="acts">${bellBtn(e)}</div>`;
   const on = inStack(e.id);
-  return `<button class="add ${on?'on':''}" data-add="${e.id}" aria-label="${on?'Remove from':'Add to'} my stack" aria-pressed="${on}">${on?ICON.check:ICON.plus}</button>`;
+  return `<div class="acts">${e.walkin ? '' : bellBtn(e)}<button class="add ${on?'on':''}" data-add="${e.id}" aria-label="${on?'Remove from':'Add to'} my stack" aria-pressed="${on}">${on?ICON.check:ICON.plus}</button></div>`;
 }
 function timeCell(e){
   if (state.sort === 'near') { const m = distOf(e); return m == null ? '<span style="color:var(--faint)">?</span><small>mi</small>' : fmtMi(m) + '<small>mi</small>'; }
@@ -118,7 +119,8 @@ function meta(e){
   return parts.join(' · ');
 }
 function row(e){
-  const tag = e.flags[0] ? `<span class="flag">${esc(e.flags[0].short)}</span>` : (e.repeats && e.repeats !== 'also on other days' ? `<span class="rep">Repeats ${esc(e.repeats)}</span>` : '');
+  const cad = cadence(e.repeats);
+  const tag = (e.flags[0] ? `<span class="flag">${esc(e.flags[0].short)}</span>` : '') + (cad ? `<span class="rep">${cad}</span>` : '');
   const nw = e.firstSeen && (now() - new Date(e.firstSeen) < 36*3600e3) ? '<span class="newtag">New</span>' : '';
   return `<div class="row ${isFull(e)?'full':''}"><button class="rowmain" data-open="${e.id}"><span class="tm num">${timeCell(e)}</span><span><span class="t">${nw}${esc(e.title)}</span><span class="m">${meta(e)}</span>${closesLine(e)}${tag}</span></button>${addBtn(e)}</div>`;
 }
@@ -207,13 +209,13 @@ function renderList(){
   const loc = state.sort === 'near' ? `<div class="loc">${ICON.pin}<span style="flex:1"><b style="font-weight:600">${here ? esc(here.label) : 'Where are you?'}</b><br><span style="color:var(--muted)">${here && here.live ? 'Updates as you move.' : 'Stays on this phone.'}</span></span><select id="spot" aria-label="Pick a spot"><option value="">Change</option><option value="__me">My location</option>${Object.keys(SPOTS).map(s=>`<option>${s}</option>`).join('')}</select></div>` : '';
   $('#app').innerHTML = `
     <div class="top"><span class="brand">${LOGO}NetworkingStack</span><span class="city">Atlanta</span></div>
-    <div class="hero"><h1>${title}</h1><span class="count"><b>${open}</b> open room${open===1?'':'s'}</span></div>
+    <div class="hero"><h1>${title}</h1></div>
     <div class="sticky">
-    <div class="days" role="tablist">${visibleDays.map(d => { const c = openCount(d); return `<button class="day ${d===state.day?'on':''}" data-day="${d}" role="tab" aria-selected="${d===state.day}"><small>${d===today?'Today':wk(d)}</small><b class="num">${dnum(d)}</b><i class="num">${c}</i></button>`; }).join('')}</div>
+    <div class="days" role="tablist">${visibleDays.map(d => { const c = openCount(d); return `<button class="day ${d===state.day?'on':''}" data-day="${d}" role="tab" aria-selected="${d===state.day}"><small>${d===today?'Today':wk(d)}</small><b class="num">${dnum(d)}</b></button>`; }).join('')}</div>
     <div class="controls">
-      <div class="seg"><button class="${state.sort==='soon'?'on':''}" data-sort="soon">Soonest</button><button class="${state.sort==='near'?'on':''}" data-sort="near">Closest</button></div>
       <div class="chips"><button class="chip icononly ${fc?'on':''}" id="openFilters" aria-label="Filters${fc?', '+fc+' on':''}">${ICON.filter}${fc?'<span class="fcount">'+fc+'</span>':''}</button>${QUICK.map(([k,l]) => `<button class="chip ${state.quick.includes(k)?'on':''}" data-quick="${k}">${l}</button>`).join('')}</div>
     </div>
+    <div class="listbar"><span class="count"><b class="num">${open}</b> open room${open===1?'':'s'}</span><div class="seg sm"><button class="${state.sort==='soon'?'on':''}" data-sort="soon">Soonest</button><button class="${state.sort==='near'?'on':''}" data-sort="near">Closest</button></div></div>
     </div>
     ${loc}
     <div style="margin-top:4px">${body}</div>
@@ -223,14 +225,18 @@ function renderList(){
 
 // ---------- details shared by the quick look and the page
 const lv = v => v === 'Mentioned' ? 'mentioned in the post' : v.toLowerCase();
+function parkingUrl(e){ const q = 'parking near ' + (e.address || [e.venue, e.area || 'Atlanta, GA'].filter(Boolean).join(', ')); return 'https://www.google.com/maps/search/' + encodeURIComponent(q); }
 function details(e){
   const rows = [];
   rows.push(['Cost', e.cost ? esc(e.cost) : '<span class="gap">Not posted</span>']);
+  const find = (e.address || e.venue || e.lat) ? ` <a class="inl" href="${parkingUrl(e)}" target="_blank" rel="noopener">Find parking nearby</a>` : '';
+  if (e.parking) rows.push(['Parking', esc(e.parking) + find]);
+  else if (e.parkingNote) rows.push(['Parking', `<span class="note">${esc(e.parkingNote)}</span>${find}`]);
+  else rows.push(['Parking', '<span class="gap">Not posted.</span>' + find]);
   const fd = [e.food && ('food ' + lv(e.food)), e.drinks && ('drinks ' + lv(e.drinks))].filter(Boolean).join(', ');
-  if (e.parking) rows.push(['Parking', esc(e.parking)]);
-  if (fd) rows.push(['Food or drinks', esc(fd.charAt(0).toUpperCase() + fd.slice(1))]);
-  if (!e.parking && !fd) rows.push(['Parking, food', '<span class="gap">Not posted yet</span>']);
-  else if (!e.parking) rows.push(['Parking', '<span class="gap">Not posted yet</span>']);
+  rows.push(['Food or drinks', fd ? esc(fd.charAt(0).toUpperCase() + fd.slice(1)) : '<span class="gap">Not posted</span>']);
+  const cad = cadence(e.repeats);
+  if (cad) rows.push(['How often', cad + (cad === 'Daily' && e.host ? ` <span class="gap">\u00b7 ${esc(e.host)} lists it every day</span>` : '')]);
   rows.push(['Ratings', '<span class="gap">No ratings yet</span>']);
   return `<dl class="dl">${rows.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 }
@@ -252,7 +258,7 @@ function statusPills(e){
     if (e.status === 'few' && e.spots) p.push(`<span class="pill warn">${e.spots} spot${e.spots>1?'s':''} left</span>`);
     if (e.approval) p.push('<span class="pill">Host approves sign-ups</span>');
   }
-  if (e.repeats && e.repeats !== 'also on other days') p.push(`<span class="pill">Repeats ${esc(e.repeats)}</span>`);
+  const cad = cadence(e.repeats); if (cad) p.push(`<span class="pill">${cad}</span>`);
   return `<div class="pills">${p.join('')}</div>`;
 }
 function hostLine(e){
@@ -455,8 +461,8 @@ function renderStack(){
   const list = set => [...set].map(i => byId[i]).filter(Boolean).filter(up).sort((a,b) => a._s - b._s);
   const g = list(going), s = list(saved).filter(e => !going.has(e.id)), w = list(watching);
   const f = [...following];
-  const seen = new Set(); const reg = EV.filter(e => e.repeats && /every|weekly|monday|tuesday|wednesday|thursday|friday|saturday|sunday/i.test(e.repeats) && up(e)).filter(e => { const k = e.title + e.venue; if (seen.has(k)) return false; seen.add(k); return true; });
-  const cad = r => /month/i.test(r) ? 'Monthly' : /other|bi/i.test(r) ? 'Every other week' : /day this week/i.test(r) ? 'Daily' : 'Weekly';
+  const seen = new Set(); const reg = EV.filter(e => cadence(e.repeats) && up(e)).filter(e => { const k = e.title + e.venue; if (seen.has(k)) return false; seen.add(k); return true; });
+  const cad = r => cadence(r) || 'Weekly';
   const when = e => `${e._d===today?'Today':e._d===tomorrow?'Tomorrow':wk(e._d)}${e.timeShown ? ' ' + tfull(e._s) : ''}`;
   const mini = (e, right='') => `<div class="mini"><a href="#/e/${e.id}"><span class="mt">${esc(e.title)}</span><span class="ms num">${when(e)}${e.venue ? ' · ' + esc(e.venue) : ''}</span></a>${right}</div>`;
   const empty = t => `<p class="emptyline">${t}</p>`;
