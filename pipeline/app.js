@@ -9,6 +9,7 @@ const ICON = {
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   bell:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>',
   filter:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+  car:'<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.2 5.5A2 2 0 0 1 8.1 4h7.8a2 2 0 0 1 1.9 1.5L19.3 10H20a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-1v1.5a1.5 1.5 0 0 1-3 0V18H8v1.5a1.5 1.5 0 0 1-3 0V18H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h.7zM7 10h10l-1.1-3.6a.6.6 0 0 0-.6-.4H8.7a.6.6 0 0 0-.6.4zm0 3.2a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zm10 0a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6z"/></svg>',
   pin:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--accent);flex:none"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
   nav:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
   back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
@@ -67,6 +68,7 @@ const dayLabel = k => k === today ? 'today' : k === tomorrow ? 'tomorrow' : wk(k
 
 // ---------- state
 let state = Object.assign({day: null, sort: 'soon', quick: [], kinds: [], cost: 'any', starts: 'any', dist: 0, hideFull: false, singles: false, noDaily: false}, sess.get('state', {}));
+state.sort = 'soon';
 state.quick = (state.quick || []).filter(q => ['business','socials','happyhour','free'].includes(q));
 const saveState = () => sess.set('state', state);
 const days = [...new Set(EV.map(e => e._d))].sort();
@@ -77,6 +79,8 @@ let here = sess.get('here', null), watchId = null;
 const SPOTS = {'Midtown':[33.7816,-84.3830],'Downtown':[33.7550,-84.3900],'Buckhead':[33.8480,-84.3733],'Old Fourth Ward':[33.7650,-84.3700],'West Midtown':[33.7860,-84.4120],'Decatur':[33.7748,-84.2963],'Sandy Springs':[33.9304,-84.3733],'Dunwoody':[33.9462,-84.3346],'Alpharetta':[34.0754,-84.2941],'Roswell':[34.0232,-84.3616],'Marietta':[33.9526,-84.5499],'Peachtree Corners':[33.9701,-84.2216]};
 function miles(a, b){ const R=3958.8, r=x=>x*Math.PI/180; const dl=r(b[0]-a[0]), dn=r(b[1]-a[1]); const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
 const distOf = e => (here && e.lat) ? miles(here.ll, [e.lat, e.lng]) : null;
+const driveMin = m => Math.max(3, Math.round(m * 1.35 / (m < 3 ? 17 : m < 10 ? 26 : 38) * 60 + 3));
+const fmtDrive = m => { const t = driveMin(m); return t < 60 ? t + ' min' : Math.floor(t/60) + ' hr ' + (t%60 ? t%60 + ' min' : ''); };
 const fmtMi = m => m < 10 ? m.toFixed(1) : Math.round(m) + '';
 
 // ---------- filtering
@@ -112,9 +116,9 @@ function addBtn(e){
   return `<div class="acts">${e.walkin ? '' : bellBtn(e)}<button class="add ${on?'on':''}" data-add="${e.id}" aria-label="${on?'Remove from':'Add to'} my stack" aria-pressed="${on}">${on?ICON.check:ICON.stackadd}</button></div>`;
 }
 function timeCell(e){
-  if (state.sort === 'near') { const m = distOf(e); const t = e.timeShown ? `<em class="at">${hm(e._s)} ${ap(e._s)}</em>` : '<em class="at">TBA</em>'; return (m == null ? '<span style="color:var(--faint)">?</span><small>mi</small>' : fmtMi(m) + '<small>mi</small>') + t; }
-  if (!e.timeShown) return '<span style="color:var(--faint)">TBA</span>';
-  return hm(e._s) + `<small>${ap(e._s)}</small>` + (isLive(e) ? '<em class="live">now</em>' : '');
+  const m = here ? distOf(e) : null, dr = m != null ? `<em class="at drv">${ICON.car}${fmtDrive(m)}</em>` : '';
+  if (!e.timeShown) return '<span style="color:var(--faint)">TBA</span>' + dr;
+  return hm(e._s) + `<small>${ap(e._s)}</small>` + (isLive(e) ? '<em class="live">now</em>' : '') + dr;
 }
 function closesLine(e){
   if (isFull(e) || e.walkin || !e.timeShown || isLive(e) || e._s <= now()) return '';
@@ -197,7 +201,6 @@ function renderList(){
   const isToday = state.day === today;
   const body = listBody(dayEvents, shown, isToday, n);
   const fc = filterCount();
-  const loc = state.sort === 'near' ? locBox('Stays on this phone.') : '';
   $('#app').innerHTML = `
     <div class="top"><span class="brand">${LOGO}<span class="bt"><b>NetworkingStack</b><small>Atlanta</small></span></span></div>
     <div class="sticky">
@@ -205,16 +208,17 @@ function renderList(){
     <div class="controls">
       ${chipRow(fc)}
     </div>
-    <div class="listbar"><span class="count">${cnt}</span>${sortSeg()}</div>
     </div>
-    ${loc}
-    <div style="margin-top:4px">${body}</div>
+    ${whereLine()}
+    <div>${withCount(body, cnt)}</div>
     ${footNote()}`;
   document.title = 'NetworkingStack · Atlanta';
 }
 const dayStrip = () => `<div class="days" role="tablist">${visibleDays.map(d => { const c = openCount(d); return `<button class="day ${d===state.day?'on':''}" data-day="${d}" role="tab" aria-selected="${d===state.day}"><small>${d===today?'Today':wk(d)}</small><b class="num">${dnum(d)}</b></button>`; }).join('')}</div>`;
 const chipRow = fc => `<div class="chips"><button class="chip icononly ${fc?'on':''}" id="openFilters" aria-label="Filters${fc?', '+fc+' on':''}">${ICON.filter}${fc?'<span class="fcount">'+fc+'</span>':''}</button>${QUICK.map(([k,l]) => `<button class="chip ${state.quick.includes(k)?'on':''}" data-quick="${k}">${l}</button>`).join('')}</div>`;
-const sortSeg = () => `<div class="seg sm"><button class="${state.sort==='soon'?'on':''}" data-sort="soon">Soonest</button><button class="${state.sort==='near'?'on':''}" data-sort="near">Closest</button></div>`;
+const spotSel = () => `<select id="spot" aria-label="Where are you?"><option value="">${here ? 'Change' : 'Set'}</option><option value="__me">My location</option><option value="__addr">Enter an address</option>${Object.keys(SPOTS).map(s=>`<option>${s}</option>`).join('')}</select>`;
+const whereLine = () => `<div class="whereline">${ICON.pin}<span class="wl">${here ? `Drive times from <b>${esc(here.label.replace(/^Near /,''))}</b>` : 'Add your location to see drive times'}</span>${spotSel()}</div><form id="addrForm" class="addr" hidden><input id="addr" type="text" placeholder="Address, place or zip" aria-label="Address" autocomplete="street-address"><button class="btn primary" type="submit">Go</button></form>`;
+const withCount = (body, cnt) => body.replace(/<div class="sec">([^<]*)<\/div>/, (m, l) => `<div class="sec first"><span>${l}</span><span class="secn">${cnt}</span></div>`);
 const locBox = note => `<form id="addrForm" class="addr" hidden><input id="addr" type="text" placeholder="Address, place or zip" aria-label="Address" autocomplete="street-address"><button class="btn primary" type="submit">Go</button></form><div class="loc">${ICON.pin}<span style="flex:1"><b style="font-weight:600">${here ? esc(here.label) : 'Where are you?'}</b><br><span style="color:var(--muted)">${here && here.live ? 'Updates as you move.' : note}</span></span><select id="spot" aria-label="Pick a spot"><option value="">Change</option><option value="__me">My location</option><option value="__addr">Enter an address</option>${Object.keys(SPOTS).map(s=>`<option>${s}</option>`).join('')}</select></div>`;
 const footNote = () => `<p style="font-size:12px;color:var(--faint);padding:24px 20px 0;margin:0">Preview build. Listings from Eventbrite, Luma, Meetup and Instagram, last pulled ${new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'}).format(new Date(D.built))}.</p>`;
 function listBody(dayEvents, shown, isToday, n){
@@ -300,7 +304,7 @@ function hostLine(e){
 function placeLine(e){
   const m = distOf(e);
   const place = [e.venue, e.area && e.area !== e.venue ? e.area : ''].filter(Boolean).join(', ') || 'Place not posted yet';
-  const dir = (e.address || e.venue || e.lat) ? `<a class="dir" href="${directionsUrl(e)}" target="_blank" rel="noopener">${ICON.nav}Directions${m != null ? ' · ' + fmtMi(m) + ' mi' : ''}</a>` : '';
+  const dir = (e.address || e.venue || e.lat) ? `<a class="dir" href="${directionsUrl(e)}" target="_blank" rel="noopener">${ICON.nav}Directions${m != null ? ' · ' + fmtDrive(m) : ''}</a>` : '';
   return `<div class="place"><span>${esc(place)}</span>${dir}</div>`;
 }
 function signupLabel(e){ if (e.kind === 'happyhour') return 'See the specials on ' + e.signup.platform; return e.signup.platform === 'Instagram' ? 'See the post on Instagram' : e.signup.platform === 'their site' ? 'Sign up on their site' : 'Sign up on ' + e.signup.platform; }
@@ -603,7 +607,7 @@ function railHtml(stackV){
   const ch = (group, val, label, on) => `<button class="${on?'on':''}" data-f="${group}" data-v="${val}" aria-pressed="${on}">${label}</button>`;
   const grp = (label, inner, note='') => `<div class="fg"><p class="q">${label}${note}</p><div class="pick">${inner}</div></div>`;
   return `${days}
-    <div class="rgroup"><p class="rh">Sort</p><div class="seg">${[['soon','Soonest'],['near','Closest']].map(([k,l]) => `<button class="${state.sort===k?'on':''}" data-sort="${k}" aria-pressed="${state.sort===k}">${l}</button>`).join('')}</div></div>
+    <div class="rgroup"><p class="rh">Where you are</p>${whereLine()}</div>
     <div class="rgroup"><p class="rh">Show</p><div class="rchips">${QUICK.map(([k,l]) => `<button class="chip ${state.quick.includes(k)?'on':''}" data-quick="${k}" aria-pressed="${state.quick.includes(k)}">${l}</button>`).join('')}</div></div>
     <div class="rgroup rfilters"><p class="rh">Filters${anyFilter() ? `<button id="resetF" class="rreset">Reset</button>` : ''}</p>
       ${grp('Kind of room', Object.entries(KIND).map(([k,l]) => ch('kind',k,l,state.kinds.includes(k))).join(''))}
@@ -630,14 +634,13 @@ function wideListHtml(){
     const dayEvents = EV.filter(e => e._d === state.day && !isOver(e));
     const shown = dayEvents.filter(passes);
     const cnt = countLabel(shown);
-    body = listBody(dayEvents, shown, state.day === today, n);
-    head = `<span class="count">${cnt} <span class="dk-day">${dayName(state.day)}, ${mon(state.day)}</span></span>`;
+    body = withCount(listBody(dayEvents, shown, state.day === today, n), cnt);
+    head = `<span class="count"><b>${dayName(state.day)}</b> <span class="dk-day">${mon(state.day)}</span></span>`;
   }
-  const loc = state.sort === 'near' ? locBox('Stays in this browser.') : '';
   const top = shell === 'desk'
     ? `<div class="dk-head">${head}</div>`
-    : `<div class="sticky">${dayStrip()}<div class="controls">${chipRow(fc)}</div><div class="listbar">${terms.length ? head : head + sortSeg()}</div></div>`;
-  return `${top}${loc}<div class="dk-rows">${body}</div>${footNote()}`;
+    : `<div class="sticky">${dayStrip()}<div class="controls">${chipRow(fc)}</div>${terms.length ? `<div class="listbar">${head}</div>` : ''}</div>`;
+  return `${top}${shell === 'desk' ? '' : whereLine()}<div class="dk-rows">${body}</div>${footNote()}`;
 }
 
 function wideStackHtml(){
@@ -794,7 +797,7 @@ function locate(){
     const ll = [p.coords.latitude, p.coords.longitude];
     const moved = !here || !here.live || miles(here.ll, ll) > 0.25;
     here = {label:'Near you', ll, live:true}; sess.set('here', here);
-    if (moved && state.sort === 'near' && !$('#sheet') && (wide() || !(location.hash||'').startsWith('#/e/'))) renderList();
+    if (moved && !$('#sheet') && (wide() || !(location.hash||'').startsWith('#/e/'))) renderList();
   }, () => toast('Location is off. Pick a spot instead.'), {enableHighAccuracy:false, timeout:10000, maximumAge:120000});
 }
 document.addEventListener('click', ev => {
@@ -833,11 +836,11 @@ document.addEventListener('click', ev => {
   if (t.id === 'moreShare') { if (navigator.share) navigator.share({text: $('#shareText').value}).catch(()=>{}); else toast('Use Copy the post on this browser.'); return; }
 });
 document.addEventListener('change', ev => {
-  if (ev.target.id === 'spot') { const v = ev.target.value; if (v === '__me') locate(); else if (v === '__addr') { const f = $('#addrForm'); if (f) { f.hidden = false; $('#addr').focus(); } ev.target.value = ''; } else if (SPOTS[v]) { if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; } here = {label:'Near ' + v, ll:SPOTS[v]}; sess.set('here', here); renderList(); } }
+  if (ev.target.id === 'spot') { const v = ev.target.value; if (v === '__me') locate(); else if (v === '__addr') { const f = $('#addrForm'); if (f) { f.hidden = false; $('#addr').focus(); } ev.target.value = ''; } else if (SPOTS[v]) { if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; } here = {label:'Near ' + v, ll:SPOTS[v]}; sess.set('here', here); rerender(); } }
 });
 window.addEventListener('hashchange', route);
 setInterval(() => { if (!$('#sheet') && (wide() || !(location.hash||'').startsWith('#/e/'))) rerender(); }, 60000);
-if (state.sort === 'near' && here && here.live) locate();
+if (here && here.live) locate();
 route();
 const due = Object.keys(signedUp).find(i => byId[i] && isOver(byId[i]) && !checkins[i]);
 if (due && !(location.hash||'').startsWith('#/e/')) setTimeout(() => checkin(due), 900);

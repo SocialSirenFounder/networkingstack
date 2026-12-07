@@ -292,7 +292,7 @@ def add_parking(events):
             continue
         note = r['parking'].strip().rstrip('.')
         cost = (r.get('cost') or '').strip()
-        if cost and cost.lower() not in note.lower():
+        if cost and cost.lower() not in note.lower() and '$' not in note and 'free' not in note.lower() and 'not posted' not in cost.lower():
             note += ' (' + cost + ')'
         e['parking'] = note
         e['parkingSrc'] = r.get('source')
