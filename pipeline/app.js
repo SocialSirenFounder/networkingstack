@@ -12,6 +12,7 @@ const ICON = {
   pin:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--accent);flex:none"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
   nav:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
   back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+  block:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M6 18L18 6"/></svg>',
   share:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/></svg>',
   stackadd:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M10 7L2.5 10.75 10 14.5l7.5-3.75z"/><path d="M2.5 14.75L10 18.5l7.5-3.75"/><path d="M19.5 2.5v6M16.5 5.5h6"/></svg>',
   plus:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
@@ -32,6 +33,7 @@ const sess = {
   get(k, d){ try { const v = sessionStorage.getItem('ns.'+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
   set(k, v){ try { sessionStorage.setItem('ns.'+k, JSON.stringify(v)); } catch(e){} }
 };
+const hk = h => String(h || '').toLowerCase().replace(/^@/, '').replace(/[^a-z0-9]/g, '');
 let blocked = new Set(store.get('blocked', [])), saved = new Set(store.get('saved', [])), watching = new Set(store.get('watching', [])), following = new Set(store.get('following', [])), going = new Set(store.get('going', []));
 let signedUp = store.get('signedUp', {}), checkins = store.get('checkins', {});
 const persist = () => { store.set('blocked',[...blocked]); store.set('saved',[...saved]); store.set('watching',[...watching]); store.set('following',[...following]); store.set('going',[...going]); store.set('signedUp',signedUp); store.set('checkins',checkins); };
@@ -55,6 +57,7 @@ function countdown(ms){
   if (m >= 60) { const h = Math.floor(m/60), r = m % 60; return h + 'h' + (r ? ' ' + r + 'm' : ''); }
   return m + 'm';
 }
+const isBlocked = e => !!e.host && [...blocked].some(b => hk(b) === hk(e.host));
 const isFull = e => e.status === 'full' || e.status === 'closed';
 const nextOf = e => EV.filter(x => x !== e && x.title === e.title && x.host === e.host && x._s > e._s && !isFull(x) && !isOver(x)).sort((a,b) => a._s - b._s)[0];
 const isLive = e => now() >= e._s && now() < e._e;
@@ -79,7 +82,7 @@ const fmtMi = m => m < 10 ? m.toFixed(1) : Math.round(m) + '';
 // ---------- filtering
 const QUICK = [['business','Business'],['socials','Socials'],['happyhour','Happy hour'],['free','$0']];
 function passes(e){
-  if (e.host && blocked.has(e.host)) return false;
+  if (isBlocked(e)) return false;
   if (state.noDaily && cadence(e.repeats) === 'Daily') return false;
   if (e.kind === 'singles' && !state.singles && !state.kinds.includes('singles')) return false;
   const k = new Set([...state.kinds, ...state.quick.filter(q => q !== 'free' && q !== 'socials')]);
@@ -116,7 +119,7 @@ function timeCell(e){
 function closesLine(e){
   if (isFull(e) || e.walkin || !e.timeShown || isLive(e) || e._s <= now()) return '';
   const ms = e._s - now();
-  if (ms > 48*3600e3) return '';
+  if (ms > 3600e3) return '';
   return `<span class="closes ${ms < 3600e3 ? 'soon' : ''}">${ICON.clock}Sign-up closes in ${countdown(ms)}</span>`;
 }
 function meta(e){
@@ -177,14 +180,20 @@ function stacksHtml(dayEvents){
 
 // ---------- main list
 const LOGO = '<svg class="logo" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4.2" rx="2.1" fill="currentColor"/><rect x="3" y="10" width="14" height="4.2" rx="2.1" fill="var(--accent)"/><rect x="3" y="16" width="10" height="4.2" rx="2.1" fill="currentColor" opacity=".35"/></svg>';
-const isRoom = e => !isFull(e) && e.kind !== 'happyhour' && !(e.host && blocked.has(e.host)) && !(state.noDaily && cadence(e.repeats) === 'Daily') && (e.kind !== 'singles' || state.singles || state.kinds.includes('singles'));
+const isRoom = e => !isFull(e) && e.kind !== 'happyhour' && !isBlocked(e) && !(state.noDaily && cadence(e.repeats) === 'Daily') && (e.kind !== 'singles' || state.singles || state.kinds.includes('singles'));
+function countLabel(shown){
+  const rooms = shown.filter(isRoom).length, hh = shown.filter(e => e.kind === 'happyhour' && !isFull(e)).length;
+  const r = `<b class="num">${rooms}</b> open room${rooms===1?'':'s'}`, h = `<b class="num">${hh}</b> happy hour${hh===1?'':'s'}`;
+  if (!rooms && hh) return h;
+  return state.quick.includes('happyhour') && hh ? `${r} <span class="plus">+</span> ${h}` : r;
+}
 const openCount = d => EV.filter(e => e._d === d && !isOver(e) && isRoom(e)).length;
 function renderList(){
   if (wide()) return renderWide();
   const n = now();
   const dayEvents = EV.filter(e => e._d === state.day && !isOver(e));
   const shown = dayEvents.filter(passes);
-  const open = dayEvents.filter(isRoom).length, hhOnly = state.quick.length === 1 && state.quick[0] === 'happyhour' && !state.kinds.length, hhN = dayEvents.filter(e => e.kind === 'happyhour').length;
+  const cnt = countLabel(shown);
   const isToday = state.day === today;
   const body = listBody(dayEvents, shown, isToday, n);
   const fc = filterCount();
@@ -196,7 +205,7 @@ function renderList(){
     <div class="controls">
       ${chipRow(fc)}
     </div>
-    <div class="listbar"><span class="count"><b class="num">${hhOnly ? hhN : open}</b> ${hhOnly ? 'happy hour' + (hhN===1?'':'s') : 'open room' + (open===1?'':'s')}</span>${sortSeg()}</div>
+    <div class="listbar"><span class="count">${cnt}</span>${sortSeg()}</div>
     </div>
     ${loc}
     <div style="margin-top:4px">${body}</div>
@@ -260,7 +269,6 @@ function details(e){
   if (cad) rows.push(['How often', cad + (cad === 'Daily' && e.host ? ` <span class="gap">\u00b7 ${esc(e.host)} lists it every day</span>` : '')]);
   if (e.lastTime) rows.push(['Last time', `${e.lastTime.n} went <span class="gap">\u00b7 ${mon(e.lastTime.date)}</span>`]);
   else if (e.groupTypical != null) rows.push(['Usually', `About ${e.groupTypical} go to this group’s events`]);
-  rows.push(['Ratings', '<span class="gap">No ratings yet</span>']);
   return `<dl class="dl">${rows.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 }
 function whenLine(e){
@@ -276,7 +284,7 @@ function statusPills(e){
   else if (e.walkin) p.push('<span class="pill">Just show up, no sign-up</span>');
   else {
     if (isLive(e)) p.push('<span class="pill ok">Happening now</span>');
-    else if (e.timeShown && e._s > now()) p.push(`<span class="pill ${e._s-now()<3600e3?'soon':''}">${ICON.clock}Sign-up closes in ${countdown(e._s-now())}</span>`);
+    else if (e.timeShown && e._s > now() && e._s - now() <= 3600e3) p.push(`<span class="pill ${e._s-now()<3600e3?'soon':''}">${ICON.clock}Sign-up closes in ${countdown(e._s-now())}</span>`);
     else p.push('<span class="pill ok">Open</span>');
     if (e.status === 'few' && e.spots) p.push(`<span class="pill warn">${e.spots} spot${e.spots>1?'s':''} left</span>`);
     if (e.approval) p.push('<span class="pill">Host approves sign-ups</span>');
@@ -287,7 +295,7 @@ function statusPills(e){
 function hostLine(e){
   if (!e.host) return '';
   const on = following.has(e.host);
-  return `<div class="hostline"><span>Hosted by <b>${esc(e.host)}</b></span><button class="follow ${on?'on':''}" data-follow="${esc(e.host)}">${on?'Following':'Follow'}</button></div><button class="blockhost" data-block="${esc(e.host)}">Not for you? Block ${esc(e.host)}</button>`;
+  return `<div class="hostline"><span>Hosted by <b>${esc(e.host)}</b></span><button class="follow ${on?'on':''}" data-follow="${esc(e.host)}">${on?'Following':'Follow'}</button></div>`;
 }
 function placeLine(e){
   const m = distOf(e);
@@ -299,7 +307,8 @@ function signupLabel(e){ if (e.kind === 'happyhour') return 'See the specials on
 function directionsUrl(e){ const q = e.address || [e.venue, e.area || 'Atlanta, GA'].filter(Boolean).join(', '); return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(e.lat ? e.lat + ',' + e.lng : q); }
 function headIcons(e){
   const on = inStack(e.id);
-  return `<div class="headicons"><button class="iconbtn" data-share="${e.id}" aria-label="Share">${ICON.share}</button>${e.walkin ? '' : bellBtn(e, 'iconbtn')}${isFull(e) ? '' : `<button class="iconbtn add ${on?'on':''}" data-add="${e.id}" aria-label="${on?'Remove from':'Add to'} my stack">${on?ICON.check:ICON.stackadd}</button>`}</div>`;
+  const blk = e.host ? `<button class="iconbtn blk" data-block="${esc(e.host)}" aria-label="Block ${esc(e.host)}" title="Block ${esc(e.host)}">${ICON.block}</button>` : '';
+  return `<div class="headicons">${blk}<button class="iconbtn" data-share="${e.id}" aria-label="Share">${ICON.share}</button>${e.walkin ? '' : bellBtn(e, 'iconbtn')}${isFull(e) ? '' : `<button class="iconbtn add ${on?'on':''}" data-add="${e.id}" aria-label="${on?'Remove from':'Add to'} my stack">${on?ICON.check:ICON.stackadd}</button>`}</div>`;
 }
 
 // ---------- quick look
@@ -463,7 +472,9 @@ function closeSheet(instant){
   setTimeout(() => { sh.remove(); shade && shade.remove(); }, 260);
   if (wide()) { const f = lastFocus; lastFocus = null; if (f && f !== document.body && document.contains(f)) f.focus({preventScroll:true}); }
 }
-let tt; function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('in'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('in'), 2600); }
+let tt; function toast(t){ const el = $('#toast'); el.classList.remove('act'); el.textContent = t; el.classList.add('in'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('in'), 2600); }
+function toastOff(){ const el = $('#toast'); el.classList.remove('in', 'act'); }
+function toastUndo(t, h){ const el = $('#toast'); el.innerHTML = `<span>${esc(t)}</span><button data-undoblock="${esc(h)}">Undo</button>`; el.classList.add('in', 'act'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('in', 'act'), 6000); }
 
 // ---------- event page
 function renderEvent(id){
@@ -479,7 +490,7 @@ function renderEvent(id){
     ${e.desc ? `<div class="block"><h3>From the listing</h3><p style="color:var(--muted)">${esc(e.desc)}</p></div>` : ''}
     <div class="block"><h3>Getting there</h3><p>${esc(e.address || [e.venue, e.area].filter(Boolean).join(', ') || 'Address not posted yet')}</p></div>
     <div class="block src"><h3>Where we found it</h3><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">${src}</ul>${e.listings > 1 ? '<p style="font-size:14px;color:var(--muted)">Posted in ' + e.listings + ' places. We merged them into one listing and link you to the best sign-up page.</p>' : ''}</div>
-    <div class="block"><h3>Ratings</h3><p style="font-size:14px;color:var(--muted)">No ratings yet. After the night, people who went answer a few taps (stars, what parking cost, food and drinks), and their answers fill in this page for the next person.</p></div>
+
     <div class="dock"><div style="grid-template-columns:52px 1fr"><button class="btn" data-share="${e.id}" aria-label="Share">${ICON.share}</button>${isFull(e) ? `<button class="btn primary" data-watch="${e.id}">${watching.has(e.id)?'Watching':'Notify me'}</button>` : `<button class="btn primary" data-go="${e.id}">${signupLabel(e)}</button>`}</div></div>
   </div>`;
   document.title = e.title + ' · NetworkingStack';
@@ -618,9 +629,9 @@ function wideListHtml(){
   } else {
     const dayEvents = EV.filter(e => e._d === state.day && !isOver(e));
     const shown = dayEvents.filter(passes);
-    const open = dayEvents.filter(isRoom).length, hhOnly = state.quick.length === 1 && state.quick[0] === 'happyhour' && !state.kinds.length, hhN = dayEvents.filter(e => e.kind === 'happyhour').length;
+    const cnt = countLabel(shown);
     body = listBody(dayEvents, shown, state.day === today, n);
-    head = `<span class="count"><b class="num">${hhOnly ? hhN : open}</b> ${hhOnly ? 'happy hour' + (hhN===1?'':'s') : 'open room' + (open===1?'':'s')} <span class="dk-day">${dayName(state.day)}, ${mon(state.day)}</span></span>`;
+    head = `<span class="count">${cnt} <span class="dk-day">${dayName(state.day)}, ${mon(state.day)}</span></span>`;
   }
   const loc = state.sort === 'near' ? locBox('Stays in this browser.') : '';
   const top = shell === 'desk'
@@ -665,7 +676,7 @@ function paneHtml(e){
     ${e.desc ? `<div class="block"><h3>From the listing</h3><p class="desc">${esc(e.desc)}</p></div>` : ''}
     <div class="block"><h3>Getting there</h3><p>${esc(e.address || [e.venue, e.area].filter(Boolean).join(', ') || 'Address not posted yet')}</p></div>
     <div class="block src"><h3>Where we found it</h3><ul>${src}</ul>${e.listings > 1 ? '<p class="small">Posted in ' + e.listings + ' places. We merged them into one listing and link you to the best sign-up page.</p>' : ''}</div>
-    <div class="block"><h3>Ratings</h3><p class="small">No ratings yet. After the night, people who went answer a few taps (stars, what parking cost, food and drinks), and their answers fill in this page for the next person.</p></div>
+
     <div class="pane-cta">${primary}</div>
   </article>`;
 }
@@ -795,7 +806,8 @@ document.addEventListener('click', ev => {
   if (d.watch) { ev.preventDefault(); const e = byId[d.watch]; if (watching.has(d.watch)) { watching.delete(d.watch); toast('Alert off.'); } else { watching.add(d.watch); toast(isFull(e) ? 'Alert on. We\u2019ll tell you if a spot opens.' : 'Alert on. We\u2019ll remind you before sign-up closes.'); } persist(); refreshButtons(); if (!$('#sheet')) rerender(); else if (t.classList.contains('btn')) closeSheet(); return; }
   if (d.going) { going.add(d.going); saved.delete(d.going); persist(); closeSheet(); toast('Marked as going. It’s in My stack.'); rerender(); return; }
   if (d.ungo) { going.delete(d.ungo); persist(); renderStack(); return; }
-  if (d.block) { const h = d.block; blocked.add(h); following.delete(h); persist(); closeSheet(true); toast('Blocked ' + h + '. Undo it anytime under Blocked hosts in My stack.'); if ((location.hash||'').startsWith('#/e/')) location.hash = '#/'; else { sel = null; rerender(); } return; }
+  if (d.undoblock) { blocked.delete(d.undoblock); persist(); toastOff(); toast('Unblocked ' + d.undoblock + '.'); rerender(); return; }
+  if (d.block) { const h = d.block; const n = EV.filter(x => hk(x.host) === hk(h) && !isOver(x)).length; blocked.add(h); following.delete(h); persist(); closeSheet(true); toastUndo(`Blocked ${h}. ${n} room${n===1?'':'s'} hidden, now and from now on.`, h); if ((location.hash||'').startsWith('#/e/')) location.hash = '#/'; else { sel = null; rerender(); } return; }
   if (d.unblock) { blocked.delete(d.unblock); persist(); toast('Unblocked ' + d.unblock + '.'); rerender(); const dl = document.querySelector('details.blocklist'); if (dl) dl.open = true; return; }
   if (d.follow) { const h = d.follow; if (following.has(h)) following.delete(h); else { following.add(h); toast('Following ' + h + '. You’ll see everything they post, on every event site we check.'); } persist(); document.querySelectorAll('[data-follow]').forEach(b => { if (b.dataset.follow === h) { b.classList.toggle('on', following.has(h)); b.textContent = following.has(h) ? 'Following' : 'Follow'; } }); if ((location.hash||'').startsWith('#/stack')) renderStack(); return; }
   if (d.open) { quick(d.open); return; }

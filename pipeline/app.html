@@ -91,7 +91,7 @@ h1{margin:0;font-size:32px;line-height:1.05;letter-spacing:-.025em;font-weight:7
 .nav a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0 3px;font-size:10.5px;font-weight:600;color:var(--faint)}.nav a svg{width:19px;height:19px}
 .nav a.on{color:var(--ink)}
 .btn{height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;border:1px solid var(--line);background:var(--card);width:100%}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:oklch(98.5% 0.005 80)}
+.btn.primary{height:56px;font-size:16.5px;border-radius:14px;background:var(--accent);border-color:var(--accent);color:oklch(98.5% 0.005 80)}
 .btn:active{transform:scale(.98)}
 .facts{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);margin:0}
 .facts div{padding:11px 13px;border-top:1px solid var(--line)}
@@ -130,7 +130,7 @@ textarea{font:inherit;font-size:15px;line-height:1.45;width:100%;min-height:130p
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--paper);border-top:1px solid var(--line);padding:12px 20px calc(14px + env(safe-area-inset-bottom))}
 .dock div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:52px 52px 1fr;gap:8px}
 .toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);opacity:0;background:var(--ink);color:var(--paper);padding:11px 16px;border-radius:12px;font-size:14px;z-index:20;max-width:340px;width:calc(100% - 40px);text-align:center;transition:all .2s ease-out;pointer-events:none}
-.toast.in{opacity:1;transform:translate(-50%,0)}
+.toast.in{opacity:1;transform:translate(-50%,0)}.toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px;text-align:left}.toast.act span{flex:1}.toast.act button{flex:none;font:inherit;font-weight:700;color:oklch(80% 0.12 50);padding:6px 4px}.iconbtn.blk{color:var(--faint)}.iconbtn.blk:hover{color:var(--ink)}.count .plus{color:var(--faint);margin:0 2px}
 .srow{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:12px 20px;border-top:1px solid var(--line);align-items:start;text-align:left;width:100%}
 .note{margin:18px 20px 0;padding:14px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.4}
 .src a{color:var(--accent);font-weight:600}
