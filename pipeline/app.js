@@ -17,7 +17,9 @@ const ICON = {
   check:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   bellIco:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>',
   bellOn:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4" fill="none"/></svg>',
-  li:'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7 9.5h2.6V18H7zM8.3 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.2 9.5h2.5v1.2c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.7z"/></svg>'
+  li:'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7 9.5h2.6V18H7zM8.3 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.2 9.5h2.5v1.2c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.7z"/></svg>',
+  x:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  search:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg>'
 };
 
 // ---------- storage
@@ -168,13 +170,35 @@ function stacksHtml(dayEvents){
 const LOGO = '<svg class="logo" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="4.2" rx="2.1" fill="currentColor"/><rect x="3" y="10" width="14" height="4.2" rx="2.1" fill="var(--accent)"/><rect x="3" y="16" width="10" height="4.2" rx="2.1" fill="currentColor" opacity=".35"/></svg>';
 const openCount = d => EV.filter(e => e._d === d && !isOver(e) && !isFull(e)).length;
 function renderList(){
+  if (wide()) return renderWide();
   const n = now();
   const dayEvents = EV.filter(e => e._d === state.day && !isOver(e));
   const shown = dayEvents.filter(passes);
   const open = dayEvents.filter(e => !isFull(e)).length;
-  const raw = (D.stats[state.day] || {}).raw || dayEvents.length;
   const isToday = state.day === today;
-  const title = isToday ? (hour(n) >= 15 ? 'Tonight' : 'Today') : wk(state.day, 'long');
+  const body = listBody(dayEvents, shown, isToday, n);
+  const fc = filterCount();
+  const loc = state.sort === 'near' ? locBox('Stays on this phone.') : '';
+  $('#app').innerHTML = `
+    <div class="top"><span class="brand">${LOGO}<span class="bt"><b>NetworkingStack</b><small>Atlanta</small></span></span></div>
+    <div class="sticky">
+    ${dayStrip()}
+    <div class="controls">
+      ${chipRow(fc)}
+    </div>
+    <div class="listbar"><span class="count"><b class="num">${open}</b> open room${open===1?'':'s'}</span>${sortSeg()}</div>
+    </div>
+    ${loc}
+    <div style="margin-top:4px">${body}</div>
+    ${footNote()}`;
+  document.title = 'NetworkingStack · Atlanta';
+}
+const dayStrip = () => `<div class="days" role="tablist">${visibleDays.map(d => { const c = openCount(d); return `<button class="day ${d===state.day?'on':''}" data-day="${d}" role="tab" aria-selected="${d===state.day}"><small>${d===today?'Today':wk(d)}</small><b class="num">${dnum(d)}</b></button>`; }).join('')}</div>`;
+const chipRow = fc => `<div class="chips"><button class="chip icononly ${fc?'on':''}" id="openFilters" aria-label="Filters${fc?', '+fc+' on':''}">${ICON.filter}${fc?'<span class="fcount">'+fc+'</span>':''}</button>${QUICK.map(([k,l]) => `<button class="chip ${state.quick.includes(k)?'on':''}" data-quick="${k}">${l}</button>`).join('')}</div>`;
+const sortSeg = () => `<div class="seg sm"><button class="${state.sort==='soon'?'on':''}" data-sort="soon">Soonest</button><button class="${state.sort==='near'?'on':''}" data-sort="near">Closest</button></div>`;
+const locBox = note => `<div class="loc">${ICON.pin}<span style="flex:1"><b style="font-weight:600">${here ? esc(here.label) : 'Where are you?'}</b><br><span style="color:var(--muted)">${here && here.live ? 'Updates as you move.' : note}</span></span><select id="spot" aria-label="Pick a spot"><option value="">Change</option><option value="__me">My location</option>${Object.keys(SPOTS).map(s=>`<option>${s}</option>`).join('')}</select></div>`;
+const footNote = () => `<p style="font-size:12px;color:var(--faint);padding:24px 20px 0;margin:0">Preview build. Listings from Eventbrite, Luma, Meetup and Instagram, last pulled ${new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'}).format(new Date(D.built))}.</p>`;
+function listBody(dayEvents, shown, isToday, n){
   let body = '';
   if (state.sort === 'near' && !here) {
     body = `<div class="empty">Share your location to see what’s closest.<br><br><button class="btn primary" id="useLoc" style="max-width:260px;margin:0 auto">Use my location</button><p style="font-size:13px;margin-top:14px">Or pick a spot above.</p></div>`;
@@ -205,21 +229,7 @@ function renderList(){
     groups.push(['Currently full', full]);
     groups.forEach(([h, list]) => { if (list.length) body += `<div class="sec">${h}</div>` + list.map(row).join(''); });
   }
-  const fc = filterCount();
-  const loc = state.sort === 'near' ? `<div class="loc">${ICON.pin}<span style="flex:1"><b style="font-weight:600">${here ? esc(here.label) : 'Where are you?'}</b><br><span style="color:var(--muted)">${here && here.live ? 'Updates as you move.' : 'Stays on this phone.'}</span></span><select id="spot" aria-label="Pick a spot"><option value="">Change</option><option value="__me">My location</option>${Object.keys(SPOTS).map(s=>`<option>${s}</option>`).join('')}</select></div>` : '';
-  $('#app').innerHTML = `
-    <div class="top"><span class="brand">${LOGO}<span class="bt"><b>NetworkingStack</b><small>Atlanta</small></span></span></div>
-    <div class="sticky">
-    <div class="days" role="tablist">${visibleDays.map(d => { const c = openCount(d); return `<button class="day ${d===state.day?'on':''}" data-day="${d}" role="tab" aria-selected="${d===state.day}"><small>${d===today?'Today':wk(d)}</small><b class="num">${dnum(d)}</b></button>`; }).join('')}</div>
-    <div class="controls">
-      <div class="chips"><button class="chip icononly ${fc?'on':''}" id="openFilters" aria-label="Filters${fc?', '+fc+' on':''}">${ICON.filter}${fc?'<span class="fcount">'+fc+'</span>':''}</button>${QUICK.map(([k,l]) => `<button class="chip ${state.quick.includes(k)?'on':''}" data-quick="${k}">${l}</button>`).join('')}</div>
-    </div>
-    <div class="listbar"><span class="count"><b class="num">${open}</b> open room${open===1?'':'s'}</span><div class="seg sm"><button class="${state.sort==='soon'?'on':''}" data-sort="soon">Soonest</button><button class="${state.sort==='near'?'on':''}" data-sort="near">Closest</button></div></div>
-    </div>
-    ${loc}
-    <div style="margin-top:4px">${body}</div>
-    <p style="font-size:12px;color:var(--faint);padding:24px 20px 0;margin:0">Preview build. Listings from Eventbrite, Luma, Meetup and Instagram, last pulled ${new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'}).format(new Date(D.built))}.</p>`;
-  document.title = 'NetworkingStack · Atlanta';
+  return body;
 }
 
 // ---------- details shared by the quick look and the page
@@ -371,7 +381,7 @@ function share(id, mode='going'){
     <textarea id="shareText" aria-label="Post text" style="min-height:240px">${esc(postText(e, mode))}</textarea>
     <button class="btn primary" id="copyShare">Copy the post</button>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" id="postLi">${ICON.li}Open LinkedIn</button><button class="btn" id="moreShare">Other apps</button></div>
-    <span style="font-size:13px;color:var(--muted);text-align:center">Copy first, then paste it into a new LinkedIn post.</span>`);
+    <span style="font-size:13px;color:var(--muted);text-align:center">Copy first, then paste it into a new LinkedIn post.</span>`, true);
 }
 
 // ---------- filters
@@ -384,7 +394,7 @@ function filters(){
     <div class="fg"><p class="q">Starts</p><div class="pick">${ch('starts','now','Happening now',state.starts==='now')}${ch('starts','2h','Next 2 hours',state.starts==='2h')}${ch('starts','any','Any time',state.starts==='any')}</div></div>
     <div class="fg"><p class="q">Distance${here?'':' <span style="font-weight:400;color:var(--faint)">(needs your location)</span>'}</p><div class="pick">${[[3,'Within 3 mi'],[10,'10 mi'],[25,'25 mi'],[0,'Any']].map(([v,l]) => ch('dist',v,l,state.dist===v)).join('')}</div></div>
     <button id="hideFull" style="display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;width:100%">Hide currently full<span class="toggle ${state.hideFull?'on':''}"></span></button>
-    <button class="btn primary" data-close>Show ${cnt} room${cnt===1?'':'s'}</button>`);
+    <button class="btn primary" data-close>Show ${cnt} room${cnt===1?'':'s'}</button>`, true);
 }
 
 // ---------- did you go
@@ -415,7 +425,10 @@ function checkin(id){
 }
 
 // ---------- sheet plumbing
-function openSheet(html){
+function openSheet(html, inplace){
+  // wide screens: a sheet that is already open (filters, share mode) updates in place instead of re-opening
+  if (inplace && wide() && $('#sheet')) { const sh = $('#sheet'); sh.innerHTML = '<div class="grab"></div>' + html; dialogify(sh); return; }
+  const back = wide() ? (lastFocus || document.activeElement) : null;
   closeSheet(true);
   const shade = document.createElement('div'); shade.className = 'shade'; shade.id = 'shade';
   const sh = document.createElement('section'); sh.className = 'sheet'; sh.id = 'sheet'; sh.setAttribute('role','dialog');
@@ -423,6 +436,7 @@ function openSheet(html){
   document.body.append(shade, sh);
   requestAnimationFrame(() => { shade.classList.add('in'); sh.classList.add('in'); });
   shade.onclick = () => closeSheet();
+  if (wide()) { lastFocus = back; dialogify(sh); sh.focus({preventScroll:true}); return; }
   let y0 = null; sh.addEventListener('touchstart', ev => { if (sh.scrollTop <= 0) y0 = ev.touches[0].clientY; }, {passive:true});
   sh.addEventListener('touchmove', ev => { if (y0 != null && ev.touches[0].clientY - y0 > 90) { y0 = null; closeSheet(); } }, {passive:true});
 }
@@ -431,11 +445,13 @@ function closeSheet(instant){
   if (instant) { sh.remove(); shade && shade.remove(); return; }
   sh.classList.remove('in'); shade && shade.classList.remove('in');
   setTimeout(() => { sh.remove(); shade && shade.remove(); }, 260);
+  if (wide()) { const f = lastFocus; lastFocus = null; if (f && f !== document.body && document.contains(f)) f.focus({preventScroll:true}); }
 }
 let tt; function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('in'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('in'), 2600); }
 
 // ---------- event page
 function renderEvent(id){
+  if (wide()) return renderWide();
   const e = byId[id]; if (!e) { location.hash = '#/'; return; }
   const src = e.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.platform)}</a>${s.host ? ' · ' + esc(s.host) : ''}</li>`).join('');
   $('#app').innerHTML = `<div class="page">
@@ -456,6 +472,13 @@ function renderEvent(id){
 
 // ---------- my stack
 function renderStack(){
+  if (wide()) return renderWide();
+  const html = `<div class="top"><span class="brand">${LOGO}<span class="bt"><b>NetworkingStack</b><small>Atlanta</small></span></span></div>
+    <div class="hero"><h1>My stack</h1><span class="count">Rooms you’re going to, saving or watching.</span></div>` + stackBody('on this phone');
+  $('#app').innerHTML = html;
+  document.title = 'My stack · NetworkingStack';
+}
+function stackBody(where){
   const up = e => !isOver(e);
   const list = set => [...set].map(i => byId[i]).filter(Boolean).filter(up).sort((a,b) => a._s - b._s);
   const g = list(going), s = list(saved).filter(e => !going.has(e.id)), w = list(watching);
@@ -465,17 +488,251 @@ function renderStack(){
   const when = e => `${e._d===today?'Today':e._d===tomorrow?'Tomorrow':wk(e._d)}${e.timeShown ? ' ' + tfull(e._s) : ''}`;
   const mini = (e, right='') => `<div class="mini"><a href="#/e/${e.id}"><span class="mt">${esc(e.title)}</span><span class="ms num">${when(e)}${e.venue ? ' · ' + esc(e.venue) : ''}</span></a>${right}</div>`;
   const empty = t => `<p class="emptyline">${t}</p>`;
-  let html = `<div class="top"><span class="brand">${LOGO}<span class="bt"><b>NetworkingStack</b><small>Atlanta</small></span></span></div>
-    <div class="hero"><h1>My stack</h1><span class="count">Rooms you’re going to, saving or watching.</span></div>`;
+  let html = '';
   html += `<div class="sec">Going</div>` + (g.length ? g.map(e => mini(e, `<button class="add sm on" data-ungo="${e.id}" aria-label="Not going">${ICON.check}</button>`)).join('') : empty('After you sign up somewhere, mark that you’re going and it lands here.'));
   html += `<div class="sec">Saved</div>` + (s.length ? s.map(e => mini(e, `<button class="add sm on" data-add="${e.id}" aria-label="Remove">${ICON.check}</button>`)).join('') : empty('Tap + on any room to save it.'));
   html += `<div class="sec">Alerts</div>` + (w.length ? w.map(e => mini(e, `<button class="bell sm on" data-watch="${e.id}" aria-label="Turn alert off">${ICON.bellOn}</button>`)).join('') : empty('Tap the bell on a room for a reminder before sign-up closes, or an alert when a full room opens up.'));
   html += `<div class="sec">Hosts you follow</div>` + (f.length ? f.map(h => { const nx = EV.filter(e => e.host === h && up(e)).sort((a,b)=>a._s-b._s)[0]; return `<div class="mini"><span class="minitext"><span class="mt">${esc(h)}</span><span class="ms">${nx ? 'Next: ' + esc(nx.title) + ', ' + when(nx) : 'Nothing posted this week yet'}</span></span><button class="follow on" data-follow="${esc(h)}">Following</button></div>`; }).join('') : empty('Follow a host to see every event they post, anywhere.'));
   if (reg.length) html += `<div class="sec">Regulars this week</div>` + reg.slice(0, 12).map(e => mini(e, `<span class="cad">${cad(e.repeats)}</span>`)).join('');
-  html += `<div class="note"><span><b style="font-weight:600">Your stack lives on this phone for now.</b> <span style="color:var(--muted)">Sign-in with LinkedIn and alerts by text or email come next.</span></span><button class="btn" style="height:44px;opacity:.6" disabled>${ICON.li}Sign in with LinkedIn (soon)</button></div>`;
-  $('#app').innerHTML = html;
-  document.title = 'My stack · NetworkingStack';
+  html += `<div class="note"><span><b style="font-weight:600">Your stack lives ${where} for now.</b> <span style="color:var(--muted)">Sign-in with LinkedIn and alerts by text or email come next.</span></span><button class="btn" style="height:44px;opacity:.6" disabled>${ICON.li}Sign in with LinkedIn (soon)</button></div>`;
+  return html;
 }
+
+// ---------- wide screens: tablet (760 to 1023) and desktop (1024 and up). Phones never run this.
+const mqWide = matchMedia('(min-width:760px)'), mqDesk = matchMedia('(min-width:1024px)');
+const wide = () => mqWide.matches, desk = () => mqDesk.matches;
+let shell = null, sel = null, selStack = null, q = '', lastFocus = null, paneFor = null, unpin = false, routed = null;
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const qTerms = () => norm(q).split(/\s+/).filter(Boolean);
+const matchQ = e => { const t = qTerms(); if (!t.length) return true; const hay = norm([e.title, e.host, e.venue, e.area].join(' ')); return t.every(w => hay.includes(w)); };
+const isStackView = () => (location.hash || '').startsWith('#/stack');
+const dayName = d => d === today ? 'Today' : d === tomorrow ? 'Tomorrow' : wk(d, 'long');
+
+function ensureShell(){
+  const m = desk() ? 'desk' : 'tab';
+  if (shell === m && $('#dkMain')) return;
+  shell = m; paneFor = null;
+  const ico = id => { const s = $('#' + id + ' svg'); return s ? s.outerHTML : ''; };
+  $('#app').innerHTML = `<header class="dk-top"><div class="dk-in">
+      <a class="brand" href="#/" aria-label="NetworkingStack Atlanta, all rooms">${LOGO}<span class="bt"><b>NetworkingStack</b><small>Atlanta</small></span></a>
+      <label class="search">${ICON.search}<input id="q" type="search" placeholder="Search rooms, hosts, places" autocomplete="off" spellcheck="false" aria-label="Search rooms, hosts and places"><kbd aria-hidden="true">/</kbd></label>
+      <nav class="tabs" aria-label="Main"><a href="#/" id="tab-rooms">${ico('nav-rooms')}Rooms</a><a href="#/stack" id="tab-stack">${ico('nav-stack')}My stack</a></nav>
+    </div></header>
+    <div class="dk-body">${m === 'desk' ? '<aside class="dk-rail" id="dkRail" aria-label="Days and filters"></aside>' : ''}<main class="dk-main" id="dkMain"></main><aside class="dk-pane" id="dkPane" aria-label="Room details"></aside></div><p class="sr" id="dkLive" aria-live="polite"></p>`;
+  const input = $('#q');
+  input.value = q;
+  input.addEventListener('input', () => {
+    q = input.value; sel = null;
+    if (isStackView() || (location.hash || '').startsWith('#/e/')) history.replaceState(null, '', '#/');
+    renderWide(); window.scrollTo(0, 0);
+  });
+}
+
+// focus survives a re-render: find the same control again by its data attributes
+function keepFocus(fn){
+  const a = document.activeElement, region = a && a.closest && a.closest('#dkRail,#dkMain,#dkPane');
+  let key = null;
+  if (region) { const attrs = [...a.attributes].filter(x => /^data-|^id$|^href$/.test(x.name)).map(x => `[${x.name}="${CSS.escape(x.value)}"]`).join(''); if (attrs) key = '#' + region.id + ' ' + a.tagName.toLowerCase() + attrs; }
+  fn();
+  if (key) { const el = document.querySelector(key); if (el) el.focus({preventScroll:true}); }
+}
+
+function renderWide(){
+  ensureShell();
+  const h = location.hash || '#/';
+  const stackV = h.startsWith('#/stack');
+  $('#tab-rooms').classList.toggle('on', !stackV); $('#tab-stack').classList.toggle('on', stackV);
+  [['#tab-rooms', !stackV], ['#tab-stack', stackV]].forEach(([s, on]) => on ? $(s).setAttribute('aria-current', 'page') : $(s).removeAttribute('aria-current'));
+  let pinned = false;
+  if (h.startsWith('#/e/')) { const e = byId[h.slice(4)]; if (e) { sel = e.id; pinned = true; if (visibleDays.includes(e._d)) state.day = e._d; } }
+  if (stackV && byId[h.slice(8)]) { selStack = h.slice(8); pinned = true; }
+  keepFocus(() => {
+    const rail = $('#dkRail'); if (rail) rail.innerHTML = railHtml(stackV);
+    $('#dkMain').innerHTML = stackV ? wideStackHtml() : wideListHtml();
+  });
+  const items = selectables();
+  let id = stackV ? selStack : sel;
+  const visible = items.some(x => x.id === id);
+  if (pinned && unpin && !visible) { pinned = false; history.replaceState(null, '', stackV ? '#/stack' : '#/'); }
+  unpin = false;
+  if (!id || (!visible && !pinned)) { const first = stackV ? items[0] : (items.find(x => !x.el.closest('.row.full')) || items[0]); id = first ? first.id : null; }
+  if (stackV) selStack = id; else sel = id;
+  markSel(); renderPane(id);
+  if (pinned && routed !== h) { const s = items.find(x => x.id === id); if (s) reveal(s.el.closest('.row,.mini'), true); }
+  routed = h;
+  const e = byId[id];
+  document.title = (location.hash || '').match(/^#\/(e|stack)\/./) && e ? e.title + ' · NetworkingStack' : stackV ? 'My stack · NetworkingStack' : 'NetworkingStack · Atlanta';
+}
+
+function railHtml(stackV){
+  const days = `<div class="rgroup"><p class="rh">Days</p><div class="rdays">${visibleDays.map(d => { const on = !stackV && d === state.day; return `<button class="rday ${on?'on':''}" data-day="${d}" aria-pressed="${on}"><span>${dayName(d)}</span><span class="num">${mon(d)}</span></button>`; }).join('')}</div></div>`;
+  if (stackV) return days + `<p class="rnote">Pick a day to go back to its rooms.</p>`;
+  const ch = (group, val, label, on) => `<button class="${on?'on':''}" data-f="${group}" data-v="${val}" aria-pressed="${on}">${label}</button>`;
+  const grp = (label, inner, note='') => `<div class="fg"><p class="q">${label}${note}</p><div class="pick">${inner}</div></div>`;
+  return `${days}
+    <div class="rgroup"><p class="rh">Sort</p><div class="seg">${[['soon','Soonest'],['near','Closest']].map(([k,l]) => `<button class="${state.sort===k?'on':''}" data-sort="${k}" aria-pressed="${state.sort===k}">${l}</button>`).join('')}</div></div>
+    <div class="rgroup"><p class="rh">Show</p><div class="rchips">${QUICK.map(([k,l]) => `<button class="chip ${state.quick.includes(k)?'on':''}" data-quick="${k}" aria-pressed="${state.quick.includes(k)}">${l}</button>`).join('')}</div></div>
+    <div class="rgroup rfilters"><p class="rh">Filters${anyFilter() ? `<button id="resetF" class="rreset">Reset</button>` : ''}</p>
+      ${grp('Kind of room', Object.entries(KIND).map(([k,l]) => ch('kind',k,l,state.kinds.includes(k))).join(''))}
+      ${grp('Cost', ch('cost','free','Free',state.cost==='free') + ch('cost','u20','Under $20',state.cost==='u20') + ch('cost','any','Any',state.cost==='any'))}
+      ${grp('Starts', ch('starts','now','Happening now',state.starts==='now') + ch('starts','2h','Next 2 hours',state.starts==='2h') + ch('starts','any','Any time',state.starts==='any'))}
+      ${grp('Distance', [[3,'Within 3 mi'],[10,'10 mi'],[25,'25 mi'],[0,'Any']].map(([v,l]) => ch('dist',v,l,state.dist===v)).join(''), here ? '' : ' <span class="qnote">(needs your location)</span>')}
+      <button id="hideFull" class="rtoggle" aria-pressed="${state.hideFull}">Hide currently full<span class="toggle ${state.hideFull?'on':''}"></span></button>
+    </div>
+    <p class="rkeys"><kbd>↑</kbd><kbd>↓</kbd> or <kbd>j</kbd><kbd>k</kbd> to move<br><kbd>Enter</kbd> to sign up, <kbd>/</kbd> to search</p>`;
+}
+
+function wideListHtml(){
+  const n = now(), terms = qTerms(), fc = filterCount();
+  let head, body;
+  if (terms.length) {
+    const res = EV.filter(e => e._d >= today && !isOver(e) && passes(e) && matchQ(e));
+    const by = state.sort === 'near' ? (a, b) => (distOf(a) ?? 1e9) - (distOf(b) ?? 1e9) : (a, b) => a._s - b._s;
+    body = visibleDays.map(d => { const l = res.filter(e => e._d === d); if (!l.length) return ''; const o = l.filter(e => !isFull(e)).sort(by), f = l.filter(isFull).sort(by); return `<div class="sec">${dayName(d)}<i>, ${mon(d)}</i></div>` + o.concat(f).map(row).join(''); }).join('');
+    head = `<span class="count"><b class="num">${res.length}</b> room${res.length===1?'':'s'} this week match “${esc(q.trim())}”</span><button class="clearq" id="clearQ">Clear search</button>`;
+    if (!res.length) body = `<div class="empty">Nothing this week matches “${esc(q.trim())}”${anyFilter() ? ' with these filters' : ''}.<br>Try a host, a venue or a part of town.</div>`;
+  } else {
+    const dayEvents = EV.filter(e => e._d === state.day && !isOver(e));
+    const shown = dayEvents.filter(passes);
+    const open = dayEvents.filter(e => !isFull(e)).length;
+    body = listBody(dayEvents, shown, state.day === today, n);
+    head = `<span class="count"><b class="num">${open}</b> open room${open===1?'':'s'} <span class="dk-day">${dayName(state.day)}, ${mon(state.day)}</span></span>`;
+  }
+  const loc = state.sort === 'near' ? locBox('Stays in this browser.') : '';
+  const top = shell === 'desk'
+    ? `<div class="dk-head">${head}</div>`
+    : `<div class="sticky">${dayStrip()}<div class="controls">${chipRow(fc)}</div><div class="listbar">${terms.length ? head : head + sortSeg()}</div></div>`;
+  return `${top}${loc}<div class="dk-rows">${body}</div>${footNote()}`;
+}
+
+function wideStackHtml(){
+  return `<div class="dk-head"><span class="count"><b>My stack</b> <span class="dk-day">Rooms you’re going to, saving or watching.</span></span></div>${stackBody('in this browser')}`;
+}
+
+function selectables(){
+  const m = $('#dkMain'); if (!m) return [];
+  return [...m.querySelectorAll('.rowmain[data-open], .mini a[href^="#/e/"]')].map(el => ({el, id: el.dataset.open || el.getAttribute('href').slice(4)}));
+}
+function markSel(){
+  const cur = isStackView() ? selStack : sel;
+  selectables().forEach(({el, id}) => { const on = id === cur; el.closest('.row,.mini').classList.toggle('sel', on); on ? el.setAttribute('aria-current', 'true') : el.removeAttribute('aria-current'); });
+}
+function renderPane(id){
+  const p = $('#dkPane'); if (!p) return;
+  const top = paneFor === id ? p.scrollTop : 0;
+  keepFocus(() => { p.innerHTML = paneHtml(byId[id]); });
+  p.scrollTop = top; paneFor = id;
+}
+function paneHtml(e){
+  if (!e) return isStackView()
+    ? `<div class="pane-empty"><b>Nothing in your stack yet.</b><span>Use + on any room to save it, and the bell for a reminder before sign-up closes.</span></div>`
+    : `<div class="pane-empty"><b>No room picked.</b><span>Pick a room from the list to see where it is, what it costs and how to sign up.</span></div>`;
+  const src = e.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.platform)}</a>${s.host ? ' · ' + esc(s.host) : ''}</li>`).join('');
+  const primary = isFull(e)
+    ? `<button class="btn primary" id="paneCta" data-watch="${e.id}">${watching.has(e.id) ? 'Alert on. We’ll tell you if a spot opens' : 'Alert me if a spot opens'}</button>`
+    : `<button class="btn primary" id="paneCta" data-go="${e.id}">${signupLabel(e)}</button>`;
+  return `<article class="pane-in" aria-labelledby="paneTitle">
+    <div class="qhead"><span class="eyebrow"><span class="kd k-${e.kind}"></span>${KIND[e.kind]}</span>${headIcons(e)}</div>
+    <h2 id="paneTitle">${esc(e.title)}</h2>
+    <div class="pane-when"><div class="when num">${whenLine(e)}</div>${placeLine(e)}</div>
+    ${statusPills(e)}
+    ${e.flags.map(f => `<div class="warnbox"><b>Heads-up.</b> ${esc(f.long)}</div>`).join('')}
+    ${details(e)}${hostLine(e)}
+    ${e.desc ? `<div class="block"><h3>From the listing</h3><p class="desc">${esc(e.desc)}</p></div>` : ''}
+    <div class="block"><h3>Getting there</h3><p>${esc(e.address || [e.venue, e.area].filter(Boolean).join(', ') || 'Address not posted yet')}</p></div>
+    <div class="block src"><h3>Where we found it</h3><ul>${src}</ul>${e.listings > 1 ? '<p class="small">Posted in ' + e.listings + ' places. We merged them into one listing and link you to the best sign-up page.</p>' : ''}</div>
+    <div class="block"><h3>Ratings</h3><p class="small">No ratings yet. After the night, people who went answer a few taps (stars, what parking cost, food and drinks), and their answers fill in this page for the next person.</p></div>
+    <div class="pane-cta">${primary}</div>
+  </article>`;
+}
+
+function select(id){
+  const stackV = isStackView(), e = byId[id]; if (!e) return;
+  if (stackV) selStack = id; else sel = id;
+  history.replaceState(null, '', (stackV ? '#/stack/' : '#/e/') + id); routed = location.hash;
+  if (!stackV && e._d !== state.day && visibleDays.includes(e._d)) { state.day = e._d; saveState(); const r = $('#dkRail'); if (r) keepFocus(() => { r.innerHTML = railHtml(false); }); }
+  markSel(); renderPane(id);
+  document.title = e.title + ' · NetworkingStack';
+  $('#dkLive').textContent = 'Showing ' + e.title;
+}
+function move(dir){
+  const items = selectables(); if (!items.length) return;
+  const cur = isStackView() ? selStack : sel;
+  let i = items.findIndex(x => x.el === document.activeElement);
+  if (i < 0) i = items.findIndex(x => x.id === cur);
+  const j = i < 0 ? 0 : Math.max(0, Math.min(items.length - 1, i + dir));
+  select(items[j].id);
+  const el = items[j].el;
+  if (document.activeElement && document.activeElement.id !== 'q') el.focus({preventScroll:true});
+  reveal(el.closest('.row,.mini'));
+}
+function reveal(el, center){
+  const head = $('#dkMain .dk-head') || $('#dkMain .sticky');
+  const top = head ? head.getBoundingClientRect().bottom : 64;
+  const r = el.getBoundingClientRect();
+  if (center && (r.top < top || r.bottom > innerHeight)) window.scrollBy(0, r.top - (top + innerHeight) / 2 + r.height / 2);
+  else if (r.top < top + 4) window.scrollBy(0, r.top - top - 36);
+  else if (r.bottom > innerHeight - 4) window.scrollBy(0, r.bottom - innerHeight + 24);
+}
+function clearSearch(){ q = ''; const i = $('#q'); if (i) i.value = ''; }
+function dialogify(sh){
+  sh.setAttribute('aria-modal', 'true'); sh.tabIndex = -1;
+  const h2 = sh.querySelector('h2'); if (h2) { h2.id = 'dlgTitle'; sh.setAttribute('aria-labelledby', 'dlgTitle'); }
+  sh.insertAdjacentHTML('afterbegin', `<button class="dlg-x" data-close aria-label="Close">${ICON.x}</button>`);
+}
+function trapTab(ev, sh){
+  const f = [...sh.querySelectorAll('button:not([disabled]),a[href],textarea,select,input')].filter(x => x.offsetParent !== null);
+  if (!f.length) return;
+  const first = f[0], last = f[f.length - 1], a = document.activeElement;
+  if (ev.shiftKey && (a === first || a === sh)) { ev.preventDefault(); last.focus(); }
+  else if (!ev.shiftKey && (a === last || !sh.contains(a))) { ev.preventDefault(); first.focus(); }
+}
+// clicks that behave differently on wide screens; returns true when handled
+function wideClick(ev, t, d){
+  if (d.open) { ev.preventDefault(); select(d.open); return true; }
+  if (t.matches('.mini a[href^="#/e/"]')) { ev.preventDefault(); select(t.getAttribute('href').slice(4)); return true; }
+  if (d.day) { state.day = d.day; saveState(); clearSearch(); sel = null; if (isStackView()) location.hash = '#/'; else { history.replaceState(null, '', '#/'); renderWide(); } window.scrollTo(0, 0); return true; }
+  if (t.id === 'clearQ') { clearSearch(); sel = null; history.replaceState(null, '', '#/'); renderWide(); window.scrollTo(0, 0); $('#q').focus(); return true; }
+  if (d.quick) { const k = d.quick; state.quick = state.quick.includes(k) ? state.quick.filter(x => x !== k) : [...state.quick, k]; }
+  else if (d.sort) { state.sort = d.sort; if (d.sort === 'near') locate(); }
+  else if (d.f) { const g = d.f, v = d.v; if (g === 'kind') state.kinds = state.kinds.includes(v) ? state.kinds.filter(x => x !== v) : [...state.kinds, v]; else if (g === 'dist') { state.dist = +v; if (+v && !here) locate(); } else state[g] = v; }
+  else if (t.id === 'resetF') Object.assign(state, {kinds:[], cost:'any', starts:'any', dist:0, hideFull:false, quick:[]});
+  else if (t.id === 'hideFull') state.hideFull = !state.hideFull;
+  else return false;
+  saveState(); unpin = true;
+  if ($('#sheet') && (d.f || t.id === 'resetF' || t.id === 'hideFull')) filters();
+  renderWide();
+  return true;
+}
+document.addEventListener('keydown', ev => {
+  if (!wide()) return;
+  const sh = $('#sheet');
+  if (sh) { if (ev.key === 'Escape') { ev.preventDefault(); closeSheet(); } else if (ev.key === 'Tab') trapTab(ev, sh); return; }
+  if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+  const a = document.activeElement, k = ev.key;
+  if (a && a.id === 'q') {
+    if (k === 'Escape') { ev.preventDefault(); if (q) { clearSearch(); sel = null; renderWide(); } else a.blur(); }
+    else if (k === 'ArrowDown' || k === 'ArrowUp') { ev.preventDefault(); move(k === 'ArrowDown' ? 1 : -1); }
+    else if (k === 'Enter') { ev.preventDefault(); const s = selectables().find(x => x.id === sel); if (s) { s.el.focus({preventScroll:true}); reveal(s.el.closest('.row')); } }
+    return;
+  }
+  if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return;
+  if (k === '/') { ev.preventDefault(); $('#q').focus(); $('#q').select(); return; }
+  if (k === 'ArrowDown' || k === 'j') { ev.preventDefault(); move(1); return; }
+  if (k === 'ArrowUp' || k === 'k') { ev.preventDefault(); move(-1); return; }
+  if (k === 'Enter') {
+    const item = selectables().find(x => x.el === a);
+    if (a && a !== document.body && !item) return; // a focused button or link does its own thing
+    if (item && item.id !== (isStackView() ? selStack : sel)) return; // first Enter on a row selects it
+    const cta = $('#paneCta'); if (cta) { ev.preventDefault(); cta.click(); }
+  }
+});
+function onMode(){
+  closeSheet(true); shell = null; lastFocus = null;
+  $('.nav').style.display = !wide() && (location.hash || '').startsWith('#/e/') ? 'none' : '';
+  rerender();
+}
+mqWide.addEventListener('change', onMode); mqDesk.addEventListener('change', onMode);
 
 // ---------- routing
 let inAppNav = false, firstRoute = true;
@@ -488,7 +745,7 @@ function route(){
   closeSheet(true);
   rerender();
 }
-function rerender(){ const h = location.hash || '#/'; if (h.startsWith('#/e/')) renderEvent(h.slice(4)); else if (h.startsWith('#/stack')) renderStack(); else renderList(); }
+function rerender(){ if (wide()) return renderWide(); const h = location.hash || '#/'; if (h.startsWith('#/e/')) renderEvent(h.slice(4)); else if (h.startsWith('#/stack')) renderStack(); else renderList(); }
 function refreshButtons(){
   document.querySelectorAll('[data-add]').forEach(b => { const on = inStack(b.dataset.add); b.classList.toggle('on', on); b.innerHTML = on ? ICON.check : ICON.plus; b.setAttribute('aria-pressed', on); });
   document.querySelectorAll('button.bell[data-watch]').forEach(b => { const on = watching.has(b.dataset.watch); b.classList.toggle('on', on); b.innerHTML = on ? ICON.bellOn : ICON.bellIco; b.setAttribute('aria-pressed', on); });
@@ -500,12 +757,13 @@ function locate(){
     const ll = [p.coords.latitude, p.coords.longitude];
     const moved = !here || !here.live || miles(here.ll, ll) > 0.25;
     here = {label:'Near you', ll, live:true}; sess.set('here', here);
-    if (moved && state.sort === 'near' && !$('#sheet') && !(location.hash||'').startsWith('#/e/')) renderList();
+    if (moved && state.sort === 'near' && !$('#sheet') && (wide() || !(location.hash||'').startsWith('#/e/'))) renderList();
   }, () => toast('Location is off. Pick a spot instead.'), {enableHighAccuracy:false, timeout:10000, maximumAge:120000});
 }
 document.addEventListener('click', ev => {
   const t = ev.target.closest('button,a'); if (!t) return;
   const d = t.dataset;
+  if (wide() && wideClick(ev, t, d)) return;
   if (d.add) { ev.preventDefault(); const i = d.add; if (inStack(i)) { saved.delete(i); going.delete(i); toast('Removed.'); } else { saved.add(i); toast('Saved to your stack.'); } persist(); refreshButtons(); if ((location.hash||'').startsWith('#/stack')) renderStack(); return; }
   if (d.addall) { const ids = d.addall.split(','); const all = ids.every(inStack); ids.forEach(i => all ? (saved.delete(i), going.delete(i)) : saved.add(i)); persist(); toast(all ? 'Removed from My stack.' : 'Added ' + ids.length + ' rooms to My stack.'); renderList(); return; }
   if (d.watch) { ev.preventDefault(); const e = byId[d.watch]; if (watching.has(d.watch)) { watching.delete(d.watch); toast('Alert off.'); } else { watching.add(d.watch); toast(isFull(e) ? 'Alert on. We\u2019ll tell you if a spot opens.' : 'Alert on. We\u2019ll remind you before sign-up closes.'); } persist(); refreshButtons(); if (!$('#sheet')) rerender(); else if (t.classList.contains('btn')) closeSheet(); return; }
@@ -536,7 +794,7 @@ document.addEventListener('change', ev => {
   if (ev.target.id === 'spot') { const v = ev.target.value; if (v === '__me') locate(); else if (SPOTS[v]) { if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; } here = {label:'Near ' + v, ll:SPOTS[v]}; sess.set('here', here); renderList(); } }
 });
 window.addEventListener('hashchange', route);
-setInterval(() => { if (!$('#sheet') && !(location.hash||'').startsWith('#/e/')) rerender(); }, 60000);
+setInterval(() => { if (!$('#sheet') && (wide() || !(location.hash||'').startsWith('#/e/'))) rerender(); }, 60000);
 if (state.sort === 'near' && here && here.live) locate();
 route();
 const due = Object.keys(signedUp).find(i => byId[i] && isOver(byId[i]) && !checkins[i]);
