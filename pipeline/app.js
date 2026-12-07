@@ -1,0 +1,523 @@
+(function(){
+const D = window.DATA, EV = D.events;
+const byId = Object.fromEntries(EV.map(e => [e.id, e]));
+const $ = (s, el=document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KIND = {business:'Business', startup:'Startup and investor', realestate:'Real estate', singles:'Singles', social:'Social', games:'Trivia and games'};
+const KSHORT = {business:'Business', startup:'Startup', realestate:'Real estate', singles:'Singles', social:'Social', games:'Games'};
+const ICON = {
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  bell:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>',
+  filter:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>',
+  pin:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="color:var(--accent);flex:none"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>',
+  nav:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z"/></svg>',
+  back:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+  share:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12v8h16v-8M12 3v13M7 8l5-5 5 5"/></svg>',
+  plus:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  check:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  li:'<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M7 9.5h2.6V18H7zM8.3 5.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zM11.2 9.5h2.5v1.2c.4-.7 1.3-1.4 2.6-1.4 2.7 0 3.2 1.8 3.2 4.1V18h-2.6v-4c0-1 0-2.2-1.4-2.2s-1.6 1-1.6 2.1V18h-2.7z"/></svg>'
+};
+
+// ---------- storage
+const store = {
+  get(k, d){ try { const v = localStorage.getItem('ns.'+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { localStorage.setItem('ns.'+k, JSON.stringify(v)); } catch(e){} }
+};
+const sess = {
+  get(k, d){ try { const v = sessionStorage.getItem('ns.'+k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+  set(k, v){ try { sessionStorage.setItem('ns.'+k, JSON.stringify(v)); } catch(e){} }
+};
+let saved = new Set(store.get('saved', [])), watching = new Set(store.get('watching', [])), following = new Set(store.get('following', [])), going = new Set(store.get('going', []));
+let signedUp = store.get('signedUp', {}), checkins = store.get('checkins', {});
+const persist = () => { store.set('saved',[...saved]); store.set('watching',[...watching]); store.set('following',[...following]); store.set('going',[...going]); store.set('signedUp',signedUp); store.set('checkins',checkins); };
+const inStack = id => saved.has(id) || going.has(id);
+
+// ---------- time (shown in Atlanta time)
+const TZ = 'America/New_York';
+const dayKey = d => new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+const hm = d => new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).format(d).replace(/ [AP]M/,'');
+const ap = d => new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric'}).format(d).slice(-2);
+const hour = d => +new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',hourCycle:'h23'}).format(d);
+const tfull = d => new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).format(d).replace(':00','');
+const wk = (k, f='short') => new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:f}).format(new Date(k+'T12:00:00Z'));
+const dnum = k => +k.slice(8);
+const mon = k => new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'short',day:'numeric'}).format(new Date(k+'T12:00:00Z'));
+EV.forEach(e => { e.walkin = e.signup.platform === 'Instagram'; e._s = new Date(e.start); e._e = e.end ? new Date(e.end) : new Date(e._s.getTime() + 2*3600e3); e._d = dayKey(e._s); });
+const now = () => new Date();
+function countdown(ms){
+  const m = Math.max(0, Math.round(ms/60000));
+  if (m >= 1440) { const d = Math.floor(m/1440), h = Math.floor((m % 1440)/60); return d + 'd' + (h ? ' ' + h + 'h' : ''); }
+  if (m >= 60) { const h = Math.floor(m/60), r = m % 60; return h + 'h' + (r ? ' ' + r + 'm' : ''); }
+  return m + 'm';
+}
+const isFull = e => e.status === 'full' || e.status === 'closed';
+const isLive = e => now() >= e._s && now() < e._e;
+const isOver = e => now() >= e._e;
+const dayLabel = k => k === today ? 'today' : k === tomorrow ? 'tomorrow' : wk(k, 'long');
+
+// ---------- state
+let state = Object.assign({day: null, sort: 'soon', quick: [], kinds: [], cost: 'any', starts: 'any', dist: 0, hideFull: false}, sess.get('state', {}));
+const saveState = () => sess.set('state', state);
+const days = [...new Set(EV.map(e => e._d))].sort();
+const today = dayKey(now()), tomorrow = dayKey(new Date(Date.now() + 864e5));
+const visibleDays = days.filter(d => d >= today);
+if (!state.day || !visibleDays.includes(state.day)) state.day = visibleDays[0] || days[days.length-1];
+let here = sess.get('here', null), watchId = null;
+const SPOTS = {'Midtown':[33.7816,-84.3830],'Downtown':[33.7550,-84.3900],'Buckhead':[33.8480,-84.3733],'Old Fourth Ward':[33.7650,-84.3700],'West Midtown':[33.7860,-84.4120],'Decatur':[33.7748,-84.2963],'Sandy Springs':[33.9304,-84.3733],'Dunwoody':[33.9462,-84.3346],'Alpharetta':[34.0754,-84.2941],'Roswell':[34.0232,-84.3616],'Marietta':[33.9526,-84.5499],'Peachtree Corners':[33.9701,-84.2216]};
+function miles(a, b){ const R=3958.8, r=x=>x*Math.PI/180; const dl=r(b[0]-a[0]), dn=r(b[1]-a[1]); const h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2; return 2*R*Math.asin(Math.sqrt(h)); }
+const distOf = e => (here && e.lat) ? miles(here.ll, [e.lat, e.lng]) : null;
+const fmtMi = m => m < 10 ? m.toFixed(1) : Math.round(m) + '';
+
+// ---------- filtering
+const QUICK = [['business','Business'],['startup','Startup'],['singles','Singles'],['social','Social'],['free','Free']];
+function passes(e){
+  const k = new Set([...state.kinds, ...state.quick.filter(q => q !== 'free')]);
+  if (state.quick.includes('social')) k.add('games');
+  if (state.quick.includes('business')) k.add('realestate');
+  if (k.size && !k.has(e.kind)) return false;
+  if ((state.cost === 'free' || state.quick.includes('free')) && !e.free) return false;
+  if (state.cost === 'u20' && !(e.free || (e.priceMin != null && e.priceMin < 20))) return false;
+  if (state.hideFull && isFull(e)) return false;
+  if (state.starts === 'now' && !isLive(e)) return false;
+  if (state.starts === '2h' && !(isLive(e) || (e._s - now() < 2*3600e3 && e._s > now()))) return false;
+  if (state.dist && here) { const m = distOf(e); if (m == null || m > state.dist) return false; }
+  return true;
+}
+const filterCount = () => state.kinds.length + (state.cost !== 'any') + (state.starts !== 'any') + (state.dist ? 1 : 0) + (state.hideFull ? 1 : 0);
+const anyFilter = () => filterCount() || state.quick.length;
+
+// ---------- rows
+function addBtn(e){
+  if (isFull(e)) return `<button class="notify ${watching.has(e.id)?'on':''}" data-watch="${e.id}" aria-label="Notify me if a spot opens">${ICON.bell}${watching.has(e.id)?'Watching':'Notify me'}</button>`;
+  const on = inStack(e.id);
+  return `<button class="add ${on?'on':''}" data-add="${e.id}" aria-label="${on?'Remove from':'Add to'} my stack" aria-pressed="${on}">${on?ICON.check:ICON.plus}</button>`;
+}
+function timeCell(e){
+  if (state.sort === 'near') { const m = distOf(e); return m == null ? '<span style="color:var(--faint)">?</span><small>mi</small>' : fmtMi(m) + '<small>mi</small>'; }
+  if (!e.timeShown) return '<span style="color:var(--faint)">TBA</span>';
+  let sub = `<small>${ap(e._s)}</small>`;
+  if (isLive(e)) sub = `<small>${ap(e._s)}</small><em class="live">now</em>`;
+  else if (!isFull(e) && !e.walkin && e._s > now()) { const ms = e._s - now(); sub = `<small>${ap(e._s)}</small><em class="${ms < 3600e3 ? 'soon' : ''}">in ${countdown(ms)}</em>`; }
+  return hm(e._s) + sub;
+}
+function meta(e){
+  const parts = [];
+  if (state.sort === 'near') { if (e.timeShown) parts.push(tfull(e._s)); const a = e.area || e.venue; if (a) parts.push(esc(a)); }
+  if (e.cost) parts.push(esc(e.cost));
+  parts.push(KSHORT[e.kind]);
+  if (e.listings > 1) parts.push(e.listings + ' listings');
+  if (e.status === 'few' && e.spots) parts.push(`<b class="warn">${e.spots} spot${e.spots>1?'s':''} left</b>`);
+  return parts.join(' · ');
+}
+function row(e){
+  const flag = e.flags[0] ? `<span class="flag">${esc(e.flags[0].short)}</span>` : (e.repeats && e.repeats !== 'also on other days' ? `<span class="rep">Repeats ${esc(e.repeats)}</span>` : '');
+  return `<div class="row ${isFull(e)?'full':''}"><button class="rowmain" data-open="${e.id}"><span class="tm num">${timeCell(e)}</span><span><span class="t">${esc(e.title)}</span><span class="m">${meta(e)}</span>${flag}</span></button>${addBtn(e)}</div>`;
+}
+
+// ---------- curated stacks: up to three rooms that fit one day, no overlaps, close together
+function buildStack(list){
+  const pool = list.filter(e => !isFull(e) && e.timeShown && !e.walkin && !e.flags.some(f => f.kind === 'series') && e._s > now()).sort((a,b) => a._s - b._s);
+  const score = e => (e.listings > 1 ? 2 : 0) + (e.going ? Math.min(3, e.going/30) : 0) + (e.cost ? .5 : 0) + (e.venue ? .5 : 0) + (e.approval ? -1 : 0);
+  let best = [];
+  for (let i = 0; i < pool.length; i++) {
+    const pick = [pool[i]];
+    for (const e of pool) {
+      const last = pick[pick.length-1];
+      if (pick.length >= 3) break;
+      if (e._s < new Date(last._e.getTime() - 15*60e3)) continue;
+      if (e._s - last._e > 4*3600e3) continue;
+      if (last.lat && e.lat && miles([last.lat,last.lng],[e.lat,e.lng]) > 8) continue;
+      if (pick.includes(e)) continue;
+      pick.push(e);
+    }
+    const s = pick.length * 10 + pick.reduce((a,e) => a + score(e), 0);
+    if (pick.length >= 2 && s > (best.s || 0)) { best = pick; best.s = s; }
+  }
+  return best.length >= 2 ? best : null;
+}
+function stacksHtml(dayEvents){
+  if (state.sort !== 'soon' || anyFilter()) return '';
+  const defs = [['business', 'The business stack', e => ['business','startup','realestate'].includes(e.kind)], ['social', 'The social stack', e => ['social','games'].includes(e.kind)], ['singles', 'The singles stack', e => e.kind === 'singles' || (e.kind === 'social' && /mingle|mixer|social|singles/i.test(e.title))]];
+  const cards = [];
+  const used = new Set();
+  for (const [k, title, fn] of defs) {
+    const s = buildStack(dayEvents.filter(e => fn(e) && !used.has(e.id)));
+    if (!s) continue;
+    s.forEach(e => used.add(e.id));
+    const all = s.every(e => inStack(e.id));
+    cards.push(`<div class="stackcard"><div class="sch"><b>${title}</b><span>${s.length} rooms, one ${dayLabel(state.day) === 'today' ? 'day' : 'day'}</span></div>
+      ${s.map(e => `<button class="scrow" data-open="${e.id}"><span class="num">${tfull(e._s)}</span><span>${esc(e.title)}</span></button>`).join('')}
+      <button class="btn stackadd ${all?'on':''}" data-addall="${s.map(e=>e.id).join(',')}" style="height:40px;font-size:14px;margin-top:4px">${all ? 'In your stack' : 'Add all ' + s.length + ' to my stack'}</button></div>`);
+  }
+  if (!cards.length) return '';
+  return `<div class="sec">Stacks for ${dayLabel(state.day) === 'today' ? 'today' : dayLabel(state.day)}</div><div class="stacks">${cards.join('')}</div>`;
+}
+
+// ---------- main list
+function renderList(){
+  const n = now();
+  const dayEvents = EV.filter(e => e._d === state.day && !isOver(e));
+  const shown = dayEvents.filter(passes);
+  const open = dayEvents.filter(e => !isFull(e)).length;
+  const raw = (D.stats[state.day] || {}).raw || dayEvents.length;
+  const isToday = state.day === today;
+  const title = isToday ? (hour(n) >= 15 ? 'Tonight' : 'Today') : wk(state.day, 'long');
+  let body = '';
+  if (state.sort === 'near' && !here) {
+    body = `<div class="empty">Share your location to see what’s closest.<br><br><button class="btn primary" id="useLoc" style="max-width:260px;margin:0 auto">Use my location</button><p style="font-size:13px;margin-top:14px">Or pick a spot above.</p></div>`;
+  } else if (!shown.length) {
+    body = `<div class="empty">${dayEvents.length ? 'Nothing matches these filters.' : 'Nothing left for this day.'}</div>`;
+  } else if (state.sort === 'near') {
+    const known = shown.filter(e => distOf(e) != null && !isFull(e)).sort((a,b) => distOf(a) - distOf(b));
+    const close = known.filter(e => distOf(e) <= 5), far = known.filter(e => distOf(e) > 5);
+    const unknown = shown.filter(e => distOf(e) == null && !isFull(e)), full = shown.filter(isFull);
+    if (close.length) body += `<div class="sec">Within 5 miles</div>` + close.map(row).join('');
+    if (far.length) body += `<div class="sec">Further out</div>` + far.map(row).join('');
+    if (unknown.length) body += `<div class="sec">Distance not known yet</div>` + unknown.map(row).join('');
+    if (full.length) body += `<div class="sec">Currently full</div>` + full.map(row).join('');
+  } else {
+    const open_ = shown.filter(e => !isFull(e)), full = shown.filter(isFull);
+    const timed = open_.filter(e => e.timeShown), untimed = open_.filter(e => !e.timeShown);
+    const groups = [];
+    if (isToday) {
+      groups.push(['Happening now', timed.filter(isLive)]);
+      groups.push(['Starting soon', timed.filter(e => e._s > n && e._s - n <= 3*3600e3)]);
+      groups.push(['Later', timed.filter(e => e._s - n > 3*3600e3)]);
+    } else {
+      groups.push(['Morning', timed.filter(e => hour(e._s) < 12)]);
+      groups.push(['Afternoon', timed.filter(e => hour(e._s) >= 12 && hour(e._s) < 17)]);
+      groups.push(['Evening', timed.filter(e => hour(e._s) >= 17)]);
+    }
+    groups.push(['Time not posted yet', untimed]);
+    groups.push(['Currently full', full]);
+    body = stacksHtml(dayEvents);
+    groups.forEach(([h, list]) => { if (list.length) body += `<div class="sec">${h}</div>` + list.map(row).join(''); });
+  }
+  const fc = filterCount();
+  const loc = state.sort === 'near' ? `<div class="loc">${ICON.pin}<span style="flex:1"><b style="font-weight:600">${here ? esc(here.label) : 'Where are you?'}</b><br><span style="color:var(--muted)">${here && here.live ? 'Updates as you move.' : 'Stays on this phone.'}</span></span><select id="spot" aria-label="Pick a spot"><option value="">Change</option><option value="__me">My location</option>${Object.keys(SPOTS).map(s=>`<option>${s}</option>`).join('')}</select></div>` : '';
+  $('#app').innerHTML = `
+    <div class="top"><span class="brand">NetworkingStack</span><span class="city">Atlanta</span></div>
+    <div class="hero"><h1>${title}</h1><span class="count"><b>${open} open room${open===1?'':'s'}</b> <span>· from ${raw} listings</span></span></div>
+    <div class="days" role="tablist">${visibleDays.map(d => `<button class="day ${d===state.day?'on':''}" data-day="${d}" role="tab" aria-selected="${d===state.day}"><small>${d===today?'Today':wk(d)}</small><b class="num">${dnum(d)}</b></button>`).join('')}</div>
+    <div class="controls">
+      <div class="seg"><button class="${state.sort==='soon'?'on':''}" data-sort="soon">Soonest</button><button class="${state.sort==='near'?'on':''}" data-sort="near">Closest</button></div>
+      <div class="chips"><button class="chip ${fc?'on':''}" id="openFilters" style="font-weight:600">${ICON.filter}Filters${fc?' · '+fc:''}</button>${QUICK.map(([k,l]) => `<button class="chip ${state.quick.includes(k)?'on':''}" data-quick="${k}">${l}</button>`).join('')}</div>
+    </div>
+    ${loc}
+    <div style="margin-top:4px">${body}</div>
+    <p style="font-size:12px;color:var(--faint);padding:24px 20px 0;margin:0">Preview build. Listings from Eventbrite, Luma, Meetup and Instagram, last pulled ${new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'}).format(new Date(D.built))}.</p>`;
+  document.title = 'NetworkingStack · Atlanta';
+}
+
+// ---------- details shared by the quick look and the page
+const lv = v => v === 'Mentioned' ? 'mentioned in the post' : v.toLowerCase();
+function details(e){
+  const rows = [];
+  rows.push(['Cost', e.cost ? esc(e.cost) : '<span class="gap">Not posted</span>']);
+  const fd = [e.food && ('food ' + lv(e.food)), e.drinks && ('drinks ' + lv(e.drinks))].filter(Boolean).join(', ');
+  if (e.parking) rows.push(['Parking', esc(e.parking)]);
+  if (fd) rows.push(['Food or drinks', esc(fd.charAt(0).toUpperCase() + fd.slice(1))]);
+  if (!e.parking && !fd) rows.push(['Parking, food', '<span class="gap">Not posted yet</span>']);
+  else if (!e.parking) rows.push(['Parking', '<span class="gap">Not posted yet</span>']);
+  rows.push(['Ratings', '<span class="gap">No ratings yet</span>']);
+  return `<dl class="dl">${rows.map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+}
+function whenLine(e){
+  const w = `${wk(e._d)}, ${mon(e._d)}`;
+  if (!e.timeShown) return `${w} · time not posted yet`;
+  let s = `${w} · ${tfull(e._s)}${e.end ? ' to ' + tfull(e._e) : ''}`;
+  return s;
+}
+function statusPills(e){
+  const p = [];
+  if (e.status === 'full') p.push('<span class="pill off">Currently full</span>');
+  else if (e.status === 'closed') p.push('<span class="pill off">Sign-up closed</span>');
+  else if (e.walkin) p.push('<span class="pill">No sign-up posted</span>');
+  else {
+    if (isLive(e)) p.push('<span class="pill ok">Happening now</span>');
+    else if (e.timeShown && e._s > now()) p.push(`<span class="pill ${e._s-now()<3600e3?'soon':''}">${ICON.clock}Sign-up closes in ${countdown(e._s-now())}</span>`);
+    else p.push('<span class="pill ok">Open</span>');
+    if (e.status === 'few' && e.spots) p.push(`<span class="pill warn">${e.spots} spot${e.spots>1?'s':''} left</span>`);
+    if (e.approval) p.push('<span class="pill">Host approves sign-ups</span>');
+  }
+  if (e.repeats && e.repeats !== 'also on other days') p.push(`<span class="pill">Repeats ${esc(e.repeats)}</span>`);
+  return `<div class="pills">${p.join('')}</div>`;
+}
+function hostLine(e){
+  if (!e.host) return '';
+  const on = following.has(e.host);
+  return `<div class="hostline"><span>Hosted by <b>${esc(e.host)}</b></span><button class="follow ${on?'on':''}" data-follow="${esc(e.host)}">${on?'Following':'Follow'}</button></div>`;
+}
+function placeLine(e){
+  const m = distOf(e);
+  const place = [e.venue, e.area && e.area !== e.venue ? e.area : ''].filter(Boolean).join(', ') || 'Place not posted yet';
+  const dir = (e.address || e.venue || e.lat) ? `<a class="dir" href="${directionsUrl(e)}" target="_blank" rel="noopener">${ICON.nav}Directions${m != null ? ' · ' + fmtMi(m) + ' mi' : ''}</a>` : '';
+  return `<div class="place"><span>${esc(place)}</span>${dir}</div>`;
+}
+function signupLabel(e){ return e.signup.platform === 'Instagram' ? 'See the post on Instagram' : e.signup.platform === 'their site' ? 'Sign up on their site' : 'Sign up on ' + e.signup.platform; }
+function directionsUrl(e){ const q = e.address || [e.venue, e.area || 'Atlanta, GA'].filter(Boolean).join(', '); return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(e.lat ? e.lat + ',' + e.lng : q); }
+function headIcons(e){
+  const on = inStack(e.id);
+  return `<div class="headicons"><button class="iconbtn" data-share="${e.id}" aria-label="Share">${ICON.share}</button>${isFull(e) ? '' : `<button class="iconbtn add ${on?'on':''}" data-add="${e.id}" aria-label="${on?'Remove from':'Add to'} my stack">${on?ICON.check:ICON.plus}</button>`}</div>`;
+}
+
+// ---------- quick look
+function quick(id){
+  const e = byId[id]; if (!e) return;
+  const fl = e.flags.map(f => `<div class="warnbox">${esc(f.long)}</div>`).join('');
+  const primary = isFull(e)
+    ? `<button class="btn primary" data-watch="${e.id}">${watching.has(e.id) ? 'Watching for a spot' : 'Notify me if a spot opens'}</button>`
+    : `<button class="btn primary" data-go="${e.id}">${signupLabel(e)}</button>`;
+  openSheet(`
+    <div class="qhead"><span class="eyebrow">${KIND[e.kind]}</span>${headIcons(e)}</div>
+    <h2 style="margin-top:-6px">${esc(e.title)}</h2>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <div class="when num">${whenLine(e)}</div>
+      ${placeLine(e)}
+    </div>
+    ${statusPills(e)}${fl}${details(e)}${hostLine(e)}
+    ${primary}
+    <a href="#/e/${e.id}" style="align-self:center;font-size:14px;font-weight:600;color:var(--accent);padding:4px">More details →</a>`);
+}
+
+// ---------- sign-up, heads-up, did-you-sign-up
+let pendingGo = null;
+function go(id, force){
+  const e = byId[id];
+  if (e.flags.length && !force) {
+    openSheet(`<div style="display:flex;flex-direction:column;gap:4px"><span class="eyebrow">${esc(e.title)}${e.timeShown ? ' · ' + tfull(e._s) : ''}</span><h2>Quick heads-up before you go</h2></div>
+      ${e.flags.map(f => `<div class="warnbox">${esc(f.long)}</div>`).join('')}
+      <p style="margin:0;font-size:15px;color:var(--muted)">It’s probably a simple mix-up. Ask the host before you head out. Once they fix it, we pick it up on our next check.</p>
+      <button class="btn primary" data-go-now="${e.id}">Continue to ${esc(e.signup.platform === 'their site' ? 'their site' : e.signup.platform)}</button>
+      <button class="btn" data-close>Back</button>`);
+    return;
+  }
+  signedUp[id] = Date.now(); persist();
+  pendingGo = id;
+  window.open(e.signup.url, '_blank', 'noopener');
+  closeSheet();
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || !pendingGo) return;
+  const id = pendingGo; pendingGo = null; const e = byId[id];
+  if (!e || going.has(id) || e.walkin) return;
+  setTimeout(() => openSheet(`<h2>Did you sign up for ${esc(e.title)}?</h2>
+    <p style="margin:0;color:var(--muted)">Mark it and it goes to My stack. We’ll watch it for changes, like a new time, a new place or a cancellation.</p>
+    <button class="btn primary" data-going="${id}">Yes, I’m going</button><button class="btn" data-close>Not yet</button>`), 400);
+});
+
+// ---------- LinkedIn post
+function postText(e, mode){
+  const day = dayLabel(e._d);
+  const Day = day.charAt(0).toUpperCase() + day.slice(1);
+  const time = e.timeShown ? tfull(e._s) : '';
+  const vw = (e.venue || '').toLowerCase().replace(/[^a-z0-9 ]/g,'').split(' ').filter(w => w.length > 3)[0];
+  const where = e.venue && !(vw && e.title.toLowerCase().includes(vw)) ? ` at ${e.venue}` : '';
+  const url = location.origin + location.pathname + '?ref=li#/e/' + e.id;
+  const cost = e.cost === 'Free' ? 'Free to get in.' : e.cost ? `Tickets ${e.cost.replace(/^Free, or up to/, 'free, or up to')}.` : '';
+  const crowd = {
+    business: 'Good room for meeting people who are actually building things in Atlanta.',
+    startup: 'Founders, operators and investors, all in one room. Exactly the kind of night where one conversation changes your quarter.',
+    realestate: 'Investors, agents and lenders who are actively doing deals in Atlanta. Bring questions.',
+    singles: 'Low pressure, good people, and maybe the start of something.',
+    social: 'No pitch decks, no name-tag awkwardness. Just good people and a good spot.',
+    games: 'Teams are better with friends, and I’m short a teammate or two.'
+  }[e.kind];
+  const head = `${Day}${time ? ', ' + time : ''}: ${e.title}${where}.`;
+  if (mode === 'ask') return [
+    `Who wants to come with me ${day}?`,
+    ``,
+    `${e.title}${where}${time ? ', ' + time : ''}.`,
+    ``,
+    crowd,
+    ``,
+    `I\u2019d rather walk in with a friend than a name tag. Comment or DM me and let\u2019s go together.`,
+    ``,
+    [cost, 'Details and sign-up:'].filter(Boolean).join(' '),
+    url
+  ].join('\n');
+  return [
+    head,
+    ``,
+    `I\u2019ll be in the room. ${crowd}`,
+    ``,
+    `Going too? Comment below and we\u2019ll find each other there.`,
+    ``,
+    [cost, 'Details and sign-up:'].filter(Boolean).join(' '),
+    url
+  ].join('\n');
+}
+function share(id, mode='going'){
+  const e = byId[id];
+  openSheet(`<div style="display:flex;flex-direction:column;gap:4px"><span class="eyebrow">${esc(e.title)}</span><h2>Post it on LinkedIn</h2></div>
+    <div class="pick">${[['going','I’m going'],['ask','Who wants to go?']].map(([k,l]) => `<button class="${k===mode?'on':''}" data-sharemode="${k}" data-id="${id}">${l}</button>`).join('')}</div>
+    <textarea id="shareText" aria-label="Post text" style="min-height:240px">${esc(postText(e, mode))}</textarea>
+    <button class="btn primary" id="copyShare">Copy the post</button>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" id="postLi">${ICON.li}Open LinkedIn</button><button class="btn" id="moreShare">Other apps</button></div>
+    <span style="font-size:13px;color:var(--muted);text-align:center">Copy first, then paste it into a new LinkedIn post.</span>`);
+}
+
+// ---------- filters
+function filters(){
+  const ch = (group, val, label, on) => `<button class="${on?'on':''}" data-f="${group}" data-v="${val}">${label}</button>`;
+  const cnt = EV.filter(e => e._d === state.day && !isOver(e) && passes(e)).length;
+  openSheet(`<div style="display:flex;justify-content:space-between;align-items:baseline"><h2>Filters</h2><button id="resetF" style="font-size:14px;font-weight:600;color:var(--muted)">Reset</button></div>
+    <div class="fg"><p class="q">Kind of room</p><div class="pick">${Object.entries(KIND).map(([k,l]) => ch('kind',k,l,state.kinds.includes(k))).join('')}</div></div>
+    <div class="fg"><p class="q">Cost</p><div class="pick">${ch('cost','free','Free',state.cost==='free')}${ch('cost','u20','Under $20',state.cost==='u20')}${ch('cost','any','Any',state.cost==='any')}</div></div>
+    <div class="fg"><p class="q">Starts</p><div class="pick">${ch('starts','now','Happening now',state.starts==='now')}${ch('starts','2h','Next 2 hours',state.starts==='2h')}${ch('starts','any','Any time',state.starts==='any')}</div></div>
+    <div class="fg"><p class="q">Distance${here?'':' <span style="font-weight:400;color:var(--faint)">(needs your location)</span>'}</p><div class="pick">${[[3,'Within 3 mi'],[10,'10 mi'],[25,'25 mi'],[0,'Any']].map(([v,l]) => ch('dist',v,l,state.dist===v)).join('')}</div></div>
+    <button id="hideFull" style="display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;width:100%">Hide currently full<span class="toggle ${state.hideFull?'on':''}"></span></button>
+    <button class="btn primary" data-close>Show ${cnt} room${cnt===1?'':'s'}</button>`);
+}
+
+// ---------- did you go
+function checkin(id){
+  const e = byId[id];
+  const a = {went:null, stars:0, parking:null, food:null, drinks:null};
+  const grp = (q, key, opts) => `<div class="fg"><p class="q">${q}</p><div class="pick">${opts.map(o => `<button data-ci="${key}" data-v="${o}">${o}</button>`).join('')}</div></div>`;
+  openSheet(`<div style="display:flex;justify-content:space-between"><span class="eyebrow">${wk(e._d,'long')}${e.venue ? ' · ' + esc(e.venue) : ''}</span><button data-skip="${id}" style="font-size:14px;font-weight:600;color:var(--muted)">Skip</button></div>
+    <h2>Did you make it to ${esc(e.title)}?</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn" data-ci="went" data-v="yes">Yes, I went</button><button class="btn" data-ci="went" data-v="no">No</button></div>
+    <div id="ciMore" style="display:none;flex-direction:column;gap:18px">
+      <div class="fg"><p class="q">How was it?</p><div id="stars" style="display:flex;gap:6px;color:var(--accent)">${[1,2,3,4,5].map(i => `<button data-star="${i}" aria-label="${i} star${i>1?'s':''}"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></button>`).join('')}</div></div>
+      ${grp('What did parking cost?','parking',['$0','$1 to 5','$6 to 10','$11 to 20','$20+','Didn’t drive'])}
+      ${grp('Food?','food',['None','Snacks','Free meal','Paid'])}
+      ${grp('Drinks?','drinks',['None','Free','Paid'])}
+      <textarea id="ciNote" placeholder="Add a note (optional)" style="min-height:70px"></textarea>
+    </div>
+    <button class="btn primary" id="ciDone" data-id="${id}">Done</button>`);
+  const sh = $('#sheet');
+  sh.addEventListener('click', ev => {
+    const b = ev.target.closest('[data-ci],[data-star]'); if (!b) return;
+    if (b.dataset.star) { a.stars = +b.dataset.star; [...sh.querySelectorAll('[data-star] svg')].forEach((s,i) => s.setAttribute('fill', i < a.stars ? 'currentColor' : 'none')); return; }
+    const k = b.dataset.ci; a[k] = b.dataset.v;
+    [...sh.querySelectorAll(`[data-ci="${k}"]`)].forEach(x => x.classList.toggle('on', x === b));
+    if (k === 'went') $('#ciMore').style.display = a.went === 'yes' ? 'flex' : 'none';
+  });
+  $('#ciDone').onclick = () => { a.note = ($('#ciNote')||{}).value || ''; checkins[id] = a; persist(); closeSheet(); toast('Thanks. That helps the next person.'); };
+}
+
+// ---------- sheet plumbing
+function openSheet(html){
+  closeSheet(true);
+  const shade = document.createElement('div'); shade.className = 'shade'; shade.id = 'shade';
+  const sh = document.createElement('section'); sh.className = 'sheet'; sh.id = 'sheet'; sh.setAttribute('role','dialog');
+  sh.innerHTML = '<div class="grab"></div>' + html;
+  document.body.append(shade, sh);
+  requestAnimationFrame(() => { shade.classList.add('in'); sh.classList.add('in'); });
+  shade.onclick = () => closeSheet();
+  let y0 = null; sh.addEventListener('touchstart', ev => { if (sh.scrollTop <= 0) y0 = ev.touches[0].clientY; }, {passive:true});
+  sh.addEventListener('touchmove', ev => { if (y0 != null && ev.touches[0].clientY - y0 > 90) { y0 = null; closeSheet(); } }, {passive:true});
+}
+function closeSheet(instant){
+  const sh = $('#sheet'), shade = $('#shade'); if (!sh) return;
+  if (instant) { sh.remove(); shade && shade.remove(); return; }
+  sh.classList.remove('in'); shade && shade.classList.remove('in');
+  setTimeout(() => { sh.remove(); shade && shade.remove(); }, 260);
+}
+let tt; function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('in'); clearTimeout(tt); tt = setTimeout(() => el.classList.remove('in'), 2600); }
+
+// ---------- event page
+function renderEvent(id){
+  const e = byId[id]; if (!e) { location.hash = '#/'; return; }
+  const src = e.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.platform)}</a>${s.host ? ' · ' + esc(s.host) : ''}</li>`).join('');
+  $('#app').innerHTML = `<div class="page">
+    <div class="bar"><a class="icon" href="#/" aria-label="Back">${ICON.back}</a>${headIcons(e)}</div>
+    <section style="padding:4px 20px 0;display:flex;flex-direction:column;gap:8px"><span class="eyebrow">${KIND[e.kind]}</span><h1 style="font-size:28px;line-height:1.1">${esc(e.title)}</h1><div class="when num">${whenLine(e)}</div>${placeLine(e)}${statusPills(e)}</section>
+    ${e.flags.map(f => `<div class="warnbox" style="margin:12px 20px 0">${esc(f.long)}</div>`).join('')}
+    <div style="padding:14px 20px 0">${details(e)}</div>
+    ${e.host ? `<div style="padding:12px 20px 0">${hostLine(e)}</div>` : ''}
+    ${e.desc ? `<div class="block"><h3>From the listing</h3><p style="color:var(--muted)">${esc(e.desc)}</p></div>` : ''}
+    <div class="block"><h3>Getting there</h3><p>${esc(e.address || [e.venue, e.area].filter(Boolean).join(', ') || 'Address not posted yet')}</p></div>
+    <div class="block src"><h3>Where we found it</h3><ul style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px">${src}</ul>${e.listings > 1 ? '<p style="font-size:14px;color:var(--muted)">Posted in ' + e.listings + ' places. We merged them into one listing and link you to the best sign-up page.</p>' : ''}</div>
+    <div class="block"><h3>Ratings</h3><p style="font-size:14px;color:var(--muted)">No ratings yet. After the night, people who went answer a few taps (stars, what parking cost, food and drinks), and their answers fill in this page for the next person.</p></div>
+    <div class="dock"><div style="grid-template-columns:52px 1fr"><button class="btn" data-share="${e.id}" aria-label="Share">${ICON.share}</button>${isFull(e) ? `<button class="btn primary" data-watch="${e.id}">${watching.has(e.id)?'Watching':'Notify me'}</button>` : `<button class="btn primary" data-go="${e.id}">${signupLabel(e)}</button>`}</div></div>
+  </div>`;
+  document.title = e.title + ' · NetworkingStack';
+  window.scrollTo(0, 0);
+}
+
+// ---------- my stack
+function renderStack(){
+  const up = e => !isOver(e);
+  const list = set => [...set].map(i => byId[i]).filter(Boolean).filter(up).sort((a,b) => a._s - b._s);
+  const g = list(going), s = list(saved).filter(e => !going.has(e.id)), w = list(watching);
+  const f = [...following];
+  const seen = new Set(); const reg = EV.filter(e => e.repeats && /every|weekly|monday|tuesday|wednesday|thursday|friday|saturday|sunday/i.test(e.repeats) && up(e)).filter(e => { const k = e.title + e.venue; if (seen.has(k)) return false; seen.add(k); return true; });
+  const cad = r => /month/i.test(r) ? 'Monthly' : /other|bi/i.test(r) ? 'Every other week' : /day this week/i.test(r) ? 'Daily' : 'Weekly';
+  const when = e => `${e._d===today?'Today':wk(e._d)}${e.timeShown ? ' ' + tfull(e._s) : ''}`;
+  const srow = (e, right, sub) => `<div class="srow"><button class="rowmain" data-open="${e.id}" style="padding:0"><span><span style="display:block;font-weight:600">${esc(e.title)}</span><span style="display:block;font-size:13px;color:var(--muted);margin-top:2px">${sub}</span></span></button>${right}</div>`;
+  const empty = t => `<p style="padding:4px 20px;margin:0;color:var(--faint);font-size:14px">${t}</p>`;
+  let html = `<div class="top"><span class="brand">NetworkingStack</span><span class="city">Atlanta</span></div>
+    <div class="hero"><h1>My stack</h1><span class="count">The rooms, hosts and regular nights you keep coming back to.</span></div>`;
+  html += `<div class="sec">Going</div>` + (g.length ? g.map(e => srow(e, `<button class="add on" data-ungo="${e.id}" aria-label="Not going">${ICON.check}</button>`, when(e) + (e.venue ? ' · ' + esc(e.venue) : ''))).join('') : empty('After you sign up for a room, mark that you’re going and it lands here.'));
+  html += `<div class="sec">Saved</div>` + (s.length ? s.map(e => srow(e, addBtn(e), when(e) + (e.venue ? ' · ' + esc(e.venue) : ''))).join('') : empty('Tap + on any room to save it here.'));
+  html += `<div class="sec">Waiting for a spot</div>` + (w.length ? w.map(e => srow(e, `<button class="notify on" data-watch="${e.id}">${ICON.bell}On</button>`, when(e) + ' · currently full')).join('') : empty('Tap Notify me on a full room to watch it here.'));
+  html += `<div class="sec">Hosts you follow</div>` + (f.length ? f.map(h => { const nx = EV.filter(e => e.host === h && up(e)).sort((a,b)=>a._s-b._s)[0]; return `<div class="srow"><span><span style="display:block;font-weight:600">${esc(h)}</span><span style="display:block;font-size:13px;color:var(--muted);margin-top:2px">${nx ? 'Next: ' + esc(nx.title) + ', ' + when(nx) : 'Nothing posted this week yet'}</span></span><button class="follow on" data-follow="${esc(h)}">Following</button></div>`; }).join('') : empty('Follow a host from any room to see everything they post, anywhere.'));
+  if (reg.length) html += `<div class="sec">Regulars this week</div>` + reg.slice(0, 12).map(e => srow(e, `<span class="cd">${cad(e.repeats)}</span>`, esc(e.repeats.charAt(0).toUpperCase() + e.repeats.slice(1)) + (e.venue ? ' · ' + esc(e.venue) : ''))).join('');
+  html += `<div class="note"><span><b style="font-weight:600">Keep your stack on every device.</b> <span style="color:var(--muted)">For now it lives on this phone. Sign-in with LinkedIn and alerts by text or email come next.</span></span><button class="btn" style="height:44px;opacity:.6" disabled>${ICON.li}Sign in with LinkedIn (soon)</button></div>`;
+  $('#app').innerHTML = html;
+  document.title = 'My stack · NetworkingStack';
+}
+
+// ---------- routing
+function route(){
+  const h = location.hash || '#/';
+  $('#nav-rooms').classList.toggle('on', !h.startsWith('#/stack'));
+  $('#nav-stack').classList.toggle('on', h.startsWith('#/stack'));
+  $('.nav').style.display = h.startsWith('#/e/') ? 'none' : '';
+  closeSheet(true);
+  rerender();
+}
+function rerender(){ const h = location.hash || '#/'; if (h.startsWith('#/e/')) renderEvent(h.slice(4)); else if (h.startsWith('#/stack')) renderStack(); else renderList(); }
+function refreshButtons(){
+  document.querySelectorAll('[data-add]').forEach(b => { const on = inStack(b.dataset.add); b.classList.toggle('on', on); b.innerHTML = on ? ICON.check : ICON.plus; b.setAttribute('aria-pressed', on); });
+}
+function locate(){
+  if (!navigator.geolocation) { toast('Location is not available here. Pick a spot instead.'); return; }
+  if (watchId != null) navigator.geolocation.clearWatch(watchId);
+  watchId = navigator.geolocation.watchPosition(p => {
+    const ll = [p.coords.latitude, p.coords.longitude];
+    const moved = !here || !here.live || miles(here.ll, ll) > 0.25;
+    here = {label:'Near you', ll, live:true}; sess.set('here', here);
+    if (moved && state.sort === 'near' && !$('#sheet') && !(location.hash||'').startsWith('#/e/')) renderList();
+  }, () => toast('Location is off. Pick a spot instead.'), {enableHighAccuracy:false, timeout:10000, maximumAge:120000});
+}
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('button,a'); if (!t) return;
+  const d = t.dataset;
+  if (d.add) { ev.preventDefault(); const i = d.add; if (inStack(i)) { saved.delete(i); going.delete(i); toast('Removed from My stack.'); } else { saved.add(i); toast('Added to My stack.'); } persist(); refreshButtons(); if ((location.hash||'').startsWith('#/stack')) renderStack(); return; }
+  if (d.addall) { const ids = d.addall.split(','); const all = ids.every(inStack); ids.forEach(i => all ? (saved.delete(i), going.delete(i)) : saved.add(i)); persist(); toast(all ? 'Removed from My stack.' : 'Added ' + ids.length + ' rooms to My stack.'); renderList(); return; }
+  if (d.watch) { ev.preventDefault(); if (watching.has(d.watch)) { watching.delete(d.watch); toast('Stopped watching.'); } else { watching.add(d.watch); toast('Watching. It’s in My stack. Alerts by text or email are coming soon.'); } persist(); if ($('#sheet')) closeSheet(); rerender(); return; }
+  if (d.going) { going.add(d.going); saved.delete(d.going); persist(); closeSheet(); toast('Marked as going. It’s in My stack.'); rerender(); return; }
+  if (d.ungo) { going.delete(d.ungo); persist(); renderStack(); return; }
+  if (d.follow) { const h = d.follow; if (following.has(h)) following.delete(h); else { following.add(h); toast('Following ' + h + '.'); } persist(); document.querySelectorAll('[data-follow]').forEach(b => { if (b.dataset.follow === h) { b.classList.toggle('on', following.has(h)); b.textContent = following.has(h) ? 'Following' : 'Follow'; } }); if ((location.hash||'').startsWith('#/stack')) renderStack(); return; }
+  if (d.open) { quick(d.open); return; }
+  if (d.day) { state.day = d.day; saveState(); renderList(); window.scrollTo(0,0); return; }
+  if (d.sort) { state.sort = d.sort; saveState(); if (d.sort === 'near') locate(); renderList(); return; }
+  if (d.quick) { const q = d.quick; state.quick = state.quick.includes(q) ? state.quick.filter(x => x !== q) : [...state.quick, q]; saveState(); renderList(); return; }
+  if (t.id === 'openFilters') { filters(); return; }
+  if (t.id === 'useLoc') { locate(); return; }
+  if (d.f) { const g = d.f, v = d.v; if (g === 'kind') state.kinds = state.kinds.includes(v) ? state.kinds.filter(x => x !== v) : [...state.kinds, v]; else if (g === 'dist') { state.dist = +v; if (+v && !here) locate(); } else state[g] = v; saveState(); filters(); renderList(); return; }
+  if (t.id === 'resetF') { Object.assign(state, {kinds:[], cost:'any', starts:'any', dist:0, hideFull:false, quick:[]}); saveState(); filters(); renderList(); return; }
+  if (t.id === 'hideFull') { state.hideFull = !state.hideFull; saveState(); filters(); renderList(); return; }
+  if (d.close !== undefined) { closeSheet(); return; }
+  if (d.share) { share(d.share); return; }
+  if (d.sharemode) { share(d.id, d.sharemode); return; }
+  if (d.go) { go(d.go); return; }
+  if (d.goNow) { go(d.goNow, true); return; }
+  if (d.skip) { checkins[d.skip] = {skipped:true}; persist(); closeSheet(); return; }
+  if (t.id === 'copyShare') { const txt = $('#shareText').value; (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(() => { toast('Copied. Now open LinkedIn and paste.'); $('#postLi').classList.add('primary'); t.classList.remove('primary'); t.textContent = 'Copied'; }).catch(() => { $('#shareText').select(); toast('Select all and copy, then open LinkedIn.'); }); return; }
+  if (t.id === 'postLi') { window.open('https://www.linkedin.com/feed/?shareActive=true', '_blank', 'noopener'); return; }
+  if (t.id === 'moreShare') { if (navigator.share) navigator.share({text: $('#shareText').value}).catch(()=>{}); else toast('Use Copy the post on this browser.'); return; }
+});
+document.addEventListener('change', ev => {
+  if (ev.target.id === 'spot') { const v = ev.target.value; if (v === '__me') locate(); else if (SPOTS[v]) { if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; } here = {label:'Near ' + v, ll:SPOTS[v]}; sess.set('here', here); renderList(); } }
+});
+window.addEventListener('hashchange', route);
+setInterval(() => { if (!$('#sheet') && !(location.hash||'').startsWith('#/e/')) rerender(); }, 60000);
+if (state.sort === 'near' && here && here.live) locate();
+route();
+const due = Object.keys(signedUp).find(i => byId[i] && isOver(byId[i]) && !checkins[i]);
+if (due && !(location.hash||'').startsWith('#/e/')) setTimeout(() => checkin(due), 900);
+})();

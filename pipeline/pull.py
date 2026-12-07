@@ -47,6 +47,7 @@ EB_KW = ['networking', 'business-networking', 'mixer', 'singles', 'speed-dating'
          'women-in-business', 'chamber', 'professionals', 'game-night', 'run-club']
 EB_TOWNS = ['ga--atlanta', 'ga--alpharetta', 'ga--marietta', 'ga--decatur', 'ga--sandy-springs', 'ga--lawrenceville', 'ga--kennesaw']
 eb_ids = {}
+eb_series = {}
 for town in EB_TOWNS:
     kws = EB_KW if town == 'ga--atlanta' else ['networking', 'mixer', 'singles', 'business-networking']
     for kw in kws:
@@ -62,6 +63,8 @@ for town in EB_TOWNS:
                 log.append(f'eb {town} {kw} p{p}: {e}'); break
             for e in data.get('results', []):
                 eb_ids.setdefault(e['id'], set()).add(f'eventbrite:{town}:{kw}')
+                if e.get('series_id') or e.get('num_children'):
+                    eb_series[e['id']] = {'series_id': e.get('series_id'), 'dates': e.get('num_children') or 0}
             pg = data.get('pagination') or {}
             if p >= (pg.get('page_count') or 1):
                 break
@@ -91,7 +94,8 @@ for i in range(0, len(ids), 20):
              'is_free': bool(ta.get('is_free')), 'on_sale': ss == 'on_sale', 'sold_out': bool(ta.get('is_sold_out')) and ss != 'sales_ended',
              'sales_ended': ss == 'sales_ended', 'cancelled': bool(e.get('is_cancelled')), 'gone': False,
              'registration_open': ss == 'on_sale', 'require_approval': None, 'spots_remaining': None, 'going_count': None,
-             'description_snippet': e.get('summary') or '', 'found_by': sorted(eb_ids.get(e['id'], []))})
+             'description_snippet': e.get('summary') or '', 'found_by': sorted(eb_ids.get(e['id'], [])),
+             'series_dates': (eb_series.get(e['id']) or {}).get('dates') or 0, 'series_id': (eb_series.get(e['id']) or {}).get('series_id')})
     time.sleep(0.3)
 
 # ---------------- Luma

@@ -242,6 +242,10 @@ def main():
         if m and main.get('venue_name') and not words(m.group(1)) & words(main['venue_name'] + ' ' + (main.get('address') or '')):
             flags.append({'kind': 'venue', 'short': 'Venue doesn’t match',
                           'long': 'The listing says %s. Its description says %s.' % (main['venue_name'], m.group(1).strip())})
+        sd = max((x.get('series_dates') or 0) for x in g)
+        if sd >= 5:
+            flags.append({'kind': 'series', 'short': 'Listed on %d dates' % sd,
+                          'long': 'The organizer lists this on %d different dates. It may be a standing listing rather than a real event every day, so check the date with the host before you go.' % sd})
         if pmin is None:
             cost = None
         elif pmax == 0:
@@ -328,6 +332,20 @@ def main():
             'approval': False, 'going': None,
         })
 
+    # same title at the same place on many days: mark as repeating, flag when it looks like a standing listing
+    seen = {}
+    for ev in events:
+        k = (norm(ev['title'])[:40], norm(ev['venue'])[:20])
+        seen.setdefault(k, set()).add(ev['start'][:10])
+    for ev in events:
+        k = (norm(ev['title'])[:40], norm(ev['venue'])[:20])
+        n = len(seen[k])
+        if n >= 5 and not ev['repeats']:
+            ev['repeats'] = 'every day this week'
+            if not any(f['kind'] == 'series' for f in ev['flags']):
+                ev['flags'].append({'kind': 'series', 'short': 'Listed every day', 'long': 'This is listed for every day this week. It may be a standing listing, so check the date with the host before you go.'})
+        elif n >= 2 and not ev['repeats']:
+            ev['repeats'] = 'also on other days'
     events.sort(key=lambda e: e['start'])
     stats = {}
     for d, n in raw_by_day.items():
