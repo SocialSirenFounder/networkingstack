@@ -537,6 +537,15 @@ def main():
         stats[d] = {'raw': n}
     out = {'built': datetime.now(timezone.utc).isoformat(), 'city': 'Atlanta', 'from': D0, 'to': D1,
            'stats': stats, 'events': events}
+    # first time each room was seen, for the "New" tag (data/first_seen.json; a brand-new file marks everything as old)
+    fp = Path(OUT).parent / 'first_seen.json'
+    fresh = not fp.exists()
+    seen = {} if fresh else json.loads(fp.read_text())
+    stamp = datetime.now(timezone.utc).isoformat(timespec='seconds')
+    for e in out['events'] if isinstance(out, dict) else out:
+        seen.setdefault(e['id'], '2000-01-01T00:00:00+00:00' if fresh else stamp)
+        e['firstSeen'] = seen[e['id']]
+    fp.write_text(json.dumps(seen))
     json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
     print('raw', sum(raw_by_day.values()), 'kept', len(events), {d: v['raw'] for d, v in sorted(stats.items())})
     per = {}
