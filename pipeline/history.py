@@ -14,8 +14,8 @@ import requests
 SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2])
 S = requests.Session()
 S.headers['User-Agent'] = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36'
-hist = json.loads(OUT.read_text()) if OUT.exists() else {'meetup_groups': {}, 'ended': {}}
-ev = json.loads(SRC.read_text())['events']
+hist = json.loads(OUT.read_text(encoding='utf-8')) if OUT.exists() else {'meetup_groups': {}, 'ended': {}}
+ev = json.loads(SRC.read_text(encoding='utf-8'))['events']
 now = datetime.now(timezone.utc)
 
 # Meetup: past events per group
@@ -57,5 +57,5 @@ for e in ev:
         hist['ended'][e['id']] = {'date': e['start'][:10], 'title': e['title'], 'host': e.get('host') or '', 'n': n}
     time.sleep(1.5)
 
-OUT.write_text(json.dumps(hist, ensure_ascii=False, indent=0))
+OUT.write_text(json.dumps(hist, ensure_ascii=False, indent=0), encoding='utf-8')
 print('meetup groups', len(hist['meetup_groups']), 'luma ended', len(hist['ended']))

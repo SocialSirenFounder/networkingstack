@@ -272,7 +272,7 @@ def add_history(events):
     hp = Path(OUT).parent / 'history.json'
     if not hp.exists():
         return
-    h = json.loads(hp.read_text())
+    h = json.loads(hp.read_text(encoding='utf-8'))
     ended = list(h.get('ended', {}).values())
     for e in events:
         d0 = e['start'][:10]
@@ -297,7 +297,7 @@ def add_parking(events):
     pp = Path(OUT).parent / 'parking.json'
     if not pp.exists():
         return
-    rows = {r['key']: r for r in json.loads(pp.read_text())}
+    rows = {r['key']: r for r in json.loads(pp.read_text(encoding='utf-8'))}
     for e in events:
         k = re.sub(r'\s+', ' ', (e['address'] or e['venue'] or '').lower().strip())
         r = rows.get(k)
@@ -317,7 +317,7 @@ def apply_overrides(events):
     op = Path(OUT).parent / 'overrides.json'
     if not op.exists():
         return events
-    rules = json.loads(op.read_text())['rules']
+    rules = json.loads(op.read_text(encoding='utf-8'))['rules']
     out = []
     for e in events:
         r = next((r for r in rules if re.search(r['title'], e['title'], re.I) and (not r.get('host') or re.search(r['host'], e.get('host') or '', re.I))), None)
@@ -525,7 +525,7 @@ def main():
     events = place_check(events)
     gp = Path(OUT).parent / 'geocache.json'
     if gp.exists():
-        gc = json.loads(gp.read_text())
+        gc = json.loads(gp.read_text(encoding='utf-8'))
         for e in events:
             if e.get('lat') is None:
                 ll = gc.get(re.sub(r'\s+', ' ', (e['address'] or e['venue'] or '').lower().strip()))
@@ -540,13 +540,13 @@ def main():
     # first time each room was seen, for the "New" tag (data/first_seen.json; a brand-new file marks everything as old)
     fp = Path(OUT).parent / 'first_seen.json'
     fresh = not fp.exists()
-    seen = {} if fresh else json.loads(fp.read_text())
+    seen = {} if fresh else json.loads(fp.read_text(encoding='utf-8'))
     stamp = datetime.now(timezone.utc).isoformat(timespec='seconds')
     for e in out['events'] if isinstance(out, dict) else out:
         seen.setdefault(e['id'], '2000-01-01T00:00:00+00:00' if fresh else stamp)
         e['firstSeen'] = seen[e['id']]
-    fp.write_text(json.dumps(seen))
-    json.dump(out, open(OUT, 'w'), ensure_ascii=False, separators=(',', ':'))
+    fp.write_text(json.dumps(seen), encoding='utf-8')
+    json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     print('raw', sum(raw_by_day.values()), 'kept', len(events), {d: v['raw'] for d, v in sorted(stats.items())})
     per = {}
     for e in events:

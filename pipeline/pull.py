@@ -1,3 +1,4 @@
+import os
 """Pull this week's metro Atlanta events from Eventbrite, Luma and Meetup into the
 collector's jsonl shape (one event per line), for clean.py.
 
@@ -162,7 +163,11 @@ for kw in ['networking', 'mixer', 'founders', 'startup', 'social', 'singles', 'h
 LUMA_CALENDARS = {
     'cal-rizZFeN2iWF4RwB': 'Thursday Social Club (Beltline Social Club, @beltlinesocialclub)',
 }
+_cf = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'luma_calendars.json')
+if os.path.exists(_cf):
+    LUMA_CALENDARS.update(json.load(open(_cf, encoding='utf-8')))
 for cal_id, label in LUMA_CALENDARS.items():
+    time.sleep(1.5)
     try:
         j = S.get('https://api.lu.ma/calendar/get-items', params={'calendar_api_id': cal_id, 'period': 'future', 'pagination_limit': 50}, timeout=30).json()
         ents = j.get('entries') or []
