@@ -522,6 +522,11 @@
 ],
 "atlanta-board-games-meetup-group": [
 {
+"date": "2026-12-07",
+"title": "First Mondays Board Games in Stone Mountain",
+"n": 4
+},
+{
 "date": "2026-12-06",
 "title": "First Sundays Board Games in Doraville ",
 "n": 9
@@ -565,11 +570,6 @@
 "date": "2026-11-02",
 "title": "First Mondays Board Games in Stone Mountain",
 "n": 3
-},
-{
-"date": "2026-11-01",
-"title": "First Sundays Board Games in Doraville ",
-"n": 8
 }
 ],
 "atlanta-boardgames-conventions-group": [
@@ -877,7 +877,7 @@
 {
 "date": "2026-12-05",
 "title": "G.A.G. Night @ Ormsby's",
-"n": 66
+"n": 64
 },
 {
 "date": "2026-11-28",
@@ -1031,6 +1031,11 @@
 ],
 "atlanta-startup-networking-pitch-group": [
 {
+"date": "2026-12-07",
+"title": "Atlanta Wellness, Health, Beauty, Fitness Networking & Pitch Event",
+"n": 2
+},
+{
 "date": "2026-12-01",
 "title": "Atlanta HealthTech, MedTech Networking & Pitch Event",
 "n": 4
@@ -1074,11 +1079,6 @@
 "date": "2026-11-03",
 "title": "Atlanta HealthTech, MedTech Networking & Pitch Event",
 "n": 8
-},
-{
-"date": "2026-10-27",
-"title": "Real Estate & Construction Pitch & Networking Event",
-"n": 13
 }
 ],
 "atlanta-tech-village-buckhead": [
@@ -1345,7 +1345,7 @@
 {
 "date": "2026-12-05",
 "title": "Dungeons & Drafts: TTRPG Saturdays",
-"n": 6
+"n": 5
 },
 {
 "date": "2026-12-03",
@@ -2269,6 +2269,11 @@
 ],
 "hang-out-woodstock": [
 {
+"date": "2026-12-07",
+"title": "The Breakfast Club",
+"n": 4
+},
+{
 "date": "2026-12-06",
 "title": "Lunch  or Brunch.... Tavern at Town lake",
 "n": 3
@@ -2420,6 +2425,11 @@
 ],
 "intown-atlanta-board-game-monday-night-meetup": [
 {
+"date": "2026-12-07",
+"title": "White Elephant Board Game Gift Exchange Night @ Manuel's Tavern",
+"n": 5
+},
+{
 "date": "2026-11-30",
 "title": "Monday Night Board Games @ Manuel's Tavern",
 "n": 4
@@ -2463,14 +2473,14 @@
 "date": "2026-10-15",
 "title": "Heavy Games - Monthly Meetup at Manuel's Tavern",
 "n": 13
-},
-{
-"date": "2026-10-12",
-"title": "Monday Night Board Games @ Manuel's Tavern",
-"n": 4
 }
 ],
 "introvert-women-unite": [
+{
+"date": "2026-12-07",
+"title": "💗 The Self-Love Shift: A Night of Reflection & Reconnection ✨ (Virtual)",
+"n": 1
+},
 {
 "date": "2026-12-06",
 "title": "🎄🚂✨ IWU PRESENTS: A VERY MERRY MOUNTAIN TRAIN ESCAPE ✨🚂🎄 (DAY TRIP)",
@@ -2507,26 +2517,21 @@
 "n": 3
 },
 {
-"date": "2026-11-23",
-"title": "💗 The Self-Love Shift: A Night of Reflection & Reconnection ✨ (Virtual)",
+"date": "2026-11-24",
+"title": "🍂💜 IWU FALL BUCKET LIST CHALLENGE 💜🍂",
 "n": 1
 },
 {
-"date": "2026-11-21",
-"title": "🥂🍂 IWU Friendsgiving Dinner: Gather, Graze & Give Thanks 🍂🥂",
-"n": 5
-},
-{
-"date": "2026-11-21",
-"title": "🎶🍷 Soft Life Saturdays: Throwback Edition",
-"n": 0
+"date": "2026-11-23",
+"title": "💗 The Self-Love Shift: A Night of Reflection & Reconnection ✨ (Virtual)",
+"n": 1
 }
 ],
 "kick-it-back-20-and-30-somethings": [
 {
 "date": "2026-12-05",
 "title": "Saturday Beltline Food Crawl",
-"n": 57
+"n": 56
 },
 {
 "date": "2026-11-28",
@@ -3304,6 +3309,11 @@
 ],
 "rachel-anthony": [
 {
+"date": "2026-12-07",
+"title": "Beginner-Friendly Bachata Class (No Partner Needed) | Atlanta",
+"n": 5
+},
+{
 "date": "2026-11-16",
 "title": "Beginner-Friendly Bachata Class (No Partner Needed) | Atlanta",
 "n": 8
@@ -3347,11 +3357,6 @@
 "date": "2026-10-05",
 "title": "Beginner-Friendly Bachata Class (No Partner Needed) | Atlanta",
 "n": 2
-},
-{
-"date": "2026-10-05",
-"title": "Beginner-Friendly Bachata Class (No Partner Needed) | Atlanta",
-"n": 9
 }
 ],
 "sandy-springs-intellectual-dinner-club": [
@@ -3616,6 +3621,11 @@
 ],
 "the-blue-ghost-arcade-meetup-group": [
 {
+"date": "2026-12-07",
+"title": "The Grinch Trivia",
+"n": 1
+},
+{
 "date": "2026-12-06",
 "title": "Critical Moves Board Game Club",
 "n": 1
@@ -3659,18 +3669,13 @@
 "date": "2026-11-24",
 "title": "Dungeons and Dragons w/ Shannon",
 "n": 6
-},
-{
-"date": "2026-11-23",
-"title": "Generations Trivia: Kids vs Parents!",
-"n": 1
 }
 ],
 "the-board-walks-atlanta": [
 {
 "date": "2026-12-05",
 "title": "Walk & Talk About Life's Big Questions",
-"n": 31
+"n": 30
 },
 {
 "date": "2026-11-28",
@@ -3980,6 +3985,11 @@
 ],
 "women-of-color-workout": [
 {
+"date": "2026-12-07",
+"title": "Aqua Zumba ($10)",
+"n": 1
+},
+{
 "date": "2026-12-06",
 "title": "A Support & Connection Space for Women of Color",
 "n": 6
@@ -4078,5 +4088,18 @@
 }
 ]
 },
-"ended": {}
+"ended": {
+"b0604f89": {
+"date": "2026-12-07",
+"title": "The AI Realtor’s Guide to MLS Compliance & Advertising Regulations",
+"host": "Brands Academy",
+"n": 0
+},
+"b6e963bf": {
+"date": "2026-12-08",
+"title": "Coffee & Conversations: The 2027 Business Blueprint",
+"host": "Cobb County Economic Development",
+"n": 150
+}
+}
 }
