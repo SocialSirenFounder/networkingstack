@@ -221,7 +221,7 @@ for kw in MU_KW:
 with open(OUT, 'w', encoding='utf-8') as f:
     for r in out.values():
         f.write(json.dumps(r, ensure_ascii=False) + '\n')
-print('\n'.join(log[-40:]))
+print('\n'.join(log))
 c = {}
 for r in out.values():
     c[r['platform']] = c.get(r['platform'], 0) + 1

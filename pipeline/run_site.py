@@ -44,11 +44,16 @@ try:
     # the VPS is a build box: start every run from exactly what is on GitHub (picks up code changes too)
     run('git', 'fetch', '--quiet')
     run('git', 'reset', '--hard', '--quiet', 'origin/main')
-    run(PY, 'pipeline/ig_sheet.py', 'pipeline/ig.txt', D0, D1)
+    ig = run(PY, 'pipeline/ig_sheet.py', 'pipeline/ig.txt', D0, D1)
+    ig_ok = 'could not read' not in (ig.stdout or '')
     # wider search than the collector (more keywords, towns and Luma host calendars): twice a day is enough
     wide = ROOT / 'logs' / 'pull_latest.jsonl'
     if not wide.exists() or time.time() - wide.stat().st_mtime > 7 * 3600:
-        run(PY, 'pipeline/pull.py', D0, D1, str(wide), check=False, timeout=2400)
+        pr = run(PY, 'pipeline/pull.py', D0, D1, str(wide), check=False, timeout=2400)
+        (ROOT / 'logs' / 'pull.log').write_text((pr.stdout or '') + (pr.stderr or ''), encoding='utf-8')
+        wide_summary = ((pr.stdout or '').strip().splitlines() or [''])[-1]
+    else:
+        wide_summary = 'not run this hour'
     merged = ROOT / 'logs' / 'merged.jsonl'
     seen, n = set(), {'collector': 0, 'wide pull': 0}
     with open(merged, 'w', encoding='utf-8') as out:
@@ -77,6 +82,18 @@ try:
     if not h.exists() or time.time() - h.stat().st_mtime > 20 * 3600:
         run(PY, 'pipeline/history.py', 'data/atlanta-events.json', 'data/history.json', check=False, timeout=1500)
         run(PY, 'pipeline/clean.py', SRC_ALL, 'pipeline/ig.txt', 'data/atlanta-events.json', D0, D1)
+    # a small public status file, so the main chat can see how the builder is doing from the repo
+    ev = json.loads((ROOT / 'data' / 'atlanta-events.json').read_text(encoding='utf-8'))['events']
+    per_day, per_src = {}, {}
+    for e in ev:
+        per_day[e['start'][:10]] = per_day.get(e['start'][:10], 0) + 1
+        for pl in {x['platform'] for x in e['sources']}:
+            per_src[pl] = per_src.get(pl, 0) + 1
+    igl = (ROOT / 'pipeline' / 'ig.txt').read_text(encoding='utf-8').strip().splitlines()
+    (ROOT / 'data' / 'builder_status.json').write_text(json.dumps({
+        'at': datetime.now(ET).isoformat(timespec='minutes'), 'window': [D0, D1], 'inputs': n,
+        'wide_pull': wide_summary, 'instagram_rows': len(igl), 'instagram_sheet_read': ig_ok,
+        'rooms': len(ev), 'rooms_per_day': dict(sorted(per_day.items())), 'rooms_listed_on': per_src}, indent=1), encoding='utf-8')
     run(PY, 'pipeline/build.py')
     if not run('git', 'status', '--porcelain', check=False).stdout.strip():
         log('no changes')
