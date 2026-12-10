@@ -1,11 +1,11 @@
 {
- "at": "2026-12-10T17:20-05:00",
+ "at": "2026-12-10T18:20-05:00",
  "window": [
   "2026-12-10",
   "2026-12-16"
  ],
  "inputs": {
-  "collector": 989,
+  "collector": 991,
   "wide pull": 156
  },
  "wide_pull": "not run this hour",
@@ -22,8 +22,8 @@
   "2026-12-16": 47
  },
  "rooms_listed_on": {
-  "Eventbrite": 152,
   "Instagram": 79,
+  "Eventbrite": 152,
   "Luma": 52,
   "Meetup": 126
  }
