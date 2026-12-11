@@ -1348,6 +1348,11 @@
 ],
 "atlrpg": [
 {
+"date": "2026-12-10",
+"title": "D&D and more at The Independent!",
+"n": 4
+},
+{
 "date": "2026-12-08",
 "title": "D&D and more at Scepter Brewing!",
 "n": 2
@@ -1391,11 +1396,6 @@
 "date": "2026-11-19",
 "title": "D&D and more at The Independent!",
 "n": 3
-},
-{
-"date": "2026-11-17",
-"title": "D&D and more at Scepter Brewing!",
-"n": 4
 }
 ],
 "books-by-the-beltline-book-club": [
@@ -2430,6 +2430,11 @@
 ],
 "intown-atlanta-board-game-monday-night-meetup": [
 {
+"date": "2026-12-10",
+"title": "Heavy Games - Monthly Meetup at Manuel's Tavern",
+"n": 4
+},
+{
 "date": "2026-12-07",
 "title": "White Elephant Board Game Gift Exchange Night @ Manuel's Tavern",
 "n": 5
@@ -2473,14 +2478,14 @@
 "date": "2026-10-19",
 "title": "Monday Night Board Games @ Manuel's Tavern",
 "n": 12
-},
-{
-"date": "2026-10-15",
-"title": "Heavy Games - Monthly Meetup at Manuel's Tavern",
-"n": 13
 }
 ],
 "introvert-women-unite": [
+{
+"date": "2026-12-10",
+"title": "🎄 Scattergories & Holiday Cheer: IWU Virtual Game Night",
+"n": 9
+},
 {
 "date": "2026-12-07",
 "title": "💗 The Self-Love Shift: A Night of Reflection & Reconnection ✨ (Virtual)",
@@ -2524,11 +2529,6 @@
 {
 "date": "2026-11-24",
 "title": "🍂💜 IWU FALL BUCKET LIST CHALLENGE 💜🍂",
-"n": 1
-},
-{
-"date": "2026-11-23",
-"title": "💗 The Self-Love Shift: A Night of Reflection & Reconnection ✨ (Virtual)",
 "n": 1
 }
 ],
@@ -3626,6 +3626,11 @@
 ],
 "the-blue-ghost-arcade-meetup-group": [
 {
+"date": "2026-12-10",
+"title": "The Game Awards Watch Party",
+"n": 2
+},
+{
 "date": "2026-12-08",
 "title": "Dungeons and Dragons w/ Shannon",
 "n": 5
@@ -3669,18 +3674,13 @@
 "date": "2026-11-29",
 "title": "Beginner D&D",
 "n": 2
-},
-{
-"date": "2026-11-27",
-"title": "Drinksgiving Karaoke",
-"n": 2
 }
 ],
 "the-board-walks-atlanta": [
 {
 "date": "2026-12-05",
 "title": "Walk & Talk About Life's Big Questions",
-"n": 30
+"n": 28
 },
 {
 "date": "2026-11-28",
@@ -4250,6 +4250,16 @@
 ],
 "americas-conscious-connections-singles": [
 {
+"date": "2026-12-10",
+"title": "Los Angeles Singles Relational Lab - Facilitated Connection Experience",
+"n": 5
+},
+{
+"date": "2026-12-10",
+"title": "Dallas Singles Relational Lab - Facilitated Connection Experience",
+"n": 17
+},
+{
 "date": "2026-12-09",
 "title": "Bay Area Singles Relational Lab - Facilitated Connection Experience",
 "n": 13
@@ -4257,7 +4267,7 @@
 {
 "date": "2026-12-09",
 "title": "Miami Singles Relational Lab - Facilitated Connection Experience",
-"n": 15
+"n": 13
 },
 {
 "date": "2026-11-26",
@@ -4282,22 +4292,12 @@
 {
 "date": "2026-11-22",
 "title": "Montreal Singles Relational Lab - Facilitated Connection Experience",
-"n": 50
+"n": 49
 },
 {
 "date": "2026-11-19",
 "title": "Austin Singles Relational Lab - Facilitated Connection Experience",
 "n": 14
-},
-{
-"date": "2026-11-18",
-"title": "Denver Singles Relational Lab - Facilitated Connection Experience",
-"n": 24
-},
-{
-"date": "2026-11-17",
-"title": "St Louis Singles Relational Lab - Facilitated Connection Experience Real",
-"n": 20
 }
 ],
 "atlanta-eckankar-meetup": [
@@ -4881,6 +4881,11 @@
 ],
 "georgiaadventurersgroup": [
 {
+"date": "2026-12-09",
+"title": "CANCELLED: Weekday Mid-Day Moderate Hike Jones Bridge",
+"n": 13
+},
+{
 "date": "2026-12-02",
 "title": "Fitness Hike No. 10 (Wednesday) - Island Ford Park CRNRA (new route)",
 "n": 8
@@ -4924,11 +4929,6 @@
 "date": "2026-11-17",
 "title": "Leisure Stroll,  Leita Thompson Park",
 "n": 10
-},
-{
-"date": "2026-11-15",
-"title": "Fitness Hike No. 6 (Sunday) - Settles Bridge Park (slightly different route)",
-"n": 3
 }
 ],
 "latenitenetworking": [
@@ -5450,6 +5450,11 @@
 ],
 "shutupandwriteatlanta": [
 {
+"date": "2026-12-10",
+"title": "Shut Up & Write!® with Malaika Online (Zoom) ",
+"n": 8
+},
+{
 "date": "2026-12-09",
 "title": "Shut Up & Write!® Marietta",
 "n": 1
@@ -5457,7 +5462,7 @@
 {
 "date": "2026-12-06",
 "title": "Shut Up & Write!® Decatur (Oakview Coffee)",
-"n": 11
+"n": 10
 },
 {
 "date": "2026-12-05",
@@ -5493,11 +5498,6 @@
 "date": "2026-11-22",
 "title": "Shut Up & Write!® Decatur (Oakview Coffee)",
 "n": 4
-},
-{
-"date": "2026-11-21",
-"title": "Shut Up & Write!® in Alon's Bakery & Market - Buckhead ",
-"n": 3
 }
 ],
 "sonsofpitchesfc": [
@@ -5915,6 +5915,387 @@
 "title": "Salsa Dance Boot Camp - Beginner & Beyond Basic",
 "n": 2
 }
+],
+"acx-atlanta": [
+{
+"date": "2026-11-14",
+"title": "ACX Atlanta November 2026 Meetup",
+"n": 3
+},
+{
+"date": "2026-10-17",
+"title": "ACX Atlanta October 2026 Meetup",
+"n": 6
+},
+{
+"date": "2026-09-26",
+"title": "ACX Atlanta September 2026 Meetup",
+"n": 4
+},
+{
+"date": "2026-08-22",
+"title": "ACX Atlanta August 2026 Meetup",
+"n": 5
+},
+{
+"date": "2026-07-11",
+"title": "ACX Atlanta July 2026 Meetup",
+"n": 6
+},
+{
+"date": "2026-06-13",
+"title": "ACX Atlanta June 2026 Meetup",
+"n": 6
+},
+{
+"date": "2026-05-09",
+"title": "ACX Atlanta May 2026 Meetup",
+"n": 7
+},
+{
+"date": "2026-04-11",
+"title": "April 2026 Meetup",
+"n": 9
+},
+{
+"date": "2026-03-14",
+"title": "March 2026 Meetup",
+"n": 5
+},
+{
+"date": "2026-02-21",
+"title": "ACX Atlanta February Meetup",
+"n": 9
+}
+],
+"agile-atlanta": [
+{
+"date": "2026-12-09",
+"title": "🎉 2026 Celebrate our Agile Community Event – Informal Meetup Night!",
+"n": 6
+},
+{
+"date": "2026-10-21",
+"title": "SAFe & AI Summit Recap",
+"n": 17
+},
+{
+"date": "2026-08-19",
+"title": "Building enterprises and teams that are build for change",
+"n": 5
+},
+{
+"date": "2026-06-17",
+"title": "From Strategy to Execution: Operationalizing AI Through Agile",
+"n": 9
+},
+{
+"date": "2026-04-15",
+"title": "Agile Beyond Technology & Using Metrics to Drive Data-Informed Decisions",
+"n": 11
+},
+{
+"date": "2026-02-25",
+"title": "Architecting Agility: Aligning Organizations and Empowering Teams with AI",
+"n": 10
+},
+{
+"date": "2025-12-10",
+"title": "🎉 2025 Celebrate our Agile Community Event – Informal Meetup Night!",
+"n": 13
+},
+{
+"date": "2025-10-08",
+"title": "Product Operating Model- Emerging trend to mainstream practice",
+"n": 20
+},
+{
+"date": "2025-08-27",
+"title": "🎉 Agile Enthusiasts Reconnect – Informal Meetup Night!",
+"n": 16
+},
+{
+"date": "2025-06-18",
+"title": "Next-Gen Agile: Transforming Roles & Enhancing Flow with ScrumBan",
+"n": 35
+}
+],
+"atlanta-jugglers-association": [
+{
+"date": "2026-12-10",
+"title": "Atlanta Jugglers Association Weekly Meeting",
+"n": 1
+},
+{
+"date": "2026-12-03",
+"title": "Atlanta Jugglers Association Weekly Meeting",
+"n": 1
+},
+{
+"date": "2026-11-26",
+"title": "Atlanta Jugglers Association Weekly Meeting",
+"n": 1
+},
+{
+"date": "2026-11-19",
+"title": "Atlanta Jugglers Association Weekly Meeting",
+"n": 1
+},
+{
+"date": "2026-11-12",
+"title": "Atlanta Jugglers Association Weekly Meeting",
+"n": 1
+},
+{
+"date": "2026-11-05",
+"title": "Atlanta Jugglers Association Weekly Meeting",
+"n": 1
+},
+{
+"date": "2026-10-29",
+"title": "Atlanta Jugglers Association Weekly Meeting",
+"n": 1
+},
+{
+"date": "2026-10-22",
+"title": "Atlanta Jugglers Association Weekly Meeting",
+"n": 1
+},
+{
+"date": "2026-10-15",
+"title": "Atlanta Jugglers Association Weekly Meeting",
+"n": 1
+},
+{
+"date": "2026-10-08",
+"title": "Atlanta Jugglers Association Weekly Meeting",
+"n": 1
+}
+],
+"dancing4fun": [
+{
+"date": "2026-12-06",
+"title": "Sunday Havana Nights Latin Night - No Cover Charge for Party",
+"n": 1
+},
+{
+"date": "2026-12-06",
+"title": "Sunday Salsa & Bachata lesson + Party @ Patrones",
+"n": 1
+},
+{
+"date": "2026-12-05",
+"title": "Tropical Elegance Latin Night @ Caribbean Fiesta",
+"n": 1
+},
+{
+"date": "2026-12-05",
+"title": "2hr Salsa dance Bootcamp - Beginner & Beyond Basic",
+"n": 1
+},
+{
+"date": "2026-12-04",
+"title": "Sexy in Red & Black Bailemos Fridays - Salsa & Bachata lesson + Party ",
+"n": 1
+},
+{
+"date": "2026-11-29",
+"title": "Sunday Havana Nights - Salsa & Bachata lesson + Latin Night Atlanta",
+"n": 1
+},
+{
+"date": "2026-11-29",
+"title": "Sunday Salsa & Bachata class Atlanta - Beginner & Beyond Basic",
+"n": 1
+},
+{
+"date": "2026-11-28",
+"title": "Thanksgiving weekend Latin Night - Cha Cha, Salsa, & Bachata lesson + Party",
+"n": 1
+},
+{
+"date": "2026-11-28",
+"title": "2hr Salsa dance Bootcamp - Beginner & Beyond Basic",
+"n": 1
+},
+{
+"date": "2026-11-27",
+"title": "Bailemos Fridays Latin Night @ Caribbean Fiesta Duluth",
+"n": 1
+}
+],
+"inner-dragon-wisdom": [
+{
+"date": "2026-05-30",
+"title": "Shinrin Yoku: A Half-Day Forest Bathing Retreat",
+"n": 1
+},
+{
+"date": "2026-05-28",
+"title": "The HEART Walk - Henderson Park",
+"n": 1
+},
+{
+"date": "2026-05-09",
+"title": "The HEART Walk",
+"n": 1
+}
+],
+"lesgohiking": [
+{
+"date": "2026-12-05",
+"title": "#LesGoHiking: West Palisades Trail",
+"n": 66
+},
+{
+"date": "2026-11-29",
+"title": "#LesGoRead: The Book Club",
+"n": 19
+},
+{
+"date": "2026-11-21",
+"title": "#LesGoHiking: Proctor Creek Greenway Trail (The Friendsgiving Hike!)",
+"n": 53
+},
+{
+"date": "2026-11-14",
+"title": "LGH | #BackpackHER Series: #LesGoHiking: Bartram Trail to Pinnacle Knob",
+"n": 3
+},
+{
+"date": "2026-11-12",
+"title": "#LesDate: Couples Craft",
+"n": 7
+},
+{
+"date": "2026-11-07",
+"title": "#LesGoHiking: Sope Creek",
+"n": 58
+},
+{
+"date": "2026-10-31",
+"title": "#LesGoHiking: Doll's Head Trail",
+"n": 68
+},
+{
+"date": "2026-10-25",
+"title": "#LesGoRead: The Book Club",
+"n": 11
+},
+{
+"date": "2026-10-17",
+"title": "#LesGoHiking: Providence Canyon (It’s a Day Trip!)",
+"n": 28
+},
+{
+"date": "2026-10-15",
+"title": "#LesDate: Couples Spooky Movie Night",
+"n": 10
+}
+],
+"projects-for-developers-cs-majors-and-ux-designers": [
+{
+"date": "2026-12-10",
+"title": "Find a Startup to Help or Join",
+"n": 12
+},
+{
+"date": "2026-11-19",
+"title": "Find a Startup to Help or Join",
+"n": 18
+},
+{
+"date": "2026-10-22",
+"title": "Find a Start-Up to Help or Join",
+"n": 6
+},
+{
+"date": "2026-09-24",
+"title": "Find a Start-Up to Help or Join",
+"n": 7
+},
+{
+"date": "2026-09-17",
+"title": "Find a Startup to Help or Join",
+"n": 22
+},
+{
+"date": "2026-08-27",
+"title": "Find a Start-Up to Help or Join",
+"n": 16
+},
+{
+"date": "2026-08-20",
+"title": "Find a Startup to Help or Join",
+"n": 29
+},
+{
+"date": "2026-08-09",
+"title": "Find a Startup to Help or Join",
+"n": 14
+},
+{
+"date": "2026-07-23",
+"title": "Find a Start-Up to Help or Join",
+"n": 13
+},
+{
+"date": "2026-07-16",
+"title": "Find a Startup to Help or Join",
+"n": 39
+}
+],
+"sketchatlanta-figuredrawing-paintinggroup": [
+{
+"date": "2026-12-10",
+"title": "Mid December - Figure Drawing Event ",
+"n": 16
+},
+{
+"date": "2026-12-03",
+"title": "Early December - Figure Drawing Event",
+"n": 7
+},
+{
+"date": "2026-11-19",
+"title": "Late November - Figure Drawing Event ",
+"n": 14
+},
+{
+"date": "2026-11-12",
+"title": "Mid November - Figure Drawing Event",
+"n": 11
+},
+{
+"date": "2026-11-05",
+"title": "Early November - Figure Drawing Event ",
+"n": 12
+},
+{
+"date": "2026-10-21",
+"title": "Late October - Figure Drawing Event",
+"n": 16
+},
+{
+"date": "2026-10-15",
+"title": "Mid October - Figure Drawing Event ",
+"n": 18
+},
+{
+"date": "2026-10-07",
+"title": "Early October - Figure Drawing Event",
+"n": 11
+},
+{
+"date": "2026-09-24",
+"title": "Latest September - Figure Drawing Event ",
+"n": 10
+},
+{
+"date": "2026-09-14",
+"title": "Late September - Figure Drawing Event",
+"n": 14
+}
 ]
 },
 "ended": {
@@ -5929,6 +6310,12 @@
 "title": "Coffee & Conversations: The 2027 Business Blueprint",
 "host": "Cobb County Economic Development",
 "n": 150
+},
+"c4f48b4d": {
+"date": "2026-12-11",
+"title": "Reminder: Follow Lu.Ma/nanda for NeurIPS Atlanta Event Updates",
+"host": "NANDA: \"Internet of AI Agents\"",
+"n": 0
 }
 }
 }
