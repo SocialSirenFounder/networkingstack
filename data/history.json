@@ -106,6 +106,11 @@
 ],
 "aakicks": [
 {
+"date": "2026-12-11",
+"title": "Create a custom holiday wreath at the Hammonds House",
+"n": 1
+},
+{
 "date": "2026-12-05",
 "title": "Stories, Stars, and S’mores",
 "n": 1
@@ -149,11 +154,6 @@
 "date": "2026-11-10",
 "title": "FREE Screening: BEHEMOTH!",
 "n": 1
-},
-{
-"date": "2026-11-09",
-"title": "FREE Screening of Club Kid",
-"n": 3
 }
 ],
 "active-seniors-adventures": [
@@ -882,12 +882,12 @@
 {
 "date": "2026-12-05",
 "title": "G.A.G. Night @ Ormsby's",
-"n": 64
+"n": 59
 },
 {
 "date": "2026-11-28",
 "title": "H.E.L.L.O. Night @ Painted Pin",
-"n": 58
+"n": 57
 },
 {
 "date": "2026-11-20",
@@ -1754,6 +1754,11 @@
 ],
 "district-213-toastmasters-meetup": [
 {
+"date": "2026-12-10",
+"title": "Toastmasters of CENTERVILLE WANTS YOU! Have fun & Improve Your Speaking Skills",
+"n": 0
+},
+{
 "date": "2026-12-09",
 "title": "Okefenokee Toastmasters Club",
 "n": 1
@@ -1796,11 +1801,6 @@
 {
 "date": "2026-12-07",
 "title": "Effective communication is FUN at Savannah Toastmasters Club 705",
-"n": 1
-},
-{
-"date": "2026-12-07",
-"title": "Statesboro Toastmasters; interactive leadership workshop meets on Mondays. ",
 "n": 1
 }
 ],
@@ -1910,6 +1910,21 @@
 ],
 "friendshipsandfun": [
 {
+"date": "2026-12-11",
+"title": "Furkids Comedy Night\nCharity Event ",
+"n": 1
+},
+{
+"date": "2026-12-11",
+"title": "Volunteer opportunity, please help give back to the local community",
+"n": 2
+},
+{
+"date": "2026-12-10",
+"title": "Holiday Fun Happy Hour only\nin Sandy Springs",
+"n": 9
+},
+{
 "date": "2026-12-05",
 "title": "Saturday Morning Hike!",
 "n": 2
@@ -1935,29 +1950,14 @@
 "n": 3
 },
 {
+"date": "2026-11-27",
+"title": "Outreach-Holiday for the Aging!\nAsk me for details",
+"n": 9
+},
+{
 "date": "2026-11-26",
 "title": "Happy Thanksgiving!🍁🦃🍽 ",
 "n": 1
-},
-{
-"date": "2026-11-20",
-"title": "Wine Dinner!! \nSpecial Event Sold OUT!",
-"n": 6
-},
-{
-"date": "2026-11-20",
-"title": "Volunteer opportunity, please help give back to the local community",
-"n": 4
-},
-{
-"date": "2026-11-14",
-"title": "Pot Luck🍁  Saturday  Nov 14",
-"n": 16
-},
-{
-"date": "2026-11-14",
-"title": "Morning Hike 9:00 am",
-"n": 8
 }
 ],
 "gaming-geeks-of-atlanta": [
@@ -2274,6 +2274,11 @@
 ],
 "hang-out-woodstock": [
 {
+"date": "2026-12-10",
+"title": "GIFT delivery to Orphan Teens Cherokee County partners",
+"n": 3
+},
+{
 "date": "2026-12-08",
 "title": "Taco Tuesday with Friends at Huey Luey's, 12/8 @ 6pm",
 "n": 10
@@ -2317,11 +2322,6 @@
 "date": "2026-11-30",
 "title": "The Breakfast Club",
 "n": 7
-},
-{
-"date": "2026-11-25",
-"title": "Pre-Thanksgiving Happy Hour/Dinner with Friends at Miller's Ale House Wed 11/25",
-"n": 14
 }
 ],
 "how-to-live-a-happy-life-atlanta": [
@@ -2484,7 +2484,7 @@
 {
 "date": "2026-12-10",
 "title": "🎄 Scattergories & Holiday Cheer: IWU Virtual Game Night",
-"n": 9
+"n": 8
 },
 {
 "date": "2026-12-07",
@@ -2950,6 +2950,21 @@
 ],
 "needles-in-a-haystack-liberal-minds-in-north-fulton": [
 {
+"date": "2026-12-11",
+"title": "Roswell United Methodist Church Holiday Concert",
+"n": 6
+},
+{
+"date": "2026-12-11",
+"title": "[Final Event] Mixed Group Documentary Night: Divided Highways",
+"n": 5
+},
+{
+"date": "2026-12-10",
+"title": "Trivia at Brimstone in Alpharetta/Roswell",
+"n": 12
+},
+{
 "date": "2026-12-09",
 "title": "Dinner and Movie with Friends",
 "n": 9
@@ -2983,21 +2998,6 @@
 "date": "2026-11-28",
 "title": "Brunch & Books: The Eights",
 "n": 2
-},
-{
-"date": "2026-11-26",
-"title": "Trivia at Brimstone in Alpharetta/Roswell",
-"n": 3
-},
-{
-"date": "2026-11-26",
-"title": "Dinner with Friends: Thanksgiving Edition",
-"n": 7
-},
-{
-"date": "2026-11-23",
-"title": "Trivia Monday at Keegan's in WOODSTOCK",
-"n": 8
 }
 ],
 "north-atlanta-walks": [
@@ -3210,6 +3210,11 @@
 ],
 "outgeorgia": [
 {
+"date": "2026-12-10",
+"title": "OUT @ Lunch: Midtown",
+"n": 1
+},
+{
 "date": "2026-12-09",
 "title": "Business eXchange Network (BXN): Atlanta",
 "n": 2
@@ -3252,11 +3257,6 @@
 {
 "date": "2026-11-12",
 "title": "OUT @ Lunch: Midtown",
-"n": 1
-},
-{
-"date": "2026-11-11",
-"title": "Business eXchange Network (BXN): Atlanta",
 "n": 1
 }
 ],
@@ -3418,6 +3418,16 @@
 ],
 "savvy-business-owners-network": [
 {
+"date": "2026-12-10",
+"title": "Haves And Wants - Real Estate Investing Meet-up",
+"n": 1
+},
+{
+"date": "2026-12-10",
+"title": "Haves and Wants - REal Estate Investors MeetUp ",
+"n": 1
+},
+{
 "date": "2026-12-03",
 "title": "Haves And Wants - Real Estate Investing Meet-up",
 "n": 1
@@ -3456,16 +3466,6 @@
 "date": "2026-11-12",
 "title": "Haves and Wants - REal Estate Investors MeetUp ",
 "n": 3
-},
-{
-"date": "2026-11-05",
-"title": "Haves And Wants - Real Estate Investing Meet-up",
-"n": 1
-},
-{
-"date": "2026-11-05",
-"title": "Haves and Wants - REal Estate Investors MeetUp ",
-"n": 1
 }
 ],
 "soft-life-sisterhood-atl": [
@@ -3574,9 +3574,14 @@
 ],
 "terminal-south-social-club": [
 {
+"date": "2026-12-11",
+"title": "Family Game Night ",
+"n": 2
+},
+{
 "date": "2026-12-05",
 "title": "Salsa Night at Terminal South",
-"n": 13
+"n": 11
 },
 {
 "date": "2026-12-04",
@@ -3617,14 +3622,14 @@
 "date": "2026-11-06",
 "title": "Family Game Night ",
 "n": 1
-},
-{
-"date": "2026-10-31",
-"title": "Zumba: Free Fitness Class with the Atlanta Beltline",
-"n": 6
 }
 ],
 "the-blue-ghost-arcade-meetup-group": [
+{
+"date": "2026-12-11",
+"title": "Karaoke Bingo",
+"n": 1
+},
 {
 "date": "2026-12-10",
 "title": "The Game Awards Watch Party",
@@ -3669,11 +3674,6 @@
 "date": "2026-11-30",
 "title": "Glee Trivia",
 "n": 1
-},
-{
-"date": "2026-11-29",
-"title": "Beginner D&D",
-"n": 2
 }
 ],
 "the-board-walks-atlanta": [
@@ -3834,6 +3834,11 @@
 ],
 "vsclife": [
 {
+"date": "2026-12-11",
+"title": "[Final Event] Mixed Group Documentary Night: Divided Highways",
+"n": 2
+},
+{
 "date": "2026-12-09",
 "title": "Vegan and Friends ",
 "n": 1
@@ -3876,11 +3881,6 @@
 {
 "date": "2026-11-18",
 "title": "Vegan and Friends ",
-"n": 1
-},
-{
-"date": "2026-11-18",
-"title": "The Vegan Social of Atlanta ",
 "n": 1
 }
 ],
@@ -4272,7 +4272,7 @@
 {
 "date": "2026-11-26",
 "title": "Bozeman Relational Lab - Meet Singles & Experience Real Connection",
-"n": 14
+"n": 13
 },
 {
 "date": "2026-11-25",
@@ -4292,7 +4292,7 @@
 {
 "date": "2026-11-22",
 "title": "Montreal Singles Relational Lab - Facilitated Connection Experience",
-"n": 49
+"n": 47
 },
 {
 "date": "2026-11-19",
@@ -5141,6 +5141,21 @@
 ],
 "mocha-girls-read-atlanta": [
 {
+"date": "2026-12-11",
+"title": "(ALL CHAPTERS) Online Book Club Meeting: \"The Joy Luck Club\" by Amy Tan",
+"n": 3
+},
+{
+"date": "2026-12-11",
+"title": "Wreaths at the Historic Hammond House",
+"n": 1
+},
+{
+"date": "2026-12-10",
+"title": "Kick off for Write It Out,Sis",
+"n": 2
+},
+{
 "date": "2026-12-09",
 "title": "Coloring Books and Conversations",
 "n": 4
@@ -5174,21 +5189,6 @@
 "date": "2026-12-05",
 "title": "🧶❄️ Cozy Crafts and Holiday Connections✨",
 "n": 3
-},
-{
-"date": "2026-12-03",
-"title": "The Wild Uno Tournament",
-"n": 1
-},
-{
-"date": "2026-12-02",
-"title": "Coloring Books and Conversations",
-"n": 3
-},
-{
-"date": "2026-12-01",
-"title": "All MGR Chapters - Giving Tuesday",
-"n": 1
 }
 ],
 "my-favorite-game": [
@@ -5452,7 +5452,7 @@
 {
 "date": "2026-12-10",
 "title": "Shut Up & Write!® with Malaika Online (Zoom) ",
-"n": 8
+"n": 7
 },
 {
 "date": "2026-12-09",
@@ -5502,6 +5502,16 @@
 ],
 "sonsofpitchesfc": [
 {
+"date": "2026-12-11",
+"title": "SOPFC Friday Pickup Soccer",
+"n": 1
+},
+{
+"date": "2026-12-10",
+"title": "SOPFC Thursday Pickup Soccer",
+"n": 1
+},
+{
 "date": "2026-12-09",
 "title": "SOPFC Wednesday Pickup Soccer",
 "n": 1
@@ -5539,16 +5549,6 @@
 {
 "date": "2026-12-03",
 "title": "SOPFC Thursday Pickup Soccer",
-"n": 1
-},
-{
-"date": "2026-12-02",
-"title": "SOPFC Wednesday Pickup Soccer",
-"n": 1
-},
-{
-"date": "2026-12-01",
-"title": "SOPFC Tuesday Pickup Soccer",
 "n": 1
 }
 ],
@@ -6295,6 +6295,370 @@
 "date": "2026-09-14",
 "title": "Late September - Figure Drawing Event",
 "n": 14
+}
+],
+"atlanta-illustrators-makers-meetup": [
+{
+"date": "2026-12-02",
+"title": "Drink and Draw @ Dr. Scofflaw's at the Works",
+"n": 26
+},
+{
+"date": "2026-11-20",
+"title": "Drink and Draw @ Three Taverns Brewery (Decatur) - The Last Hoorah!",
+"n": 11
+},
+{
+"date": "2026-11-04",
+"title": "Drink and Draw @ Dr. Scofflaw's at the Works",
+"n": 22
+},
+{
+"date": "2026-10-25",
+"title": "Drink and Draw @ Distillery of Modern Art",
+"n": 23
+},
+{
+"date": "2026-10-07",
+"title": "Drink and Draw @ Dr. Scofflaw's at the Works",
+"n": 24
+},
+{
+"date": "2026-09-16",
+"title": "Drink and Draw @ Pontoon Brewing",
+"n": 11
+},
+{
+"date": "2026-09-02",
+"title": "Drink and Draw @ Dr. Scofflaw's at the Works",
+"n": 37
+},
+{
+"date": "2026-08-21",
+"title": "Drink and Draw @ Three Taverns Brewery (Decatur)",
+"n": 19
+},
+{
+"date": "2026-08-05",
+"title": "Drink and Draw @ Dr. Scofflaw's at the Works",
+"n": 28
+},
+{
+"date": "2026-07-31",
+"title": "Drink and Draw @ Distillery of Modern Art",
+"n": 63
+}
+],
+"atlanta-white-hat-hacking-the-acropolis-guard-meetup": [
+{
+"date": "2026-12-06",
+"title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
+"n": 1
+},
+{
+"date": "2026-11-29",
+"title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
+"n": 1
+},
+{
+"date": "2026-11-22",
+"title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
+"n": 1
+},
+{
+"date": "2026-11-15",
+"title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
+"n": 1
+},
+{
+"date": "2026-11-08",
+"title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
+"n": 1
+},
+{
+"date": "2026-11-01",
+"title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
+"n": 1
+},
+{
+"date": "2026-10-25",
+"title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
+"n": 1
+},
+{
+"date": "2026-10-18",
+"title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
+"n": 2
+},
+{
+"date": "2026-10-11",
+"title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
+"n": 2
+},
+{
+"date": "2026-10-04",
+"title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
+"n": 1
+}
+],
+"atlantacatholicfellowship": [
+{
+"date": "2026-12-09",
+"title": "Weekly Wednesday Night Rosary with Larry - Everyone Welcome!",
+"n": 1
+},
+{
+"date": "2026-12-08",
+"title": "Solemnity of the Immaculate Conception of the Blessed Virgin Mary",
+"n": 2
+},
+{
+"date": "2026-12-07",
+"title": "Weekly Monday Night Rosary with Larry- Everyone Welcome to Join!",
+"n": 1
+},
+{
+"date": "2026-12-07",
+"title": "Weekly Monday Night Rosary with Larry- Everyone Welcome to Join!",
+"n": 2
+},
+{
+"date": "2026-12-06",
+"title": "Trivia Night! Bring Your Catholic Craniums",
+"n": 6
+},
+{
+"date": "2026-12-02",
+"title": "Novena to Our Lady of Guadalupe",
+"n": 1
+},
+{
+"date": "2026-12-02",
+"title": "Weekly Wednesday Night Rosary with Larry - Everyone Welcome!",
+"n": 4
+},
+{
+"date": "2026-11-30",
+"title": "Weekly Monday Night Rosary with Larry- Everyone Welcome to Join!",
+"n": 1
+},
+{
+"date": "2026-11-30",
+"title": "Weekly Monday Night Rosary with Larry- Everyone Welcome to Join!",
+"n": 2
+},
+{
+"date": "2026-11-28",
+"title": "\"Hershey\" at Flix and Mix!",
+"n": 1
+}
+],
+"healing-with-love": [
+{
+"date": "2026-12-06",
+"title": "Bachatero's Sunday",
+"n": 2
+},
+{
+"date": "2026-12-05",
+"title": "Connection Triple Play",
+"n": 1
+},
+{
+"date": "2026-11-11",
+"title": "Beyond The Mat",
+"n": 2
+},
+{
+"date": "2026-08-29",
+"title": "A Gentle Return",
+"n": 1
+},
+{
+"date": "2026-08-27",
+"title": "Café con Bachata — Community Bachata Practice",
+"n": 2
+},
+{
+"date": "2026-03-27",
+"title": "Friday River Reset Walk (30-Min Midday Reset)",
+"n": 1
+},
+{
+"date": "2025-12-07",
+"title": "Sacred Love Discussions",
+"n": 2
+},
+{
+"date": "2025-11-09",
+"title": "Sacred Love Discussions",
+"n": 1
+},
+{
+"date": "2025-10-12",
+"title": "Sacred Love Discussions",
+"n": 2
+},
+{
+"date": "2024-11-16",
+"title": "Lance with Sci Atl Shoals Park Conyers",
+"n": 1
+}
+],
+"lawrenceville-lesbian-meetup": [
+{
+"date": "2026-11-21",
+"title": "🍂 Friendsgiving: Good Food, Good Company & Gratitude",
+"n": 6
+},
+{
+"date": "2026-09-19",
+"title": "Gwinnett Girlz are Back!",
+"n": 11
+},
+{
+"date": "2025-12-20",
+"title": "Christmas karaoke kickback",
+"n": 9
+},
+{
+"date": "2025-08-30",
+"title": "Pride Kick Back",
+"n": 16
+},
+{
+"date": "2025-07-11",
+"title": "Rock the Block Member Social",
+"n": 7
+},
+{
+"date": "2025-06-14",
+"title": "Girlz and Gunz",
+"n": 7
+},
+{
+"date": "2025-05-03",
+"title": "Game Night Cinco de Mayo Link",
+"n": 6
+},
+{
+"date": "2025-03-29",
+"title": "March Mingle and Munch",
+"n": 11
+},
+{
+"date": "2025-02-01",
+"title": "Darts, Drinks and Daring to come out",
+"n": 13
+},
+{
+"date": "2024-12-21",
+"title": "Christmas Party Bus (Tentative)",
+"n": 4
+}
+],
+"midtown-atlanta-gay-mens-meetup": [
+{
+"date": "2026-12-06",
+"title": "Sunday Walk in Piedmont Park",
+"n": 7
+},
+{
+"date": "2026-12-03",
+"title": "Thursday Night Tree Lighting at Colony Square",
+"n": 3
+},
+{
+"date": "2026-11-28",
+"title": "Saturday Dinner and Movie: I Play Rocky",
+"n": 2
+},
+{
+"date": "2026-11-20",
+"title": "Friday Night Dinner at Dos Caminos",
+"n": 12
+},
+{
+"date": "2026-11-05",
+"title": "Thursday Night Dinner at Dua Vietnamese",
+"n": 9
+},
+{
+"date": "2026-11-01",
+"title": "Sunday Walk in Piedmont Park",
+"n": 4
+},
+{
+"date": "2026-10-30",
+"title": "Friday Night Dinner at Taffer’s Tavern ",
+"n": 12
+},
+{
+"date": "2026-10-18",
+"title": "Fall Sunday Picnic at Piedmont Park",
+"n": 5
+},
+{
+"date": "2026-10-17",
+"title": "Saturday Dinner and Movie: Verity",
+"n": 4
+},
+{
+"date": "2026-10-08",
+"title": "Thursday night dinner at Fresh 2 Order",
+"n": 4
+}
+],
+"triple-step-studios-social-dance": [
+{
+"date": "2026-12-04",
+"title": "Friday Swing Dance Lesson and Lindy Hop Social",
+"n": 3
+},
+{
+"date": "2026-11-20",
+"title": "Friday Swing Dance Lesson and Lindy Hop Social",
+"n": 2
+},
+{
+"date": "2026-11-06",
+"title": "Friday Swing Dance Lesson and Lindy Hop Social",
+"n": 2
+},
+{
+"date": "2026-10-25",
+"title": "Lindy Hop Workshop in Marietta",
+"n": 2
+},
+{
+"date": "2026-10-16",
+"title": "Friday Swing Dance Lesson and Lindy Hop Social",
+"n": 1
+},
+{
+"date": "2026-10-02",
+"title": "Friday Swing Dance Lesson and Lindy Hop Social",
+"n": 2
+},
+{
+"date": "2026-09-18",
+"title": "Friday Swing Dance Lesson and Lindy Hop Social",
+"n": 1
+},
+{
+"date": "2026-09-11",
+"title": "Friday Swing Dance Lesson and Lindy Hop Social",
+"n": 1
+},
+{
+"date": "2026-08-28",
+"title": "Friday Swing Dance Lesson and Lindy Hop Social",
+"n": 1
+},
+{
+"date": "2026-08-14",
+"title": "Friday Swing Dance Lesson and Lindy Hop Social",
+"n": 1
 }
 ]
 },
