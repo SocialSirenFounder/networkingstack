@@ -826,5 +826,85 @@
 "2197 irvindale dr.,": [
 34.0068468,
 -84.1514148
+],
+"11000 alpharetta hwy, roswell, ga": [
+34.0475374,
+-84.3410357
+],
+"milton, ga": [
+34.1134001,
+-84.2693745
+],
+"johns creek, ga": [
+34.0181557,
+-84.190196
+],
+"smyrna, ga": [
+33.883887,
+-84.5147454
+],
+"variant brewing company": [
+34.0257678,
+-84.3590786
+],
+"glover park brewery": [
+33.9502166,
+-84.5487593
+],
+"7 jones st nw, norcross, ga 30071": [
+33.942596,
+-84.213179
+],
+"historic downtown roswell, ga": null,
+"1104 crescent ave ne, atlanta, ga 30309": [
+33.7848437,
+-84.3846032
+],
+"3335 mlk jr. drive, atlanta, ga": null,
+"red's beer garden": [
+33.7184559,
+-84.3680981
+],
+"991 piedmont ave ne, atlanta, ga": [
+33.7816414,
+-84.3802968
+],
+"333 peters st sw, atlanta, ga": [
+33.7457946,
+-84.4039188
+],
+"meeples cafe atl": null,
+"woodstock, ga": [
+34.1014112,
+-84.5192192
+],
+"peachtree city, ga": [
+33.3975472,
+-84.5898256
+],
+"side saddle wine saloon": null,
+"323 walker st sw, atlanta, ga": [
+33.7459257,
+-84.4037491
+],
+"underground atlanta, atlanta, ga": [
+33.7523516,
+-84.3901302
+],
+"edgewood ave, atlanta, ga": [
+33.7543065,
+-84.3789579
+],
+"east point, ga": [
+33.6795531,
+-84.4393724
+],
+"1005 hemphill ave, atlanta, ga": [
+33.7820926,
+-84.4043693
+],
+"1492 piedmont ave ne, atlanta, ga": [
+33.7960373,
+-84.3710344
 ]
 }
