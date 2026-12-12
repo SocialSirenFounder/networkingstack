@@ -1,19 +1,19 @@
 {
- "at": "2026-12-12T11:20-05:00",
+ "at": "2026-12-12T12:20-05:00",
  "window": [
   "2026-12-12",
   "2026-12-18"
  ],
  "inputs": {
-  "collector": 974,
+  "collector": 976,
   "wide pull": 156
  },
  "wide_pull": "not run this hour",
  "instagram_rows": 100,
  "instagram_sheet_read": true,
- "rooms": 378,
+ "rooms": 379,
  "rooms_per_day": {
-  "2026-12-12": 102,
+  "2026-12-12": 103,
   "2026-12-13": 48,
   "2026-12-14": 34,
   "2026-12-15": 47,
@@ -25,6 +25,6 @@
   "Instagram": 90,
   "Meetup": 133,
   "Eventbrite": 150,
-  "Luma": 31
+  "Luma": 32
  }
 }
