@@ -323,6 +323,25 @@ kbd{display:inline-block;min-width:20px;font:600 11px/1 "Instrument Sans",system
 .chips{flex-wrap:wrap;overflow:visible;row-gap:8px;justify-content:flex-start}
 .days{gap:2px;padding:10px 14px 6px}.day,.day.on{border:0;background:none;min-width:48px;padding:4px 4px 6px;border-radius:0;color:var(--muted)}.day b{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;font-size:17px;color:var(--ink)}.day small{color:var(--faint)}.day.on b{background:var(--accent);color:oklch(98.5% 0.005 80)}.day.on small{color:var(--accent);font-weight:700}
 .controls{border-top:1px solid var(--line);padding-top:10px}
+.sech{display:inline-flex;align-items:center;gap:6px}
+.info{position:relative;flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;background:none;color:var(--faint);font:italic 700 12px/1 Georgia,serif;text-transform:none;display:inline-grid;place-items:center;padding:0;cursor:pointer}
+.info::after{content:'';position:absolute;inset:-12px}
+.info[aria-expanded=true]{color:var(--accent)}
+.info:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.tip{margin:2px 20px 10px;padding:11px 14px;border-radius:12px;background:var(--fill);color:var(--ink);font-size:14px;line-height:1.45}
+@media (max-width:759px){
+.top{padding:12px 20px 2px}
+.msearch{height:44px;margin:8px 20px 0}
+.sticky{padding-bottom:8px}
+.days{padding:8px 14px 4px}
+.controls{padding:8px 0 0}
+.chips{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:20px;padding:2px 20px;margin:0;gap:8px;scrollbar-width:none;justify-content:flex-start}
+.chips::-webkit-scrollbar{display:none}
+.chip{height:40px;padding:0 14px;font-size:15px}
+.chip.icononly{flex:0 0 40px;width:40px}
+.row .add,.row .bell{width:44px;height:44px;border-radius:22px;margin:9px 12px 0 0}
+.sec{padding:16px 20px 6px}
+}
 </style>
 </head>
 <body>

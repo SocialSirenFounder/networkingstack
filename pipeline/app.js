@@ -214,14 +214,12 @@ function renderList(){
   const fc = filterCount();
   $('#app').innerHTML = `
     <div class="top"><span class="brand">${LOGO}<span class="bt"><b>NetworkingStack</b><small>Atlanta</small></span></span></div>
+    <label class="msearch">${ICON.search}<input id="mq" type="search" placeholder="Search rooms, hosts, places" autocomplete="off" spellcheck="false" aria-label="Search rooms, hosts and places" value="${esc(q)}"></label>
     <div class="sticky">
     ${dayStrip()}
-    <div class="controls">
-      <label class="msearch">${ICON.search}<input id="mq" type="search" placeholder="Search rooms, hosts, places" autocomplete="off" spellcheck="false" aria-label="Search rooms, hosts and places" value="${esc(q)}"></label>
-      ${chipRow(fc)}
+    <div class="controls">${chipRow(fc, true)}</div>
     </div>
-    </div>
-    ${intro()}<div id="mlist">${phoneBody(dayEvents, shown, isToday, n, cnt)}</div>
+    <div id="mlist">${phoneBody(dayEvents, shown, isToday, n, cnt)}</div>
     ${footNote()}`;
   document.title = 'NetworkingStack · Atlanta';
 }
@@ -238,12 +236,15 @@ document.addEventListener('input', ev => {
   $('#mlist').innerHTML = phoneBody(dayEvents, shown, state.day === today, n, countLabel(shown));
 });
 const dayStrip = () => `<div class="days" role="tablist">${visibleDays.map(d => { const c = openCount(d); return `<button class="day ${d===state.day?'on':''}" data-day="${d}" role="tab" aria-selected="${d===state.day}"><small>${d===today?'Today':wk(d)}</small><b class="num">${dnum(d)}</b></button>`; }).join('')}</div>`;
-const chipRow = fc => `<div class="chips"><button class="chip icononly ${fc?'on':''}" id="openFilters" aria-label="Filters${fc?', '+fc+' on':''}">${ICON.filter}${fc?'<span class="fcount">'+fc+'</span>':''}</button>${QUICK.map(([k,l]) => `<button class="chip ${state.quick.includes(k)?'on':''}" data-quick="${k}">${l}</button>`).join('')}</div>`;
+const chipRow = (fc, srch) => `<div class="chips">${srch ? `<button class="chip icononly" id="goSearch" aria-label="Search">${ICON.search}</button>` : ''}<button class="chip icononly ${fc?'on':''}" id="openFilters" aria-label="Filters${fc?', '+fc+' on':''}">${ICON.filter}${fc?'<span class="fcount">'+fc+'</span>':''}</button>${QUICK.map(([k,l]) => `<button class="chip ${state.quick.includes(k)?'on':''}" data-quick="${k}">${l}</button>`).join('')}</div>`;
 const spotSel = () => `<select id="spot" aria-label="Where are you?"><option value="">${here ? 'Change' : 'Set'}</option><option value="__me">My location</option><option value="__addr">Enter an address</option>${Object.keys(SPOTS).map(s=>`<option>${s}</option>`).join('')}</select>`;
 const whereLine = () => `<div class="whereline">${ICON.pin}<span class="wl">${here ? `Drive times from <b>${esc(here.label.replace(/^Near /,''))}</b>` : 'Add your location to see drive times'}</span>${spotSel()}</div><form id="addrForm" class="addr" hidden><input id="addr" type="text" placeholder="Address, place or zip" aria-label="Address" autocomplete="street-address"><button class="btn primary" type="submit">Go</button></form>`;
-const withCount = (body, cnt) => body.replace(/<div class="sec">([^<]*)<\/div>/, (m, l) => `<div class="sec first"><span>${l}</span><span class="secn">${cnt}</span></div>`);
+const withCount = (body, cnt) => body.replace(/<div class="sec">([^<]*)<\/div>/, (m, l) => `<div class="sec first"><span class="sech">${l}${infoBtn()}</span><span class="secn">${cnt}</span></div>${aboutTip()}`);
 const locBox = note => `<form id="addrForm" class="addr" hidden><input id="addr" type="text" placeholder="Address, place or zip" aria-label="Address" autocomplete="street-address"><button class="btn primary" type="submit">Go</button></form><div class="loc">${ICON.pin}<span style="flex:1"><b style="font-weight:600">${here ? esc(here.label) : 'Where are you?'}</b><br><span style="color:var(--muted)">${here && here.live ? 'Updates as you move.' : note}</span></span><select id="spot" aria-label="Pick a spot"><option value="">Change</option><option value="__me">My location</option><option value="__addr">Enter an address</option>${Object.keys(SPOTS).map(s=>`<option>${s}</option>`).join('')}</select></div>`;
-const intro = () => store.get('introSeen', false) ? '' : `<div class="intro"><span>Every in-person room in Atlanta to meet people this week, from Eventbrite, Luma, Meetup and Instagram, cleaned up and checked.</span><button id="introX" aria-label="Dismiss">${ICON.x || '×'}</button></div>`;
+const intro = () => '';
+const ABOUT = 'Every in-person room in Atlanta to meet people this week, pulled from Eventbrite, Luma, Meetup and Instagram, then cleaned up and checked. Tap a room for details, or save it to My stack.';
+const infoBtn = () => `<button class="info" id="aboutBtn" aria-label="About these listings" aria-expanded="false" aria-controls="aboutTip">i</button>`;
+const aboutTip = () => `<div class="tip" id="aboutTip" role="note" hidden>${ABOUT}</div>`;
 const footNote = () => `<p style="font-size:12px;color:var(--faint);padding:24px 20px 0;margin:0">Preview build. Listings from Eventbrite, Luma, Meetup and Instagram, last pulled ${new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'}).format(new Date(D.built))}.</p>`;
 function listBody(dayEvents, shown, isToday, n){
   let body = '';
@@ -828,6 +829,8 @@ function locate(quiet){
 document.addEventListener('click', ev => {
   const t = ev.target.closest('button,a'); if (!t) return;
   const d = t.dataset;
+  if (t.id === 'aboutBtn') { const tip = $('#aboutTip'); if (tip) { tip.hidden = !tip.hidden; t.setAttribute('aria-expanded', String(!tip.hidden)); } return; }
+  if (t.id === 'goSearch') { const i = $('#mq'); window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); if (i) setTimeout(() => i.focus(), 250); return; }
   if (t.id === 'introX') { store.set('introSeen', true); const el = t.closest('.intro'); if (el) el.remove(); return; }
   if (wide() && wideClick(ev, t, d)) return;
   if (d.add) { ev.preventDefault(); const i = d.add; if (inStack(i)) { saved.delete(i); going.delete(i); toast('Removed.'); } else { saved.add(i); toast('Saved to your stack.'); } persist(); refreshButtons(); if ((location.hash||'').startsWith('#/stack')) renderStack(); return; }
