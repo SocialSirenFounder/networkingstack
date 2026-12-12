@@ -191,6 +191,12 @@ h1{font-size:38px;letter-spacing:-.03em}
 .top{padding:14px 20px 4px}
 .brand{gap:10px}.logo{width:26px;height:26px}
 .bt{display:flex;flex-direction:column;line-height:1.1}.bt b{font-size:17px;font-weight:700;letter-spacing:-.015em}.bt small{font-size:13px;font-weight:600;color:var(--accent)}
+.msearch{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--faint)}
+.msearch input{flex:1;min-width:0;height:100%;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);outline:none}
+.msearch input::placeholder{color:var(--faint)}
+.msearch:focus-within{border-color:var(--accent-line);box-shadow:0 0 0 3px var(--accent-soft)}
+.intro{display:flex;align-items:flex-start;gap:10px;margin:12px 20px 0;padding:12px 12px 12px 14px;border-radius:12px;background:var(--accent-soft);color:var(--ink);font-size:14px;line-height:1.4}
+.intro span{flex:1}.intro button{flex:none;width:28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--muted);border-radius:14px}
 @media (min-width:600px){.app{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
 /* ---------- wide screens. Everything below is behind min-width, so phones never see it. */
 @media (min-width:760px){
