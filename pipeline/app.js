@@ -4,7 +4,7 @@ const byId = Object.fromEntries(EV.map(e => [e.id, e]));
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const KIND = {business:'Business', startup:'Startups', realestate:'Real estate', social:'Socials', games:'Trivia and games', happyhour:'Happy hours', singles:'Singles'};
-const KSHORT = {business:'Business', startup:'Startups', realestate:'Real estate', singles:'Singles', social:'Socials', games:'Trivia and games', happyhour:'Happy hour'};
+const KSHORT = {business:'Business', startup:'Startups', realestate:'Real estate', singles:'Singles', social:'Socials', games:'Trivia and games', happyhour:'Happy hours'};
 const ICON = {
   clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   bell:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg>',
@@ -70,6 +70,7 @@ const isFull = e => e.status === 'full' || e.status === 'closed';
 const nextOf = e => EV.filter(x => x !== e && x.title === e.title && x.host === e.host && x._s > e._s && !isFull(x) && !isOver(x)).sort((a,b) => a._s - b._s)[0];
 const isLive = e => now() >= e._s && now() < e._e;
 const isOver = e => now() >= e._e;
+const isAllDay = e => e._e - e._s >= 5*3600e3;
 const cadence = r => !r ? '' : /every day|daily/i.test(r) ? 'Daily' : /month/i.test(r) ? 'Monthly' : /other|bi-?weekly/i.test(r) ? 'Every other week' : /every|weekly/i.test(r) ? 'Weekly' : '';
 const dayLabel = k => k === today ? 'today' : k === tomorrow ? 'tomorrow' : wk(k, 'long');
 
@@ -92,7 +93,7 @@ const fmtDrive = m => { const t = driveMin(m); return t < 60 ? t + ' min' : Math
 const fmtMi = m => m < 10 ? m.toFixed(1) : Math.round(m) + '';
 
 // ---------- filtering
-const QUICK = [['business','Business'],['startup','Startups'],['realestate','Real estate'],['socials','Socials'],['games','Trivia and games'],['happyhour','Happy hour'],['free','$0'],['soon2h','Next 2 hours']];
+const QUICK = [['business','Business'],['startup','Startups'],['realestate','Real estate'],['socials','Socials'],['games','Trivia and games'],['happyhour','Happy hours'],['free','$0'],['soon2h','Next 2 hours']];
 function passes(e){
   if (isBlocked(e)) return false;
   if (state.noDaily && cadence(e.repeats) === 'Daily') return false;
@@ -119,7 +120,7 @@ function bellBtn(e, cls=''){
 function addBtn(e){
   if (isFull(e)) return `<div class="acts">${bellBtn(e)}</div>`;
   const on = inStack(e.id);
-  return `<div class="acts">${e.walkin ? '' : bellBtn(e)}<button class="add ${on?'on':''}" data-add="${e.id}" aria-label="${on?'Remove from':'Add to'} my stack" aria-pressed="${on}">${on?ICON.check:ICON.stackadd}</button></div>`;
+  return `<div class="acts"><button class="add ${on?'on':''}" data-add="${e.id}" aria-label="${on?'Remove from':'Add to'} my stack" aria-pressed="${on}">${on?ICON.check:ICON.stackadd}</button></div>`;
 }
 function timeCell(e){
   const m = here ? distOf(e) : null, dr = m != null ? `<em class="at drv">${ICON.car}${fmtDrive(m)}</em>` : '';
@@ -132,8 +133,12 @@ function closesLine(e){
   if (ms > 3600e3) return '';
   return `<span class="closes ${ms < 3600e3 ? 'soon' : ''}">${ICON.clock}Sign-up closes in ${countdown(ms)}</span>`;
 }
+const areaOf = e => { if (e.area) return e.area; const m = (e.address || '').match(/,\s*([A-Za-z .'-]{3,30}),\s*(GA|Georgia)\b/); return m ? m[1].trim() : ''; };
+const hostShort = e => { const h = String(e.host || '').replace(/ and \d+ others$/, ''); return h.length > 30 ? h.slice(0, 29).trim() + '…' : h; };
 function meta(e){
-  const parts = [`<span class="kd k-${e.kind}"></span>${KSHORT[e.kind]}`];
+  const who = hostShort(e), where = areaOf(e);
+  const parts = [`<span class="kd k-${e.kind}" title="${KIND[e.kind]}"></span>${who ? esc(who) : KSHORT[e.kind]}`];
+  if (where && !e.addrAfter) parts.push(esc(where));
   if (e.addrAfter) parts.push('Address after sign-up');
   if (e.kind === 'happyhour' && e.specials) parts.push(esc(e.specials.slice(0, 2).join(', ')));
   else if (e.cost) parts.push(costShort(e));
@@ -206,26 +211,39 @@ function renderList(){
   const shown = dayEvents.filter(passes);
   const cnt = countLabel(shown);
   const isToday = state.day === today;
-  const body = listBody(dayEvents, shown, isToday, n);
   const fc = filterCount();
   $('#app').innerHTML = `
     <div class="top"><span class="brand">${LOGO}<span class="bt"><b>NetworkingStack</b><small>Atlanta</small></span></span></div>
     <div class="sticky">
     ${dayStrip()}
     <div class="controls">
+      <label class="msearch">${ICON.search}<input id="mq" type="search" placeholder="Search rooms, hosts, places" autocomplete="off" spellcheck="false" aria-label="Search rooms, hosts and places" value="${esc(q)}"></label>
       ${chipRow(fc)}
     </div>
     </div>
-    <div>${withCount(body, cnt)}</div>
+    ${intro()}<div id="mlist">${phoneBody(dayEvents, shown, isToday, n, cnt)}</div>
     ${footNote()}`;
   document.title = 'NetworkingStack · Atlanta';
 }
+function phoneBody(dayEvents, shown, isToday, n, cnt){
+  if (!qTerms().length) return withCount(listBody(dayEvents, shown, isToday, n), cnt);
+  const res = EV.filter(e => e._d >= today && !isOver(e) && passes(e) && matchQ(e));
+  if (!res.length) return `<div class="empty">Nothing this week matches “${esc(q.trim())}”.<br>Try a host, a venue or a part of town.</div>`;
+  return `<div class="sec first"><span>This week</span><span class="secn"><b class="num">${res.length}</b> match${res.length===1?'':'es'}</span></div>` + visibleDays.map(d => { const l = res.filter(e => e._d === d); if (!l.length) return ''; return `<div class="sec">${dayName(d)}<i>, ${mon(d)}</i></div>` + l.filter(e => !isFull(e)).concat(l.filter(isFull)).map(row).join(''); }).join('');
+}
+document.addEventListener('input', ev => {
+  if (ev.target.id !== 'mq' || wide()) return;
+  q = ev.target.value;
+  const n = now(), dayEvents = EV.filter(e => e._d === state.day && !isOver(e)), shown = dayEvents.filter(passes);
+  $('#mlist').innerHTML = phoneBody(dayEvents, shown, state.day === today, n, countLabel(shown));
+});
 const dayStrip = () => `<div class="days" role="tablist">${visibleDays.map(d => { const c = openCount(d); return `<button class="day ${d===state.day?'on':''}" data-day="${d}" role="tab" aria-selected="${d===state.day}"><small>${d===today?'Today':wk(d)}</small><b class="num">${dnum(d)}</b></button>`; }).join('')}</div>`;
 const chipRow = fc => `<div class="chips"><button class="chip icononly ${fc?'on':''}" id="openFilters" aria-label="Filters${fc?', '+fc+' on':''}">${ICON.filter}${fc?'<span class="fcount">'+fc+'</span>':''}</button>${QUICK.map(([k,l]) => `<button class="chip ${state.quick.includes(k)?'on':''}" data-quick="${k}">${l}</button>`).join('')}</div>`;
 const spotSel = () => `<select id="spot" aria-label="Where are you?"><option value="">${here ? 'Change' : 'Set'}</option><option value="__me">My location</option><option value="__addr">Enter an address</option>${Object.keys(SPOTS).map(s=>`<option>${s}</option>`).join('')}</select>`;
 const whereLine = () => `<div class="whereline">${ICON.pin}<span class="wl">${here ? `Drive times from <b>${esc(here.label.replace(/^Near /,''))}</b>` : 'Add your location to see drive times'}</span>${spotSel()}</div><form id="addrForm" class="addr" hidden><input id="addr" type="text" placeholder="Address, place or zip" aria-label="Address" autocomplete="street-address"><button class="btn primary" type="submit">Go</button></form>`;
 const withCount = (body, cnt) => body.replace(/<div class="sec">([^<]*)<\/div>/, (m, l) => `<div class="sec first"><span>${l}</span><span class="secn">${cnt}</span></div>`);
 const locBox = note => `<form id="addrForm" class="addr" hidden><input id="addr" type="text" placeholder="Address, place or zip" aria-label="Address" autocomplete="street-address"><button class="btn primary" type="submit">Go</button></form><div class="loc">${ICON.pin}<span style="flex:1"><b style="font-weight:600">${here ? esc(here.label) : 'Where are you?'}</b><br><span style="color:var(--muted)">${here && here.live ? 'Updates as you move.' : note}</span></span><select id="spot" aria-label="Pick a spot"><option value="">Change</option><option value="__me">My location</option><option value="__addr">Enter an address</option>${Object.keys(SPOTS).map(s=>`<option>${s}</option>`).join('')}</select></div>`;
+const intro = () => store.get('introSeen', false) ? '' : `<div class="intro"><span>Every in-person room in Atlanta to meet people this week, from Eventbrite, Luma, Meetup and Instagram, cleaned up and checked.</span><button id="introX" aria-label="Dismiss">${ICON.x || '×'}</button></div>`;
 const footNote = () => `<p style="font-size:12px;color:var(--faint);padding:24px 20px 0;margin:0">Preview build. Listings from Eventbrite, Luma, Meetup and Instagram, last pulled ${new Intl.DateTimeFormat('en-US',{timeZone:TZ,weekday:'short',hour:'numeric',minute:'2-digit'}).format(new Date(D.built))}.</p>`;
 function listBody(dayEvents, shown, isToday, n){
   let body = '';
@@ -243,7 +261,7 @@ function listBody(dayEvents, shown, isToday, n){
     if (full.length) body += `<div class="sec">Full or sign-up closed</div>` + full.map(row).join('');
   } else {
     const open_ = shown.filter(e => isRoom(e) && !e.noPlace), nop = shown.filter(e => isRoom(e) && e.noPlace), full = shown.filter(isFull), hh = shown.filter(e => !isFull(e) && e.kind === 'happyhour');
-    const timed = open_.filter(e => e.timeShown), untimed = open_.filter(e => !e.timeShown);
+    const allDay = open_.filter(e => e.timeShown && isAllDay(e)), timed = open_.filter(e => e.timeShown && !isAllDay(e)), untimed = open_.filter(e => !e.timeShown);
     const groups = [];
     if (isToday) {
       groups.push(['Happening now', timed.filter(isLive)]);
@@ -254,6 +272,7 @@ function listBody(dayEvents, shown, isToday, n){
       groups.push(['Afternoon', timed.filter(e => hour(e._s) >= 12 && hour(e._s) < 17)]);
       groups.push(['Evening', timed.filter(e => hour(e._s) >= 17)]);
     }
+    groups.push([isToday ? 'All day and ongoing' : 'All day', allDay]);
     groups.push(['Time not posted yet', untimed]);
     groups.push(['Happy hours and specials', hh]);
     groups.push(['Place not posted yet', nop]);
@@ -615,7 +634,6 @@ function railHtml(stackV){
   const grp = (label, inner, note='') => `<div class="fg"><p class="q">${label}${note}</p><div class="pick">${inner}</div></div>`;
   return `${days}
 
-    <div class="rgroup"><p class="rh">Show</p><div class="rchips">${QUICK.map(([k,l]) => `<button class="chip ${state.quick.includes(k)?'on':''}" data-quick="${k}" aria-pressed="${state.quick.includes(k)}">${l}</button>`).join('')}</div></div>
     <div class="rgroup rfilters"><p class="rh">Filters${anyFilter() ? `<button id="resetF" class="rreset">Reset</button>` : ''}</p>
       ${grp('Kind of room', Object.entries(KIND).map(([k,l]) => ch('kind',k,l,state.kinds.includes(k))).join(''))}
       ${grp('Cost', ch('cost','free','$0',state.cost==='free') + ch('cost','u20','Under $20',state.cost==='u20') + ch('cost','any','Any',state.cost==='any'))}
@@ -647,7 +665,7 @@ function wideListHtml(){
   const top = shell === 'desk'
     ? `<div class="dk-head">${head}</div>`
     : `<div class="sticky">${dayStrip()}<div class="controls">${chipRow(fc)}</div>${terms.length ? `<div class="listbar">${head}</div>` : ''}</div>`;
-  return `${top}<div class="dk-rows">${body}</div>${footNote()}`;
+  return `${top}${intro()}<div class="dk-rows">${body}</div>${footNote()}`;
 }
 
 function wideStackHtml(){
@@ -810,6 +828,7 @@ function locate(quiet){
 document.addEventListener('click', ev => {
   const t = ev.target.closest('button,a'); if (!t) return;
   const d = t.dataset;
+  if (t.id === 'introX') { store.set('introSeen', true); const el = t.closest('.intro'); if (el) el.remove(); return; }
   if (wide() && wideClick(ev, t, d)) return;
   if (d.add) { ev.preventDefault(); const i = d.add; if (inStack(i)) { saved.delete(i); going.delete(i); toast('Removed.'); } else { saved.add(i); toast('Saved to your stack.'); } persist(); refreshButtons(); if ((location.hash||'').startsWith('#/stack')) renderStack(); return; }
   if (d.addall) { const ids = d.addall.split(','); const all = ids.every(inStack); ids.forEach(i => all ? (saved.delete(i), going.delete(i)) : saved.add(i)); persist(); toast(all ? 'Removed from My stack.' : 'Added ' + ids.length + ' rooms to My stack.'); renderList(); return; }

@@ -7,6 +7,8 @@ from pathlib import Path
 import json, re, sys, math, hashlib
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from tidy import tidy
 
 ET = timezone(timedelta(hours=-5))
 SRC, IG, OUT = sys.argv[1], sys.argv[2], sys.argv[3]
@@ -518,6 +520,9 @@ def main():
             ev['repeats'] = 'also on other days'
     events = apply_overrides(events)
     events = sort_happy_hours(events)
+    # listing cleanup: kind from the title first, drop what isn't a room in metro Atlanta, merge the same event posted twice
+    events, tidy_dropped = tidy(events)
+    print('tidy dropped', tidy_dropped)
     for e in events:
         e.pop('_override', None)
     add_history(events)
