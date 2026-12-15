@@ -342,6 +342,45 @@ kbd{display:inline-block;min-width:20px;font:600 11px/1 "Instrument Sans",system
 .row .add,.row .bell{width:44px;height:44px;border-radius:22px;margin:9px 12px 0 0}
 .sec{padding:16px 20px 6px}
 }
+
+/* ---------- build my stack (swipe onboarding) */
+.bw{padding:16px 20px 28px;display:flex;flex-direction:column;gap:14px}
+.bw h2{margin:0;font-size:26px;line-height:1.1;letter-spacing:-.02em}
+.bw .lede{margin:0;color:var(--muted);font-size:15px}
+.bsteps{display:flex;gap:6px}.bsteps i{flex:1;height:5px;border-radius:3px;background:var(--fill)}.bsteps i.on{background:var(--accent)}
+.bcount{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.bdeck{position:relative;min-height:380px}
+.bcard{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px oklch(20% 0 0/.08);touch-action:pan-y;user-select:none;transition:transform .22s ease,opacity .22s ease}
+.bcard .bw1{font-size:13px;font-weight:600;color:var(--accent)}
+.bcard h3{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.015em}
+.bcard .bh{color:var(--muted);font-size:14px}
+.bcard .bd{font-size:14px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.btags{display:flex;flex-wrap:wrap;gap:6px}.btags span{font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--fill)}
+.btags span.k{background:var(--accent-soft);color:var(--accent)}
+.bfacts{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.bfacts div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:13.5px}
+.bfacts b{display:block;font-size:11.5px;font-weight:600;color:var(--faint)}
+.bstamp{position:absolute;top:16px;right:16px;font-weight:700;font-size:15px;padding:3px 9px;border:2px solid;border-radius:8px;opacity:0;color:var(--ok);transform:rotate(6deg)}
+.bstamp.no{left:16px;right:auto;color:var(--accent);transform:rotate(-6deg)}
+.bacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bacts .btn.primary{height:52px}
+.bhint{margin:0;text-align:center;font-size:12.5px;color:var(--faint)}
+.bq{display:flex;flex-direction:column;gap:8px}
+.bq h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.bq p{margin:0;color:var(--muted);font-size:14px}
+.bchips{display:flex;flex-wrap:wrap;gap:6px}
+.bchips button{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500}
+.bchips button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.bw textarea{width:100%;min-height:92px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.bw textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bnav{display:flex;gap:10px}.bnav .btn{flex:1}
+.buildcard{margin:14px 20px 4px;padding:18px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--accent-line);display:flex;flex-direction:column;gap:10px}
+.buildcard b{font-size:19px;letter-spacing:-.01em}
+.buildcard p{margin:0;font-size:14.5px;color:var(--ink)}
+.buildcard .btn{width:auto;align-self:flex-start;padding:0 20px;height:46px}
+.pickwhy{font-size:12.5px;color:var(--accent);font-weight:500}
+.redo{font-size:13px;color:var(--muted);text-decoration:underline;padding:0 20px;align-self:flex-start;margin-top:4px}
+@media (min-width:760px){.bw{max-width:620px;padding:22px 28px 40px}.bdeck{min-height:360px}}
 </style>
 </head>
 <body>

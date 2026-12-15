@@ -342,6 +342,45 @@ kbd{display:inline-block;min-width:20px;font:600 11px/1 "Instrument Sans",system
 .row .add,.row .bell{width:44px;height:44px;border-radius:22px;margin:9px 12px 0 0}
 .sec{padding:16px 20px 6px}
 }
+
+/* ---------- build my stack (swipe onboarding) */
+.bw{padding:16px 20px 28px;display:flex;flex-direction:column;gap:14px}
+.bw h2{margin:0;font-size:26px;line-height:1.1;letter-spacing:-.02em}
+.bw .lede{margin:0;color:var(--muted);font-size:15px}
+.bsteps{display:flex;gap:6px}.bsteps i{flex:1;height:5px;border-radius:3px;background:var(--fill)}.bsteps i.on{background:var(--accent)}
+.bcount{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
+.bdeck{position:relative;min-height:380px}
+.bcard{position:absolute;inset:0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px oklch(20% 0 0/.08);touch-action:pan-y;user-select:none;transition:transform .22s ease,opacity .22s ease}
+.bcard .bw1{font-size:13px;font-weight:600;color:var(--accent)}
+.bcard h3{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.015em}
+.bcard .bh{color:var(--muted);font-size:14px}
+.bcard .bd{font-size:14px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.btags{display:flex;flex-wrap:wrap;gap:6px}.btags span{font-size:12.5px;font-weight:600;padding:4px 9px;border-radius:999px;background:var(--fill)}
+.btags span.k{background:var(--accent-soft);color:var(--accent)}
+.bfacts{margin-top:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.bfacts div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:7px 9px;font-size:13.5px}
+.bfacts b{display:block;font-size:11.5px;font-weight:600;color:var(--faint)}
+.bstamp{position:absolute;top:16px;right:16px;font-weight:700;font-size:15px;padding:3px 9px;border:2px solid;border-radius:8px;opacity:0;color:var(--ok);transform:rotate(6deg)}
+.bstamp.no{left:16px;right:auto;color:var(--accent);transform:rotate(-6deg)}
+.bacts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bacts .btn.primary{height:52px}
+.bhint{margin:0;text-align:center;font-size:12.5px;color:var(--faint)}
+.bq{display:flex;flex-direction:column;gap:8px}
+.bq h3{margin:0;font-size:19px;letter-spacing:-.01em}
+.bq p{margin:0;color:var(--muted);font-size:14px}
+.bchips{display:flex;flex-wrap:wrap;gap:6px}
+.bchips button{height:40px;padding:0 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500}
+.bchips button.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.bw textarea{width:100%;min-height:92px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;resize:vertical}
+.bw textarea:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bnav{display:flex;gap:10px}.bnav .btn{flex:1}
+.buildcard{margin:14px 20px 4px;padding:18px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--accent-line);display:flex;flex-direction:column;gap:10px}
+.buildcard b{font-size:19px;letter-spacing:-.01em}
+.buildcard p{margin:0;font-size:14.5px;color:var(--ink)}
+.buildcard .btn{width:auto;align-self:flex-start;padding:0 20px;height:46px}
+.pickwhy{font-size:12.5px;color:var(--accent);font-weight:500}
+.redo{font-size:13px;color:var(--muted);text-decoration:underline;padding:0 20px;align-self:flex-start;margin-top:4px}
+@media (min-width:760px){.bw{max-width:620px;padding:22px 28px 40px}.bdeck{min-height:360px}}
 </style>
 </head>
 <body>
@@ -902,10 +941,10 @@ function stackBody(where){
   const mine = [...ids].map(i => byId[i]).filter(Boolean).filter(up).sort((a,b) => a._s - b._s);
   const tags = e => (going.has(e.id) ? '<span class="stag go">Going</span>' : saved.has(e.id) ? '<span class="stag">Saved</span>' : '') + (watching.has(e.id) ? `<span class="stag bellt" aria-label="Alert on">${ICON.bellOn}</span>` : '');
   const mini = (e, right='') => `<div class="mini"><a href="#/e/${e.id}"><span class="mt">${esc(e.title)}</span><span class="ms num">${e.timeShown ? tfull(e._s) : 'Time not posted'}${e.venue ? ' · ' + esc(e.venue) : ''}</span></a>${right}</div>`;
-  let html = `<p class="stackcount">${mine.length ? `${mine.length} room${mine.length===1?'':'s'} coming up` : 'Nothing coming up yet.'}</p>`;
+  let html = picksHtml() + `<p class="stackcount">${mine.length ? `${mine.length} room${mine.length===1?'':'s'} coming up` : 'Nothing coming up yet.'}</p>`;
   if (mine.length) {
     let last = '';
-    mine.forEach(e => { if (e._d !== last) { html += `<div class="sec">${dayL(e._d)}</div>`; last = e._d; } html += mini(e, `<span class="stags">${tags(e)}</span>`); });
+    mine.forEach(e => { if (e._d !== last) { html += `<div class="sec">${last ? '' : 'Saved · '}${dayL(e._d)}</div>`; last = e._d; } html += mini(e, `<span class="stags">${tags(e)}</span>`); });
   } else html += empty('Tap the stack button on any room to save it here. Mark rooms you sign up for as going, and tap the bell for reminders.');
   const f = [...following];
   html += `<div class="sec">Hosts you follow</div>` + (f.length ? f.map(h => { const nx = EV.filter(e => e.host === h && up(e)).sort((a,b)=>a._s-b._s)[0]; return `<div class="mini"><span class="minitext"><span class="mt">${esc(h)}</span><span class="ms">${nx ? 'Next: ' + esc(nx.title) + ', ' + when(nx) : 'Nothing posted this week yet'}</span></span><button class="follow on" data-follow="${esc(h)}">Following</button></div>`; }).join('') : empty('Follow a host to see everything they post, on every event site we check.'));
@@ -917,6 +956,130 @@ function stackBody(where){
   html += `<details class="blocklist"><summary>Blocked hosts${b.length ? ' (' + b.length + ')' : ''}</summary>${b.length ? b.map(h => `<div class="mini"><span class="minitext"><span class="mt">${esc(h)}</span></span><button class="follow" data-unblock="${esc(h)}">Unblock</button></div>`).join('') : empty('Nobody yet. Block a host from any room and their events stop showing up.')}</details>`;
   html += `<div class="note"><span><b style="font-weight:600">Your stack lives ${where} for now.</b> <span style="color:var(--muted)">Sign-in with LinkedIn and alerts by text or email come next.</span></span><button class="btn" style="height:44px;opacity:.6" disabled>${ICON.li}Sign in with LinkedIn (soon)</button></div>`;
   return html;
+}
+
+// ---------- build my stack: swipe real rooms, answer a few questions, get picks
+let profile = store.get('profile', null);
+const FMTS = [[/cofounder|co-founder|connector|speed networking|introductions?\b|matchmak/i,'Built for intros'],[/dinner|brunch|lunch|breakfast|supper|chowdown/i,'Meal or dinner'],[/pitch|demo night|demo day|showcase/i,'Pitch or demo night'],[/workshop|class|seminar|panel|training|summit|conference|masterclass|webinar|talk\b/i,'Talk or workshop'],[/trivia|game|bingo|karaoke|spades|uno\b/i,'Games night'],[/mixer|social|happy hour|meetup|networking|mingle|party/i,'Mixer']];
+const fmtOf = e => { const t = e.title + ' ' + (e.desc || ''); for (const [re, l] of FMTS) if (re.test(t)) return l; return KIND[e.kind] || 'Room'; };
+const WKS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const B = {step:1, i:0, deck:[], ans:[], drive:profile?.drive ?? 25, nights:new Set(profile?.nights || ['Tue','Wed','Thu']), day:profile?.day || 'some', who:profile?.who || '', give:profile?.give || ''};
+function buildDeck(){
+  const pool = EV.filter(e => e._d >= today && !isOver(e) && !isFull(e) && e.kind !== 'happyhour' && !isBlocked(e) && e.timeShown && e.title.length < 110);
+  const seen = new Set(), uniq = pool.filter(e => { const k = norm(e.title).replace(/[^a-z]/g,'').slice(0,40); if (seen.has(k)) return false; seen.add(k); return true; });
+  const rank = e => (e.going ? Math.min(4, e.going/25) : 0) + (e.listings > 1 ? 1 : 0) + (e.venue ? 1 : 0) + (e.desc ? .5 : 0) + (e.kind === 'startup' ? 1 : 0);
+  const want = [['startup',2],['business',3],['social',2],['games',1],['realestate',1],['singles',1]];
+  const out = [], usedFmt = {};
+  for (const [k, n] of want) {
+    const l = uniq.filter(e => e.kind === k).sort((a,b) => rank(b) - rank(a));
+    let got = 0;
+    for (const e of l) { if (got >= n) break; const f = fmtOf(e); if ((usedFmt[f] || 0) >= 2 && l.length > n * 2) continue; usedFmt[f] = (usedFmt[f] || 0) + 1; out.push(e); got++; }
+  }
+  const byK = {}; out.forEach(e => (byK[e.kind] = byK[e.kind] || []).push(e));
+  const order = [], ks = want.map(w => w[0]).filter(k => byK[k]);
+  for (let r = 0; order.length < out.length; r++) ks.forEach(k => { if (byK[k][r]) order.push(byK[k][r]); });
+  return order.slice(0, 10);
+}
+function bsteps(){ return `<div class="bsteps" aria-hidden="true">${[1,2,3].map(n => `<i class="${n <= B.step ? 'on' : ''}"></i>`).join('')}</div>`; }
+function buildHtml(){
+  if (B.step === 1) {
+    if (!B.deck.length) B.deck = buildDeck();
+    const e = B.deck[B.i];
+    if (!e) { B.step = 2; return buildHtml(); }
+    const m = here ? distOf(e) : null;
+    const when = `${e._d===today?'Today':e._d===tomorrow?'Tomorrow':wk(e._d,'long')}, ${tfull(e._s)}`;
+    return `<div class="bw">${bsteps()}
+      <h2>Build your stack</h2><p class="lede">This week's real rooms. Keep the ones you'd actually go to. Keeping one also saves it to your stack.</p>
+      <div class="bcount"><span>${B.i + 1} of ${B.deck.length}</span><span>${B.ans.filter(a => a.go).length} kept</span></div>
+      <div class="bdeck"><article class="bcard" id="bcard" aria-label="${esc(e.title)}">
+        <span class="bstamp">Keep</span><span class="bstamp no">Pass</span>
+        <span class="bw1">${esc(when)}</span>
+        <h3>${esc(e.title)}</h3>
+        <span class="bh">${esc(hostShort(e) || KSHORT[e.kind])}</span>
+        <div class="btags"><span class="k">${esc(fmtOf(e))}</span>${fmtOf(e) !== KIND[e.kind] ? `<span>${esc(KIND[e.kind])}</span>` : ''}</div>
+        ${e.desc ? `<div class="bd">${esc(e.desc)}</div>` : ''}
+        <div class="bfacts"><div><b>Where</b>${esc(e.venue || areaOf(e) || 'Address after sign-up')}</div><div><b>${m != null ? 'Drive' : 'Area'}</b>${m != null ? 'About ' + fmtDrive(m) : esc(areaOf(e) || 'Atlanta')}</div><div><b>Crowd</b>${e.going ? e.going + ' going' : 'Not posted'}</div><div><b>Cost</b>${esc(e.cost || (e.free ? 'Free' : 'See listing'))}</div></div>
+      </article></div>
+      <div class="bacts"><button class="btn" data-bswipe="0">Not for me</button><button class="btn primary" data-bswipe="1">I'd go</button></div>
+      <p class="bhint">Swipe the card, tap a button, or use the left and right arrow keys.</p></div>`;
+  }
+  if (B.step === 2) {
+    const ch = (grp, v, l, on) => `<button data-bq="${grp}" data-v="${v}" class="${on?'on':''}" aria-pressed="${on}">${l}</button>`;
+    return `<div class="bw">${bsteps()}
+      <h2>When and how far</h2>
+      <div class="bq"><h3>How far will you drive?</h3><p>${here ? 'Measured from where you are now.' : 'We need your location to measure this.'}</p>
+        <div class="bchips">${[[15,'15 min'],[25,'25 min'],[40,'40 min'],[0,'Any distance']].map(([v,l]) => ch('drive', v, l, B.drive === v)).join('')}</div>
+        ${here ? '' : '<button class="btn" id="useLoc" style="width:auto;align-self:flex-start">Use my location</button>'}</div>
+      <div class="bq"><h3>Which nights usually work?</h3><div class="bchips">${WKS.map(d => ch('night', d, d, B.nights.has(d))).join('')}</div></div>
+      <div class="bq"><h3>Daytime rooms too?</h3><div class="bchips">${[['never','Evenings only'],['some','Sometimes'],['yes','Yes']].map(([v,l]) => ch('day', v, l, B.day === v)).join('')}</div></div>
+      <div class="bnav"><button class="btn primary" data-bnext="3">Next</button></div></div>`;
+  }
+  return `<div class="bw">${bsteps()}
+    <h2>Two questions</h2>
+    <div class="bq"><h3>Who do you want to meet in the next 90 days?</h3><p>In your own words. The more specific, the better your picks.</p>
+      <textarea id="bwho" placeholder="Seed investors who back insurtech, and agency owners who need help with LinkedIn">${esc(B.who)}</textarea></div>
+    <div class="bq"><h3>What could you help a stranger with in 15 minutes, for free?</h3><p>Not what you sell. What you'd happily give away.</p>
+      <textarea id="bgive" placeholder="Fixing a LinkedIn profile so the right people reply, or an intro to someone at Atlanta Tech Village">${esc(B.give)}</textarea></div>
+    <div class="bnav"><button class="btn" data-bnext="2">Back</button><button class="btn primary" id="bdone">Build my stack</button></div></div>`;
+}
+function bindSwipe(){
+  const c = $('#bcard'); if (!c) return;
+  let x0 = null, dx = 0;
+  c.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; c.setPointerCapture(e.pointerId); c.style.transition = 'none'; });
+  c.addEventListener('pointermove', e => { if (x0 === null) return; dx = e.clientX - x0; c.style.transform = `translateX(${dx}px) rotate(${dx/22}deg)`; c.querySelector('.bstamp').style.opacity = Math.max(0, dx/110); c.querySelector('.bstamp.no').style.opacity = Math.max(0, -dx/110); });
+  const end = () => { if (x0 === null) return; x0 = null; c.style.transition = ''; if (Math.abs(dx) > 100) bswipe(dx > 0); else { c.style.transform = ''; c.querySelectorAll('.bstamp').forEach(s => s.style.opacity = 0); } };
+  c.addEventListener('pointerup', end); c.addEventListener('pointercancel', end);
+}
+function bswipe(yes){
+  const e = B.deck[B.i], c = $('#bcard'); if (!e) return;
+  B.ans.push({id:e.id, kind:e.kind, fmt:fmtOf(e), host:e.host, go:yes});
+  if (yes) { saved.add(e.id); watching.add(e.id); persist(); }
+  B.i++;
+  if (c) { c.style.transform = `translateX(${yes ? 130 : -130}%) rotate(${yes ? 14 : -14}deg)`; c.style.opacity = 0; }
+  setTimeout(renderBuild, 200);
+}
+function renderBuild(){
+  if (wide()) return renderWide();
+  $('#app').innerHTML = `<div class="top"><span class="brand">${LOGO}<span class="bt"><b>NetworkingStack</b><small>Atlanta</small></span></span><a class="city" href="#/stack">Close</a></div>` + buildHtml();
+  bindSwipe(); document.title = 'Build your stack · NetworkingStack';
+}
+function finishBuild(){
+  const tally = {kind:{}, fmt:{}};
+  B.ans.forEach(a => { for (const g of ['kind','fmt']) { const t = tally[g][a[g]] = tally[g][a[g]] || [0,0]; t[a.go ? 0 : 1]++; } });
+  profile = {v:1, at:new Date().toISOString(), tally, hosts:B.ans.filter(a => a.go).map(a => a.host).filter(Boolean), drive:B.drive, nights:[...B.nights], day:B.day, who:B.who.trim(), give:B.give.trim(), kept:B.ans.filter(a => a.go).length, seen:B.ans.length};
+  store.set('profile', profile);
+  B.step = 1; B.i = 0; B.deck = []; B.ans = [];
+  toast('Your stack is built. It gets sharper every week.');
+  location.hash = '#/stack';
+}
+const STOP = new Set('about with that this from they them their have want need help more people who what and the for are you your into over next days meet month months year years like just some also market marketing profile fixes intros free stranger give'.split(' '));
+function picks(){
+  if (!profile) return [];
+  const lean = (g, k) => { const t = profile.tally[g][k]; return t ? (t[0] - t[1]) / (t[0] + t[1]) : 0; };
+  const words = norm(profile.who + ' ' + profile.give).split(/[^a-z0-9]+/).filter(w => w.length > 3 && !STOP.has(w));
+  const hostSet = new Set(profile.hosts.map(hk));
+  return EV.filter(e => e._d >= today && !isOver(e) && !isFull(e) && !inStack(e.id) && e.kind !== 'happyhour' && !isBlocked(e) && (e.kind !== 'singles' || lean('kind','singles') > 0))
+    .filter(e => profile.nights.includes(wk(e._d)) || hour(e._s) < 17)
+    .filter(e => profile.day !== 'never' || hour(e._s) >= 17)
+    .filter(e => !profile.drive || !here || distOf(e) == null || driveMin(distOf(e)) <= profile.drive)
+    .map(e => {
+      const f = fmtOf(e), why = [];
+      let s = lean('kind', e.kind) * 3 + lean('fmt', f) * 3 + (e.going ? Math.min(1.5, e.going/60) : 0) + (e.listings > 1 ? .5 : 0);
+      if (hostSet.has(hk(e.host))) { s += 3; why.push('From a host you kept'); }
+      const hay = norm(e.title + ' ' + (e.desc || '') + ' ' + (e.host || '')), hit = words.find(w => hay.includes(w));
+      if (hit) { s += 2; why.push(`Matches “${hit}”`); }
+      if (lean('fmt', f) > 0) why.push(`You keep ${f.toLowerCase()} rooms`); else if (lean('kind', e.kind) > 0) why.push(`You keep ${KIND[e.kind].toLowerCase()} rooms`);
+      if (profile.day === 'some' && hour(e._s) < 17) s -= .5;
+      return {e, s, why};
+    }).filter(x => x.s > .4).sort((a,b) => b.s - a.s).slice(0, 8).sort((a,b) => a.e._s - b.e._s);
+}
+function picksHtml(){
+  if (!profile) return `<div class="buildcard"><b>Build your stack in a minute</b><p>Swipe through this week's real rooms, tell us who you want to meet, and we'll pick the rooms worth your time every week.</p><a class="btn primary" href="#/build">Start swiping</a></div>`;
+  const P = picks(), dayL = d => d===today ? 'Today' : d===tomorrow ? 'Tomorrow' : `${wk(d)}, ${mon(d)}`;
+  let h = `<div class="sec">Picked for you</div>`;
+  if (!P.length) h += `<p class="emptyline">Nothing new fits this week yet. New rooms land every hour, so check back.</p>`;
+  else P.forEach(({e, why}) => { const m = here ? distOf(e) : null; h += `<div class="mini"><button class="minibtn" data-open="${e.id}"><span class="mt">${esc(e.title)}</span><span class="ms num">${dayL(e._d)} ${tfull(e._s)}${e.venue ? ' · ' + esc(e.venue) : ''}${m != null ? ' · ' + fmtDrive(m) : ''}</span>${why.length ? `<span class="pickwhy">${esc(why.slice(0,2).join(' · '))}</span>` : ''}</button>${addBtn(e)}</div>`; });
+  return h + `<a class="redo" href="#/build">Redo my picks</a>`;
 }
 
 // ---------- wide screens: tablet (760 to 1023) and desktop (1024 and up). Phones never run this.
@@ -961,6 +1124,13 @@ function keepFocus(fn){
 function renderWide(){
   ensureShell();
   const h = location.hash || '#/';
+  if (h === '#/build') {
+    $('#tab-rooms').classList.remove('on'); $('#tab-stack').classList.add('on'); $('#tab-stack').setAttribute('aria-current','page'); $('#tab-rooms').removeAttribute('aria-current');
+    const rail = $('#dkRail'); if (rail) rail.innerHTML = railHtml(true);
+    $('#dkMain').innerHTML = buildHtml(); bindSwipe();
+    $('#dkPane').innerHTML = `<div class="bw"><h2 style="font-size:20px">How this works</h2><p class="lede">Every room here is real and happening this week. Keeping one saves it to your stack and turns on its alert, so you hear if it starts filling up.</p><p class="lede">Your answers pick next week's rooms too, and the "Did you go?" check-in after each room makes the picks sharper.</p><p class="lede">Everything stays in this browser for now.</p></div>`; paneFor = null;
+    document.title = 'Build your stack · NetworkingStack'; routed = h; return;
+  }
   const stackV = h.startsWith('#/stack');
   $('#tab-rooms').classList.toggle('on', !stackV); $('#tab-stack').classList.toggle('on', stackV);
   [['#tab-rooms', !stackV], ['#tab-stack', stackV]].forEach(([s, on]) => on ? $(s).setAttribute('aria-current', 'page') : $(s).removeAttribute('aria-current'));
@@ -1128,6 +1298,7 @@ function wideClick(ev, t, d){
   return true;
 }
 document.addEventListener('keydown', ev => {
+  if ((location.hash || '') === '#/build') { const a = document.activeElement; if (B.step === 1 && !(a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) && (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft')) { ev.preventDefault(); bswipe(ev.key === 'ArrowRight'); } return; }
   if (!wide()) return;
   const sh = $('#sheet');
   if (sh) { if (ev.key === 'Escape') { ev.preventDefault(); closeSheet(); } else if (ev.key === 'Tab') trapTab(ev, sh); return; }
@@ -1162,13 +1333,14 @@ let inAppNav = false, firstRoute = true;
 function route(){
   if (!firstRoute) inAppNav = true; firstRoute = false;
   const h = location.hash || '#/';
-  $('#nav-rooms').classList.toggle('on', !h.startsWith('#/stack'));
-  $('#nav-stack').classList.toggle('on', h.startsWith('#/stack'));
+  const stk = h.startsWith('#/stack') || h === '#/build';
+  $('#nav-rooms').classList.toggle('on', !stk);
+  $('#nav-stack').classList.toggle('on', stk);
   $('.nav').style.display = h.startsWith('#/e/') ? 'none' : '';
   closeSheet(true);
   rerender();
 }
-function rerender(){ if (wide()) return renderWide(); const h = location.hash || '#/'; if (h.startsWith('#/e/')) renderEvent(h.slice(4)); else if (h.startsWith('#/stack')) renderStack(); else renderList(); }
+function rerender(){ if (wide()) return renderWide(); const h = location.hash || '#/'; if (h === '#/build') renderBuild(); else if (h.startsWith('#/e/')) renderEvent(h.slice(4)); else if (h.startsWith('#/stack')) renderStack(); else renderList(); }
 function refreshButtons(){
   document.querySelectorAll('[data-add]').forEach(b => { const on = inStack(b.dataset.add); b.classList.toggle('on', on); b.innerHTML = on ? ICON.check : ICON.stackadd; b.setAttribute('aria-pressed', on); });
   document.querySelectorAll('button.bell[data-watch]').forEach(b => { const on = watching.has(b.dataset.watch); b.classList.toggle('on', on); b.innerHTML = on ? ICON.bellOn : ICON.bellIco; b.setAttribute('aria-pressed', on); });
@@ -1180,7 +1352,7 @@ function locate(quiet){
     const ll = [p.coords.latitude, p.coords.longitude];
     const moved = !here || !here.live || miles(here.ll, ll) > 0.25;
     here = {label:'Near you', ll, live:true}; sess.set('here', here);
-    if (moved && !$('#sheet') && (wide() || !(location.hash||'').startsWith('#/e/'))) renderList();
+    if (moved && !$('#sheet') && (wide() || !(location.hash||'').startsWith('#/e/'))) rerender();
   }, () => { if (!quiet) toast('Location is off, so drive times are hidden.'); }, {enableHighAccuracy:false, timeout:10000, maximumAge:120000});
 }
 document.addEventListener('click', ev => {
@@ -1189,6 +1361,10 @@ document.addEventListener('click', ev => {
   if (t.id === 'aboutBtn') { const tip = $('#aboutTip'); if (tip) { tip.hidden = !tip.hidden; t.setAttribute('aria-expanded', String(!tip.hidden)); } return; }
   if (t.id === 'goSearch') { const i = $('#mq'); window.scrollTo({top:0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); if (i) setTimeout(() => i.focus(), 250); return; }
   if (t.id === 'introX') { store.set('introSeen', true); const el = t.closest('.intro'); if (el) el.remove(); return; }
+  if (d.bswipe !== undefined) { bswipe(d.bswipe === '1'); return; }
+  if (d.bq) { const g = d.bq, v = d.v; if (g === 'drive') { B.drive = +v; if (+v && !here) locate(); } else if (g === 'night') { B.nights.has(v) ? B.nights.delete(v) : B.nights.add(v); } else B.day = v; rerender(); return; }
+  if (d.bnext) { const w = $('#bwho'), g = $('#bgive'); if (w) B.who = w.value; if (g) B.give = g.value; B.step = +d.bnext; rerender(); window.scrollTo(0,0); return; }
+  if (t.id === 'bdone') { B.who = $('#bwho').value; B.give = $('#bgive').value; finishBuild(); return; }
   if (wide() && wideClick(ev, t, d)) return;
   if (d.add) { ev.preventDefault(); const i = d.add; if (inStack(i)) { saved.delete(i); going.delete(i); toast('Removed.'); } else { saved.add(i); toast('Saved to your stack.'); } persist(); refreshButtons(); if ((location.hash||'').startsWith('#/stack')) renderStack(); return; }
   if (d.addall) { const ids = d.addall.split(','); const all = ids.every(inStack); ids.forEach(i => all ? (saved.delete(i), going.delete(i)) : saved.add(i)); persist(); toast(all ? 'Removed from My stack.' : 'Added ' + ids.length + ' rooms to My stack.'); renderList(); return; }
@@ -1226,7 +1402,7 @@ document.addEventListener('change', ev => {
   if (ev.target.id === 'spot') { const v = ev.target.value; if (v === '__me') locate(); else if (v === '__addr') { const f = $('#addrForm'); if (f) { f.hidden = false; $('#addr').focus(); } ev.target.value = ''; } else if (SPOTS[v]) { if (watchId != null) { navigator.geolocation.clearWatch(watchId); watchId = null; } here = {label:'Near ' + v, ll:SPOTS[v]}; sess.set('here', here); rerender(); } }
 });
 window.addEventListener('hashchange', route);
-setInterval(() => { if (!$('#sheet') && (wide() || !(location.hash||'').startsWith('#/e/'))) rerender(); }, 60000);
+setInterval(() => { if ((location.hash||'') === '#/build') return; if (!$('#sheet') && (wide() || !(location.hash||'').startsWith('#/e/'))) rerender(); }, 60000);
 // drive times: use the phone's location when it is allowed; ask once per visit, never nag
 if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({name:'geolocation'}).then(st => { if (st.state === 'granted' || (st.state === 'prompt' && !sess.get('askedLoc', false))) { sess.set('askedLoc', true); locate(true); } }).catch(() => {});
 else if (here && here.live) locate(true);
