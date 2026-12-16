@@ -262,6 +262,11 @@
 ],
 "agguild": [
 {
+"date": "2026-12-15",
+"title": "Board Gaming Night",
+"n": 1
+},
+{
 "date": "2026-12-13",
 "title": "D&D 5e Sunday Madness! Tables 2 - NON-AL Legal - Homebrew Stories",
 "n": 1
@@ -304,11 +309,6 @@
 {
 "date": "2026-12-05",
 "title": "[Intown] White Dragon Gift Exchange",
-"n": 1
-},
-{
-"date": "2026-12-04",
-"title": "WE'LL DO IT LIVE!",
 "n": 1
 }
 ],
@@ -932,6 +932,11 @@
 ],
 "atlanta-socializing-women-60-meetup": [
 {
+"date": "2026-12-15",
+"title": "INFLECT BOOK CLUB (open to all)",
+"n": 5
+},
+{
 "date": "2026-12-09",
 "title": "TRIVIA Fun at Hudson Grille",
 "n": 2
@@ -975,11 +980,6 @@
 "date": "2026-11-30",
 "title": "JUST FOR FUN Book Club",
 "n": 4
-},
-{
-"date": "2026-11-25",
-"title": "Who wants to play Mahjong?",
-"n": 8
 }
 ],
 "atlanta-startup-drinks": [
@@ -1348,6 +1348,11 @@
 ],
 "atlrpg": [
 {
+"date": "2026-12-15",
+"title": "D&D and more at Scepter Brewing!",
+"n": 2
+},
+{
 "date": "2026-12-12",
 "title": "Dungeons & Drafts: TTRPG Saturdays",
 "n": 3
@@ -1391,11 +1396,6 @@
 "date": "2026-11-26",
 "title": "D&D and more at The Independent!",
 "n": 3
-},
-{
-"date": "2026-11-24",
-"title": "D&D and more at Scepter Brewing!",
-"n": 4
 }
 ],
 "books-by-the-beltline-book-club": [
@@ -1754,6 +1754,46 @@
 ],
 "district-213-toastmasters-meetup": [
 {
+"date": "2026-12-15",
+"title": "Aspiring for Excellence Toastmasters Welcomes You!",
+"n": 1
+},
+{
+"date": "2026-12-15",
+"title": "Toastmaster Tuesdays @ NBBA ",
+"n": 1
+},
+{
+"date": "2026-12-15",
+"title": "Toastmaster Tuesdays @ NBBA ",
+"n": 1
+},
+{
+"date": "2026-12-15",
+"title": "Salem MBC Toastmasters Welcomes You ",
+"n": 1
+},
+{
+"date": "2026-12-15",
+"title": "Toastmaster Tuesdays @ NBBA ",
+"n": 1
+},
+{
+"date": "2026-12-15",
+"title": "Stonecrest Library Toastmasters Club",
+"n": 1
+},
+{
+"date": "2026-12-15",
+"title": "Gain Confidence in Speaking with Athens Toastmasters Club",
+"n": 1
+},
+{
+"date": "2026-12-15",
+"title": "We invite the community to our public speaking and leadership event. Join us!",
+"n": 1
+},
+{
 "date": "2026-12-14",
 "title": "Effective communication is FUN at Savannah Toastmasters Club 705",
 "n": 1
@@ -1762,49 +1802,24 @@
 "date": "2026-12-14",
 "title": "Statesboro Toastmasters; interactive leadership workshop meets on Mondays. ",
 "n": 1
-},
-{
-"date": "2026-12-12",
-"title": "Join us on a Saturday for encouragement. A place to grow & be enriched.",
-"n": 1
-},
-{
-"date": "2026-12-12",
-"title": "Toastmasters at Strayer Univ in Morrow! Join us the 1st & 3rd Saturday at 9:30am",
-"n": 1
-},
-{
-"date": "2026-12-12",
-"title": "Dogwood Club Weekly Toastmasters Meeting",
-"n": 1
-},
-{
-"date": "2026-12-10",
-"title": "Toastmasters of CENTERVILLE WANTS YOU! Have fun & Improve Your Speaking Skills",
-"n": 0
-},
-{
-"date": "2026-12-09",
-"title": "Okefenokee Toastmasters Club",
-"n": 1
-},
-{
-"date": "2026-12-09",
-"title": "Okefenokee Toastmasters Club",
-"n": 1
-},
-{
-"date": "2026-12-09",
-"title": "Toastmasters@Emory Weekly Meeting",
-"n": 0
-},
-{
-"date": "2026-12-08",
-"title": "Victorious Voices Toastmasters - You were born with a voice...be victorious!",
-"n": 1
 }
 ],
 "enterprisingnetworkreferralassociates": [
+{
+"date": "2026-12-15",
+"title": "Networking Meeting and Referral Exchange ",
+"n": 8
+},
+{
+"date": "2026-12-15",
+"title": "Networking Meeting and Referral Exchange ",
+"n": 2
+},
+{
+"date": "2026-12-15",
+"title": "Networking Meeting and Referral Exchange ",
+"n": 5
+},
 {
 "date": "2026-12-08",
 "title": "Networking Meeting and Referral Exchange ",
@@ -1839,21 +1854,6 @@
 "date": "2026-11-17",
 "title": "Networking Meeting and Referral Exchange ",
 "n": 10
-},
-{
-"date": "2026-11-17",
-"title": "Networking Meeting and Referral Exchange ",
-"n": 5
-},
-{
-"date": "2026-11-10",
-"title": "Networking Meeting and Referral Exchange ",
-"n": 10
-},
-{
-"date": "2026-11-10",
-"title": "Networking Meeting and Referral Exchange ",
-"n": 5
 }
 ],
 "freeside-atlanta": [
@@ -1940,6 +1940,11 @@
 "n": 8
 },
 {
+"date": "2026-12-01",
+"title": "Outreach Event: Christmas for the young girls at Jesse’s House!",
+"n": 1
+},
+{
 "date": "2026-11-29",
 "title": "Ebeneezer Movie Sunday!",
 "n": 2
@@ -1953,11 +1958,6 @@
 "date": "2026-11-27",
 "title": "Outreach-Holiday for the Aging!\nAsk me for details",
 "n": 9
-},
-{
-"date": "2026-11-26",
-"title": "Happy Thanksgiving!🍁🦃🍽 ",
-"n": 1
 }
 ],
 "gaming-geeks-of-atlanta": [
@@ -2014,6 +2014,11 @@
 ],
 "gareia": [
 {
+"date": "2026-12-15",
+"title": "Wholesalers Subgroup – Master the Art of Real Estate Wholesaling",
+"n": 2
+},
+{
 "date": "2026-12-12",
 "title": "Saturday Investors – Hands-On Rehab Experience",
 "n": 2
@@ -2057,14 +2062,19 @@
 "date": "2026-11-16",
 "title": "Rockdale County Subgroup – Real Estate Networking & Insights",
 "n": 1
-},
-{
-"date": "2026-11-14",
-"title": "Saturday Investors – Hands-On Rehab Experience",
-"n": 4
 }
 ],
 "gay-guys-having-dinner": [
+{
+"date": "2026-12-15",
+"title": "Dinner at The Colonnade | Boyz Night Out, Part 2",
+"n": 15
+},
+{
+"date": "2026-12-15",
+"title": "🎹 BOYZ NIGHT OUT: A NEW LOCATION, A SPECIAL FIRST LOOK! 🎹",
+"n": 22
+},
 {
 "date": "2026-12-13",
 "title": "🐶🍳 WOOF! BRUNCH, BOYS & BAD DECISIONS! 🥂😉🌈",
@@ -2104,16 +2114,6 @@
 "date": "2026-09-26",
 "title": "🔥 SAVE THE DATE—BUT KEEP YOUR PANTS ON! 🔥",
 "n": 1
-},
-{
-"date": "2026-09-26",
-"title": "🐟🍸 GAY MEN, LET’S GET FRESH! 🍸🐟",
-"n": 9
-},
-{
-"date": "2026-09-15",
-"title": "BOYZ Night Out...Conversations, cocktails and optional dinner!",
-"n": 14
 }
 ],
 "georgia-eatups-and-meetups": [
@@ -2378,6 +2378,11 @@
 ],
 "hustle-in-atlanta-meetup-group": [
 {
+"date": "2026-12-15",
+"title": "Boogie Nights",
+"n": 2
+},
+{
 "date": "2026-12-08",
 "title": "Boogie Nights",
 "n": 2
@@ -2421,14 +2426,14 @@
 "date": "2026-10-20",
 "title": "Boogie Nights",
 "n": 2
-},
-{
-"date": "2026-10-13",
-"title": "Boogie Nights",
-"n": 2
 }
 ],
 "intown-atlanta-board-game-monday-night-meetup": [
+{
+"date": "2026-12-14",
+"title": "Monday Night Board Games @ Manuel's Tavern",
+"n": 7
+},
 {
 "date": "2026-12-10",
 "title": "Heavy Games - Monthly Meetup at Manuel's Tavern",
@@ -2473,14 +2478,14 @@
 "date": "2026-10-26",
 "title": "Monday Night Board Games @ Manuel's Tavern",
 "n": 10
-},
-{
-"date": "2026-10-19",
-"title": "Monday Night Board Games @ Manuel's Tavern",
-"n": 12
 }
 ],
 "introvert-women-unite": [
+{
+"date": "2026-12-15",
+"title": "🎄 Holiday Pajama Pilates: Cozy Moves & Festive Vibes 🧘🏽‍♀️💕(Virtual)",
+"n": 13
+},
 {
 "date": "2026-12-14",
 "title": "💗 The Self-Love Shift: A Night of Reflection & Reconnection ✨ (Virtual)",
@@ -2524,12 +2529,7 @@
 {
 "date": "2026-12-10",
 "title": "🎄 Scattergories & Holiday Cheer: IWU Virtual Game Night",
-"n": 8
-},
-{
-"date": "2026-12-07",
-"title": "💗 The Self-Love Shift: A Night of Reflection & Reconnection ✨ (Virtual)",
-"n": 1
+"n": 7
 }
 ],
 "kick-it-back-20-and-30-somethings": [
@@ -2551,7 +2551,7 @@
 {
 "date": "2026-11-28",
 "title": "Roswell Coffee & Creekside Walk",
-"n": 37
+"n": 36
 },
 {
 "date": "2026-11-22",
@@ -3054,6 +3054,11 @@
 ],
 "north-fultonyoungprofessionalssocialgroup": [
 {
+"date": "2026-12-15",
+"title": "Team Trivia",
+"n": 5
+},
+{
 "date": "2026-12-08",
 "title": "Team Trivia",
 "n": 5
@@ -3097,11 +3102,6 @@
 "date": "2026-10-13",
 "title": "Team Trivia",
 "n": 5
-},
-{
-"date": "2026-10-06",
-"title": "Team Trivia",
-"n": 6
 }
 ],
 "not-your-average-mommies": [
@@ -3158,6 +3158,11 @@
 ],
 "out-about-in-acworth": [
 {
+"date": "2026-12-15",
+"title": "Game Night",
+"n": 8
+},
+{
 "date": "2026-12-08",
 "title": "Game Night",
 "n": 6
@@ -3201,14 +3206,14 @@
 "date": "2026-11-10",
 "title": "Game Night",
 "n": 5
-},
-{
-"date": "2026-11-05",
-"title": "Dinner and Music Bingo",
-"n": 8
 }
 ],
 "outgeorgia": [
+{
+"date": "2026-12-15",
+"title": "OUT @ Lunch BRUNCH in Avondale Estates",
+"n": 1
+},
 {
 "date": "2026-12-10",
 "title": "OUT @ Lunch: Midtown",
@@ -3252,11 +3257,6 @@
 {
 "date": "2026-11-17",
 "title": "OUT @ Lunch BRUNCH in Avondale Estates",
-"n": 1
-},
-{
-"date": "2026-11-12",
-"title": "OUT @ Lunch: Midtown",
 "n": 1
 }
 ],
@@ -3626,6 +3626,11 @@
 ],
 "the-blue-ghost-arcade-meetup-group": [
 {
+"date": "2026-12-15",
+"title": "Dungeons and Dragons w/ Shannon",
+"n": 5
+},
+{
 "date": "2026-12-14",
 "title": "The Nightmare Before Christmas Trivia",
 "n": 1
@@ -3669,11 +3674,6 @@
 "date": "2026-12-02",
 "title": "Mario Kart Tournament",
 "n": 1
-},
-{
-"date": "2026-12-01",
-"title": "Dungeons and Dragons w/ Shannon",
-"n": 3
 }
 ],
 "the-board-walks-atlanta": [
@@ -3938,6 +3938,11 @@
 ],
 "women-20s-and-30s-north-atlanta": [
 {
+"date": "2026-12-15",
+"title": "Trivia! ",
+"n": 2
+},
+{
 "date": "2026-12-13",
 "title": "Lunch! Stage (Peachtree Corners)",
 "n": 6
@@ -3981,11 +3986,6 @@
 "date": "2026-11-17",
 "title": "Trivia! ",
 "n": 3
-},
-{
-"date": "2026-11-13",
-"title": "Book Discussion Group & Dinner",
-"n": 5
 }
 ],
 "women-of-color-workout": [
@@ -4146,6 +4146,16 @@
 ],
 "alpharetta-actors-presenters-meetup-group": [
 {
+"date": "2026-12-14",
+"title": "Multimedia adult class",
+"n": 1
+},
+{
+"date": "2026-12-14",
+"title": "Multimedia adult class",
+"n": 1
+},
+{
 "date": "2026-12-07",
 "title": "Multimedia adult class",
 "n": 1
@@ -4184,16 +4194,6 @@
 "date": "2026-11-16",
 "title": "Multimedia adult class",
 "n": 2
-},
-{
-"date": "2026-11-16",
-"title": "Multimedia adult class",
-"n": 1
-},
-{
-"date": "2026-11-09",
-"title": "Multimedia adult class",
-"n": 1
 }
 ],
 "alpharetta-pottery-meetup-group": [
@@ -5398,6 +5398,11 @@
 ],
 "sandy-springs-lets-walk-mature-adults": [
 {
+"date": "2026-12-15",
+"title": "Midweek Field Trip to Leita Thompson Memorial Park",
+"n": 1
+},
+{
 "date": "2026-12-13",
 "title": "Let's Walk Chastain",
 "n": 2
@@ -5441,11 +5446,6 @@
 "date": "2026-10-31",
 "title": "Let's Walk Chastain now on a Saturday!",
 "n": 1
-},
-{
-"date": "2026-10-25",
-"title": "Brook Run Park Walk",
-"n": 3
 }
 ],
 "shutupandwriteatlanta": [
@@ -5502,6 +5502,11 @@
 ],
 "sonsofpitchesfc": [
 {
+"date": "2026-12-15",
+"title": "SOPFC Tuesday Pickup Soccer",
+"n": 1
+},
+{
 "date": "2026-12-14",
 "title": "SOPFC Monday Pickup Soccer",
 "n": 1
@@ -5544,11 +5549,6 @@
 {
 "date": "2026-12-07",
 "title": "SOPFC Monday Pickup Soccer",
-"n": 1
-},
-{
-"date": "2026-12-06",
-"title": "SOPFC Sunday Pickup Soccer",
 "n": 1
 }
 ],
@@ -5814,6 +5814,11 @@
 ],
 "georgia-nature-photographers-association-gnpa-meetup-group": [
 {
+"date": "2026-12-15",
+"title": "Coastal Chapter Holiday Sunset Shoot and Dinner",
+"n": 10
+},
+{
 "date": "2026-11-24",
 "title": "Cumberland Island Field Trip",
 "n": 5
@@ -5857,11 +5862,6 @@
 "date": "2026-09-17",
 "title": "Smyrna Chapter - Orton Effect Workshop with Rick Olson",
 "n": 5
-},
-{
-"date": "2026-09-12",
-"title": "Naturalist Walk Oatland Island Wildlife Center",
-"n": 8
 }
 ],
 "salsaatlanta": [
@@ -6145,7 +6145,7 @@
 {
 "date": "2026-12-05",
 "title": "#LesGoHiking: West Palisades Trail",
-"n": 63
+"n": 62
 },
 {
 "date": "2026-11-29",
@@ -6403,6 +6403,21 @@
 ],
 "atlantacatholicfellowship": [
 {
+"date": "2026-12-14",
+"title": "Weekly Monday Night Rosary with Larry- Everyone Welcome to Join!",
+"n": 1
+},
+{
+"date": "2026-12-14",
+"title": "Weekly Monday Night Rosary with Larry- Everyone Welcome to Join!",
+"n": 2
+},
+{
+"date": "2026-12-12",
+"title": "\"Zero A.D.: The Birth of Christ\" at Flix and Mix!",
+"n": 1
+},
+{
 "date": "2026-12-09",
 "title": "Weekly Wednesday Night Rosary with Larry - Everyone Welcome!",
 "n": 1
@@ -6436,21 +6451,6 @@
 "date": "2026-12-02",
 "title": "Weekly Wednesday Night Rosary with Larry - Everyone Welcome!",
 "n": 4
-},
-{
-"date": "2026-11-30",
-"title": "Weekly Monday Night Rosary with Larry- Everyone Welcome to Join!",
-"n": 1
-},
-{
-"date": "2026-11-30",
-"title": "Weekly Monday Night Rosary with Larry- Everyone Welcome to Join!",
-"n": 2
-},
-{
-"date": "2026-11-28",
-"title": "\"Hershey\" at Flix and Mix!",
-"n": 1
 }
 ],
 "healing-with-love": [
@@ -6715,6 +6715,11 @@
 ],
 "atl-ecollective": [
 {
+"date": "2026-12-15",
+"title": "Tuesdays Tarot Learn & Practice",
+"n": 3
+},
+{
 "date": "2026-12-13",
 "title": "Sunday E. Sessions | Exploring the Human Design System",
 "n": 5
@@ -6757,11 +6762,6 @@
 {
 "date": "2026-12-08",
 "title": "Tuesdays Tarot Learn & Practice",
-"n": 4
-},
-{
-"date": "2026-12-06",
-"title": "The Sunday E. Sessions\n | Presenter: TBA",
 "n": 4
 }
 ],
@@ -7356,9 +7356,14 @@
 ],
 "southernaffairs": [
 {
+"date": "2026-12-15",
+"title": "🎄 Holiday Pajama Pilates: Cozy Moves & Festive Vibes 🧘🏽‍♀️💕(Virtual)",
+"n": 13
+},
+{
 "date": "2026-12-14",
 "title": "💗 The Self-Love Shift: A Night of Reflection & Reconnection ✨ (Virtual)",
-"n": 3
+"n": 2
 },
 {
 "date": "2026-12-13",
@@ -7398,11 +7403,6 @@
 {
 "date": "2026-12-09",
 "title": "Virtual Event: Coloring books and Conversation",
-"n": 1
-},
-{
-"date": "2026-12-07",
-"title": "💗 The Self-Love Shift: A Night of Reflection & Reconnection ✨ (Virtual)",
 "n": 1
 }
 ],
@@ -7842,6 +7842,266 @@
 "date": "2026-11-22",
 "title": "Sunday Havana Nights Latin Night - No cover Charge",
 "n": 1
+}
+],
+"atl-ladies-social": [
+{
+"date": "2026-12-13",
+"title": "🌲 ATL Ladies: Holiday Wines & Festive Vines Brunch 🥂",
+"n": 5
+},
+{
+"date": "2026-12-13",
+"title": "🎨Black Girls Art Show Outing! 👑✨(Unhosted)",
+"n": 8
+},
+{
+"date": "2026-12-12",
+"title": "📚🧁 Carla Hall In Conversation with Denene Millner (Info only)",
+"n": 2
+},
+{
+"date": "2026-12-12",
+"title": "📚 Pajamas & Pages: Holiday Bookstore Bus Crawl! (Unhosted Meetup) ✨🎄",
+"n": 2
+},
+{
+"date": "2026-12-11",
+"title": "Jingle Bar : Holiday Cocktail Bar 2026",
+"n": 9
+},
+{
+"date": "2026-12-10",
+"title": "🎄✨ A Very Merry Farewell: Christmas Holiday Dinner at Two Urban Licks ✨🎄",
+"n": 6
+},
+{
+"date": "2026-12-10",
+"title": "🍣 Sushi, Sips & Sisterhood: A Toast to 2027 🥂✨",
+"n": 1
+},
+{
+"date": "2026-12-06",
+"title": "🎄 Holiday Brunch at Hampton Social 🥂",
+"n": 5
+},
+{
+"date": "2026-12-05",
+"title": "🍷 Sip, Savor & Socialize: A Global Wine Tasting Journey!",
+"n": 5
+},
+{
+"date": "2026-12-05",
+"title": "✨ ATL Women's Expo! 🛍️(Unhosted)",
+"n": 11
+}
+],
+"atlanta-drunken-knitwits": [
+{
+"date": "2026-12-15",
+"title": "Sceptre? I barely know her!",
+"n": 5
+},
+{
+"date": "2026-12-08",
+"title": "Publicly purling (Publik)",
+"n": 7
+},
+{
+"date": "2026-12-01",
+"title": "Wild wool and fancy free",
+"n": 11
+},
+{
+"date": "2026-11-24",
+"title": "Wool You Meet Me at Ormsby’s?",
+"n": 14
+},
+{
+"date": "2026-11-17",
+"title": "Purls and Pulled Pork (Lewis BBQ)",
+"n": 13
+},
+{
+"date": "2026-11-10",
+"title": "Calling all Artisans (Contrast Artisans Ale)",
+"n": 11
+},
+{
+"date": "2026-11-03",
+"title": "Imagine Yarngons",
+"n": 8
+},
+{
+"date": "2026-10-27",
+"title": "Fiber me impressed (StillFire)",
+"n": 7
+},
+{
+"date": "2026-10-25",
+"title": "Hey, Yarnold! (Atlanta Botanical Gardens",
+"n": 11
+},
+{
+"date": "2026-10-20",
+"title": "Wool and Grace (Brews & Hops)",
+"n": 6
+}
+],
+"atlanta-lgbtq-hikers": [
+{
+"date": "2026-12-06",
+"title": "Piedmont Park",
+"n": 15
+},
+{
+"date": "2026-11-14",
+"title": "NAMI Walks GA (Assembly Park)",
+"n": 11
+},
+{
+"date": "2026-11-07",
+"title": "Kennesaw Mountain - Little Kennesaw and Brumby Camp",
+"n": 12
+},
+{
+"date": "2026-11-01",
+"title": "Piedmont Park",
+"n": 13
+},
+{
+"date": "2026-10-24",
+"title": "Halloween Hike Marietta Oct 24 10AM",
+"n": 15
+},
+{
+"date": "2026-10-10",
+"title": "- Cancelled - NAMI Walks 2026 - Hikers with Heart",
+"n": 15
+},
+{
+"date": "2026-10-04",
+"title": "Piedmont Park",
+"n": 2
+},
+{
+"date": "2026-10-04",
+"title": "Piedmont Park",
+"n": 7
+},
+{
+"date": "2026-09-26",
+"title": "AIDS Walk Atlanta Music Festival & 5k run",
+"n": 9
+},
+{
+"date": "2026-09-19",
+"title": "Cochran Shoals Trail from Interstate North Trailhead",
+"n": 16
+}
+],
+"atlanta-writers-club": [
+{
+"date": "2026-11-21",
+"title": "Atlanta Writers Club Meeting - Free to First-time Visitors",
+"n": 5
+},
+{
+"date": "2026-10-17",
+"title": "Atlanta Writers Club Meeting - Free to First-time Visitors",
+"n": 4
+},
+{
+"date": "2026-09-19",
+"title": "Atlanta Writers Club Meeting - Free to First-time Visitors",
+"n": 6
+},
+{
+"date": "2026-08-15",
+"title": "Atlanta Writers Club Meeting - Free to First-time Visitors",
+"n": 5
+},
+{
+"date": "2026-07-18",
+"title": "Atlanta Writers Club Meeting - Free to First-time Visitors",
+"n": 5
+},
+{
+"date": "2026-06-20",
+"title": "Atlanta Writers Club Meeting - Free to First-time Visitors",
+"n": 4
+},
+{
+"date": "2026-05-16",
+"title": "Atlanta Writers Club Meeting - Free to First-time Visitors",
+"n": 3
+},
+{
+"date": "2026-04-18",
+"title": "Atlanta Writers Club Meeting - Free to First-time Visitors",
+"n": 5
+},
+{
+"date": "2026-03-21",
+"title": "Atlanta Writers Club Meeting - Free to First-time Visitors",
+"n": 4
+},
+{
+"date": "2026-02-21",
+"title": "Atlanta Writers Club Meeting - Free to First-time Visitors",
+"n": 9
+}
+],
+"meetup-group-bvtavrxr": [
+{
+"date": "2026-11-28",
+"title": "Dinner at one of Atlanta’s hottest new new spots",
+"n": 8
+},
+{
+"date": "2026-11-21",
+"title": "Fall Festival ",
+"n": 8
+},
+{
+"date": "2026-11-08",
+"title": "Farm to table brunch",
+"n": 7
+},
+{
+"date": "2026-10-29",
+"title": "Halloween Party",
+"n": 12
+},
+{
+"date": "2026-10-21",
+"title": "Ladies night for Bike night",
+"n": 1
+},
+{
+"date": "2026-10-16",
+"title": "Dinner and dancing at Branch House",
+"n": 5
+},
+{
+"date": "2026-09-26",
+"title": "Brunch with a view",
+"n": 12
+},
+{
+"date": "2026-09-18",
+"title": "80s Night and dinner",
+"n": 3
+},
+{
+"date": "2026-09-12",
+"title": "Volunteer for Special Needs Kids Day at Lake Allatoona",
+"n": 2
+},
+{
+"date": "2026-09-09",
+"title": "New Venue in Roswell",
+"n": 3
 }
 ]
 },
