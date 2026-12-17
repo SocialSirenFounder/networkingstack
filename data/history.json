@@ -574,6 +574,11 @@
 ],
 "atlanta-boardgames-conventions-group": [
 {
+"date": "2026-12-11",
+"title": "Board Game Night with Tiger Club",
+"n": 2
+},
+{
 "date": "2026-12-01",
 "title": "Game Night at School House Brewing",
 "n": 4
@@ -617,11 +622,6 @@
 "date": "2026-03-13",
 "title": "KennyCon '26 - Georgia's Friendliest Boardgaming Convention",
 "n": 2
-},
-{
-"date": "2026-02-05",
-"title": "Atlanta Game Fest 48",
-"n": 3
 }
 ],
 "atlanta-geographical-expedition": [
@@ -1702,6 +1702,11 @@
 ],
 "dining-buford-highway": [
 {
+"date": "2026-12-13",
+"title": "Let’s have Sunday Dinner at Man Chun Hong ",
+"n": 10
+},
+{
 "date": "2026-11-27",
 "title": "Black Friday Supper at Bobo Garden",
 "n": 7
@@ -1745,11 +1750,6 @@
 "date": "2026-06-11",
 "title": "Lewis BBQ (Atlanta Morningside)",
 "n": 9
-},
-{
-"date": "2026-06-07",
-"title": "Kyma (Buckhead) - $12 Sunday special",
-"n": 6
 }
 ],
 "district-213-toastmasters-meetup": [
@@ -1910,6 +1910,11 @@
 ],
 "friendshipsandfun": [
 {
+"date": "2026-12-16",
+"title": "Holiday Event!",
+"n": 11
+},
+{
 "date": "2026-12-11",
 "title": "Furkids Comedy Night\nCharity Event ",
 "n": 1
@@ -1953,11 +1958,6 @@
 "date": "2026-11-28",
 "title": "Saturday Goat Walk Lanier Lake\n10 am to 12:30",
 "n": 3
-},
-{
-"date": "2026-11-27",
-"title": "Outreach-Holiday for the Aging!\nAsk me for details",
-"n": 9
 }
 ],
 "gaming-geeks-of-atlanta": [
@@ -2073,7 +2073,7 @@
 {
 "date": "2026-12-15",
 "title": "🎹 BOYZ NIGHT OUT: A NEW LOCATION, A SPECIAL FIRST LOOK! 🎹",
-"n": 22
+"n": 21
 },
 {
 "date": "2026-12-13",
@@ -2118,6 +2118,16 @@
 ],
 "georgia-eatups-and-meetups": [
 {
+"date": "2026-12-15",
+"title": "Taco Tuesday - Tin Lizzy's - $3.99 Premium Tacos - 6:15PM Kennesaw",
+"n": 11
+},
+{
+"date": "2026-12-13",
+"title": "Indian Cuisine, Sunday Lunch Buffet @ Vatica",
+"n": 8
+},
+{
 "date": "2026-12-03",
 "title": "Dinner @ Glover Park Kitchen & Annual Christmas Tree Lighting, Marietta Square",
 "n": 9
@@ -2156,16 +2166,6 @@
 "date": "2026-11-10",
 "title": "Best Burger Nite - Moxie Burger - Marietta 6:15PM - Cocktails, Beer and Wine",
 "n": 11
-},
-{
-"date": "2026-11-06",
-"title": "Happy Hour / Dinner - Marlow's Tavern - Kennesaw - 5:30PM-7:00PM",
-"n": 10
-},
-{
-"date": "2026-11-03",
-"title": "Janet's Magical Happy Hour @ Riverstone Corner Bistro - Everything is $7.00",
-"n": 8
 }
 ],
 "goombayatlanta": [
@@ -2950,6 +2950,11 @@
 ],
 "needles-in-a-haystack-liberal-minds-in-north-fulton": [
 {
+"date": "2026-12-16",
+"title": "Dinner with Friends: Holiday Edition",
+"n": 34
+},
+{
 "date": "2026-12-14",
 "title": "Trivia Monday at Keegan's in WOODSTOCK",
 "n": 8
@@ -2993,11 +2998,6 @@
 "date": "2026-12-04",
 "title": "Bumpin' the Mango/ Rock-Funk Band at Roaring Social",
 "n": 3
-},
-{
-"date": "2026-12-03",
-"title": "Trivia at Brimstone in Alpharetta/Roswell",
-"n": 11
 }
 ],
 "north-atlanta-walks": [
@@ -3626,6 +3626,11 @@
 ],
 "the-blue-ghost-arcade-meetup-group": [
 {
+"date": "2026-12-16",
+"title": "Mario Kart Tournament",
+"n": 1
+},
+{
 "date": "2026-12-15",
 "title": "Dungeons and Dragons w/ Shannon",
 "n": 5
@@ -3668,11 +3673,6 @@
 {
 "date": "2026-12-04",
 "title": "The Black Lodge: A Gothic Lounge Night",
-"n": 1
-},
-{
-"date": "2026-12-02",
-"title": "Mario Kart Tournament",
 "n": 1
 }
 ],
@@ -3990,6 +3990,21 @@
 ],
 "women-of-color-workout": [
 {
+"date": "2026-12-16",
+"title": "🎨 Coloring Books and Conversation (Virtual)",
+"n": 5
+},
+{
+"date": "2026-12-16",
+"title": "Wednesday Zumba Fitness Classes $8",
+"n": 1
+},
+{
+"date": "2026-12-16",
+"title": "AcquaPole ($15)",
+"n": 1
+},
+{
 "date": "2026-12-14",
 "title": "Aqua Zumba ($10)",
 "n": 1
@@ -4022,21 +4037,6 @@
 {
 "date": "2026-12-12",
 "title": "Saturday Aqua Zumba ($10)",
-"n": 1
-},
-{
-"date": "2026-12-09",
-"title": "🎨 Coloring Books and Conversation (Virtual)",
-"n": 6
-},
-{
-"date": "2026-12-09",
-"title": "Wednesday Zumba Fitness Classes $8",
-"n": 1
-},
-{
-"date": "2026-12-09",
-"title": "AcquaPole ($15)",
 "n": 1
 }
 ],
@@ -4509,6 +4509,11 @@
 }
 ],
 "best-atlanta-spades-players-group": [
+{
+"date": "2026-12-15",
+"title": "Atlanta's spectacular Spades players.",
+"n": 3
+},
 {
 "date": "2026-12-08",
 "title": "Atlanta's spectacular Spades players.",
@@ -5141,6 +5146,11 @@
 ],
 "mocha-girls-read-atlanta": [
 {
+"date": "2026-12-16",
+"title": "Coloring Books and Conversations",
+"n": 5
+},
+{
 "date": "2026-12-14",
 "title": "Reading Time - Reading Apart Together",
 "n": 2
@@ -5184,11 +5194,6 @@
 "date": "2026-12-07",
 "title": "Reading Time - Reading Apart Together",
 "n": 3
-},
-{
-"date": "2026-12-06",
-"title": "(ONLINE) Book Club Meeting: \"The Joy Luck Club\" by Amy Tan",
-"n": 2
 }
 ],
 "my-favorite-game": [
@@ -5450,6 +5455,11 @@
 ],
 "shutupandwriteatlanta": [
 {
+"date": "2026-12-16",
+"title": "Shut Up & Write!® Marietta",
+"n": 5
+},
+{
 "date": "2026-12-13",
 "title": "Shut Up & Write!® Decatur (Oakview Coffee)",
 "n": 4
@@ -5493,14 +5503,14 @@
 "date": "2026-11-25",
 "title": "Shut Up & Write!® Marietta",
 "n": 2
-},
-{
-"date": "2026-11-25",
-"title": "Shut Up & Write!® with Malaika Online (Zoom) ",
-"n": 5
 }
 ],
 "sonsofpitchesfc": [
+{
+"date": "2026-12-16",
+"title": "SOPFC Wednesday Pickup Soccer",
+"n": 1
+},
 {
 "date": "2026-12-15",
 "title": "SOPFC Tuesday Pickup Soccer",
@@ -5544,11 +5554,6 @@
 {
 "date": "2026-12-08",
 "title": "SOPFC Tuesday Pickup Soccer",
-"n": 1
-},
-{
-"date": "2026-12-07",
-"title": "SOPFC Monday Pickup Soccer",
 "n": 1
 }
 ],
@@ -5866,6 +5871,21 @@
 ],
 "salsaatlanta": [
 {
+"date": "2026-12-12",
+"title": "Tropical Elegance Latin Night ATL @ Caribbean Fiesta",
+"n": 2
+},
+{
+"date": "2026-12-12",
+"title": "Salsa Dance Boot Camp - Beginner & Beyond Basic",
+"n": 1
+},
+{
+"date": "2026-12-11",
+"title": "Bailemos Fridays Latin Night @ Patrones Dunwoody",
+"n": 1
+},
+{
 "date": "2026-12-06",
 "title": "Sunday Havana Nights Latin Night - No Cover for Party",
 "n": 1
@@ -5899,21 +5919,6 @@
 "date": "2026-11-29",
 "title": "Sun Havana Nights Salsa Bachata Class, Mexican food Latin dancing @La Industria",
 "n": 1
-},
-{
-"date": "2026-11-29",
-"title": "Sunday Salsa & Bachata class  + Latin Dancing @ La Industria Mexican Grill",
-"n": 1
-},
-{
-"date": "2026-11-28",
-"title": "Thanksgiving Latin Night ATL Cha Cha, Salsa & Bachata lesson + Party @ Big Shots",
-"n": 1
-},
-{
-"date": "2026-11-28",
-"title": "Salsa Dance Boot Camp - Beginner & Beyond Basic",
-"n": 2
 }
 ],
 "acx-atlanta": [
@@ -6888,6 +6893,16 @@
 ],
 "atlanta-joie-de-vivre": [
 {
+"date": "2026-12-16",
+"title": "Alliance Française Members Weekly Conversation (High Intermediate/Advanced)",
+"n": 2
+},
+{
+"date": "2026-12-16",
+"title": "Bordeaux French-English Conversation Exchange- on Zoom! (Intermediate/Advanced)",
+"n": 7
+},
+{
 "date": "2026-12-13",
 "title": "Bordeaux French-English Conversation Exchange- on Zoom! (Intermediate/Advanced)",
 "n": 11
@@ -6926,16 +6941,6 @@
 "date": "2026-11-29",
 "title": "Bordeaux French-English Conversation Exchange- on Zoom! (Intermediate/Advanced)",
 "n": 10
-},
-{
-"date": "2026-11-25",
-"title": "Alliance Française Members Weekly Conversation (High Intermediate/Advanced)",
-"n": 3
-},
-{
-"date": "2026-11-25",
-"title": "Bordeaux French-English Conversation Exchange- on Zoom! (Intermediate/Advanced)",
-"n": 6
 }
 ],
 "atlanta-lgbt-culture-explorers": [
@@ -7410,7 +7415,7 @@
 {
 "date": "2026-11-29",
 "title": "NEW LOCATION: Football and Spades - Peachtree Corners",
-"n": 22
+"n": 21
 },
 {
 "date": "2026-11-28",
@@ -8102,6 +8107,152 @@
 "date": "2026-09-09",
 "title": "New Venue in Roswell",
 "n": 3
+}
+],
+"atlanta-singles-30s-50s-meetup-group": [
+{
+"date": "2026-11-18",
+"title": "Fun & Music @ Roaring Social ",
+"n": 5
+},
+{
+"date": "2026-08-21",
+"title": "Westside Cultural Art Center",
+"n": 2
+},
+{
+"date": "2026-08-19",
+"title": "One stop Wellness (Wine Wed)",
+"n": 1
+},
+{
+"date": "2026-08-18",
+"title": "Zumba Hip Hop Class",
+"n": 1
+},
+{
+"date": "2026-08-16",
+"title": "Vickery Creek Trail @ Rosewell Mill",
+"n": 2
+},
+{
+"date": "2026-08-11",
+"title": "Zumba Hip Hop Class",
+"n": 1
+},
+{
+"date": "2025-12-05",
+"title": "Singles Meetup @ North River Tavern",
+"n": 3
+},
+{
+"date": "2025-11-25",
+"title": "Singles Meetup Taco Tuesday @ North River Tavern",
+"n": 4
+}
+],
+"atlantasingles": [
+{
+"date": "2026-12-12",
+"title": "2hr Salsa Boot Camp - Beginner/Beyond Basic",
+"n": 1
+},
+{
+"date": "2026-12-06",
+"title": "Sunday Havana Nights ATL @ Patrones Dunwoody",
+"n": 1
+},
+{
+"date": "2026-12-06",
+"title": "2hr Salsa & Bachata lesson Sunday @ Patrones Dunwoody",
+"n": 1
+},
+{
+"date": "2026-12-05",
+"title": "Tropical Elegance Latin Night Saturday @ Caribbean Fiesta Duluth ",
+"n": 1
+},
+{
+"date": "2026-12-05",
+"title": "2hr Salsa Boot Camp - Beginner/Beyond Basic",
+"n": 1
+},
+{
+"date": "2026-12-04",
+"title": "Sexy in Red & Black Bailemos Fridays Latin Night @ Big Shots",
+"n": 1
+},
+{
+"date": "2026-11-29",
+"title": "Sunday Havana Nights Latin Night - No Cover charge",
+"n": 1
+},
+{
+"date": "2026-11-29",
+"title": "Sun 2hr Salsa & Bachata lesson + Latin dancing @ La Industria Mexican Grill  ",
+"n": 1
+},
+{
+"date": "2026-11-28",
+"title": "Thanksgiving  Latin Night ATL Cha Cha, Salsa & Bachata class + Party @BigShots",
+"n": 1
+},
+{
+"date": "2026-11-28",
+"title": "2hr Salsa Boot Camp - Beginner/Beyond Basic",
+"n": 1
+}
+],
+"atlantavegetarians": [
+{
+"date": "2026-12-13",
+"title": "Grow What You Eat: Volunteer Morning at Food4Lives Community Garden + Free Lunch",
+"n": 2
+},
+{
+"date": "2026-12-06",
+"title": "Grow What You Eat: Volunteer Morning at Food4Lives Community Garden + Free Lunch",
+"n": 3
+},
+{
+"date": "2026-11-29",
+"title": "Grow What You Eat: Volunteer Morning at Food4Lives Community Garden + Free Lunch",
+"n": 5
+},
+{
+"date": "2026-11-22",
+"title": "Grow What You Eat: Volunteer Morning at Food4Lives Community Garden + Free Lunch",
+"n": 2
+},
+{
+"date": "2026-11-15",
+"title": "Grow What You Eat: Volunteer Morning at Food4Lives Community Garden + Free Lunch",
+"n": 3
+},
+{
+"date": "2026-11-08",
+"title": "Grow What You Eat: Volunteer Morning at Food4Lives Community Garden + Free Lunch",
+"n": 3
+},
+{
+"date": "2026-11-01",
+"title": "Grow What You Eat: Volunteer Morning at Food4Lives Community Garden + Free Lunch",
+"n": 4
+},
+{
+"date": "2026-10-25",
+"title": "Grow What You Eat: Volunteer Morning at Food4Lives Community Garden + Free Lunch",
+"n": 4
+},
+{
+"date": "2026-10-18",
+"title": "Grow What You Eat: Volunteer Morning at Food4Lives Community Garden + Free Lunch",
+"n": 5
+},
+{
+"date": "2026-10-11",
+"title": "Grow What You Eat: Volunteer Morning at Food4Lives Community Garden + Free Lunch",
+"n": 5
 }
 ]
 },
