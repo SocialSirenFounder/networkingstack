@@ -1,30 +1,30 @@
 {
- "at": "2026-12-18T06:24-05:00",
+ "at": "2026-12-18T07:24-05:00",
  "window": [
   "2026-12-18",
   "2026-12-24"
  ],
  "inputs": {
-  "collector": 798,
-  "wide pull": 129
+  "collector": 842,
+  "wide pull": 122
  },
- "wide_pull": "not run this hour",
+ "wide_pull": "total 216 {'luma': 77, 'meetup': 139}",
  "instagram_rows": 167,
  "instagram_sheet_read": true,
- "rooms": 338,
+ "rooms": 346,
  "rooms_per_day": {
-  "2026-12-18": 76,
-  "2026-12-19": 115,
+  "2026-12-18": 78,
+  "2026-12-19": 117,
   "2026-12-20": 56,
   "2026-12-21": 28,
   "2026-12-22": 21,
   "2026-12-23": 31,
-  "2026-12-24": 11
+  "2026-12-24": 15
  },
  "rooms_listed_on": {
   "Luma": 10,
-  "Eventbrite": 86,
-  "Meetup": 103,
+  "Eventbrite": 88,
+  "Meetup": 109,
   "Instagram": 146
  }
 }
