@@ -522,6 +522,11 @@
 ],
 "atlanta-board-games-meetup-group": [
 {
+"date": "2026-12-20",
+"title": "Third Sundays meetup in Tucker",
+"n": 5
+},
+{
 "date": "2026-12-18",
 "title": "Third Fridays 3230 Steve Reynolds Blvd in Duluth",
 "n": 10
@@ -565,11 +570,6 @@
 "date": "2026-11-20",
 "title": "Board Game Night 3230 Steve Reynolds Blvd in Duluth",
 "n": 3
-},
-{
-"date": "2026-11-15",
-"title": "Sunday meetup in Tucker",
-"n": 9
 }
 ],
 "atlanta-boardgames-conventions-group": [
@@ -1858,6 +1858,21 @@
 ],
 "freeside-atlanta": [
 {
+"date": "2026-12-20",
+"title": "Sewing 101 ($21 with promo code in description)",
+"n": 6
+},
+{
+"date": "2026-12-20",
+"title": "3D Printing for Absolute Beginners",
+"n": 2
+},
+{
+"date": "2026-12-20",
+"title": "Women who Woodwork (or want to!)",
+"n": 7
+},
+{
 "date": "2026-12-17",
 "title": "Beginner Resin Printing",
 "n": 3
@@ -1865,7 +1880,7 @@
 {
 "date": "2026-12-17",
 "title": "Sewing 101: Hand Embroidery",
-"n": 8
+"n": 7
 },
 {
 "date": "2026-12-17",
@@ -1891,21 +1906,6 @@
 "date": "2026-12-13",
 "title": "Sewing 201: Pants",
 "n": 4
-},
-{
-"date": "2026-12-13",
-"title": "Make a Metal Bead! (Jewelry Smithing 101)",
-"n": 2
-},
-{
-"date": "2026-12-13",
-"title": "3D Printing for Absolute Beginners ",
-"n": 3
-},
-{
-"date": "2026-12-12",
-"title": "Shop Tool Basics",
-"n": 9
 }
 ],
 "friendshipsandfun": [
@@ -2170,6 +2170,16 @@
 ],
 "goombayatlanta": [
 {
+"date": "2026-12-12",
+"title": "DIY Hiking Stick",
+"n": 2
+},
+{
+"date": "2026-12-11",
+"title": "Wreaths at the Hammond House",
+"n": 1
+},
+{
 "date": "2026-12-06",
 "title": "Create a Hand Knit Yarn Muff",
 "n": 3
@@ -2208,16 +2218,6 @@
 "date": "2026-10-11",
 "title": "Hiking with Friends",
 "n": 4
-},
-{
-"date": "2026-10-04",
-"title": "Let's Go Fishing! Family and Friends Day at the Lake ",
-"n": 1
-},
-{
-"date": "2026-09-12",
-"title": "Summer Vibes: Live Music and Dinner",
-"n": 2
 }
 ],
 "grown-folks-collective": [
@@ -2638,6 +2638,11 @@
 ],
 "meet-and-game-atlanta": [
 {
+"date": "2026-12-13",
+"title": "Meet And Game Boardgame Meetup",
+"n": 4
+},
+{
 "date": "2026-11-29",
 "title": "Meet And Game Boardgame Meetup",
 "n": 2
@@ -2681,11 +2686,6 @@
 "date": "2026-08-09",
 "title": "Meet And Game Boardgame Meetup",
 "n": 2
-},
-{
-"date": "2026-07-26",
-"title": "Meet And Game Boardgame Meetup",
-"n": 3
 }
 ],
 "meetup-group-galshanging": [
@@ -2950,6 +2950,16 @@
 ],
 "needles-in-a-haystack-liberal-minds-in-north-fulton": [
 {
+"date": "2026-12-20",
+"title": "Virtual Documentary Night: Which Way Home [Voting Night]",
+"n": 2
+},
+{
+"date": "2026-12-20",
+"title": "Messiah Sing-Along — Michael O'Neal Singers",
+"n": 1
+},
+{
 "date": "2026-12-19",
 "title": "Game night !!",
 "n": 9
@@ -2988,16 +2998,6 @@
 "date": "2026-12-10",
 "title": "Trivia at Brimstone in Alpharetta/Roswell",
 "n": 11
-},
-{
-"date": "2026-12-09",
-"title": "Dinner and Movie with Friends",
-"n": 9
-},
-{
-"date": "2026-12-07",
-"title": "Trivia Monday at Keegan's in WOODSTOCK",
-"n": 8
 }
 ],
 "north-atlanta-walks": [
@@ -3678,6 +3678,11 @@
 ],
 "the-board-walks-atlanta": [
 {
+"date": "2026-12-19",
+"title": "Walk & Talk About Life's Big Questions",
+"n": 21
+},
+{
 "date": "2026-12-12",
 "title": "Walk & Talk About Life's Big Questions",
 "n": 24
@@ -3721,11 +3726,6 @@
 "date": "2026-10-17",
 "title": "Walk & Talk About Life's Big Questions",
 "n": 27
-},
-{
-"date": "2026-10-10",
-"title": "Walk & Talk About Life's Big Questions",
-"n": 20
 }
 ],
 "the-open-mind-center-health-wellness": [
@@ -3940,7 +3940,7 @@
 {
 "date": "2026-12-18",
 "title": "Changed Time!-CT Cantina and Taqueria-Dunwoody",
-"n": 6
+"n": 5
 },
 {
 "date": "2026-12-15",
@@ -5507,6 +5507,16 @@
 ],
 "sonsofpitchesfc": [
 {
+"date": "2026-12-20",
+"title": "SOPFC Sunday Pickup Soccer",
+"n": 1
+},
+{
+"date": "2026-12-20",
+"title": "SOPFC Sunday Family Pickup",
+"n": 1
+},
+{
 "date": "2026-12-19",
 "title": "SOPFC Saturday Pickup Soccer",
 "n": 1
@@ -5544,16 +5554,6 @@
 {
 "date": "2026-12-13",
 "title": "SOPFC Sunday Family Pickup",
-"n": 1
-},
-{
-"date": "2026-12-12",
-"title": "SOPFC Saturday Pickup Soccer",
-"n": 1
-},
-{
-"date": "2026-12-11",
-"title": "SOPFC Friday Pickup Soccer",
 "n": 1
 }
 ],
@@ -6027,6 +6027,11 @@
 ],
 "atlanta-jugglers-association": [
 {
+"date": "2026-12-17",
+"title": "Atlanta Jugglers Association Weekly Meeting",
+"n": 1
+},
+{
 "date": "2026-12-10",
 "title": "Atlanta Jugglers Association Weekly Meeting",
 "n": 1
@@ -6068,11 +6073,6 @@
 },
 {
 "date": "2026-10-15",
-"title": "Atlanta Jugglers Association Weekly Meeting",
-"n": 1
-},
-{
-"date": "2026-10-08",
 "title": "Atlanta Jugglers Association Weekly Meeting",
 "n": 1
 }
@@ -6148,6 +6148,11 @@
 ],
 "lesgohiking": [
 {
+"date": "2026-12-20",
+"title": "#LesGoHiking: Les Mingle & Jingle, An Ugly Sweater Party",
+"n": 100
+},
+{
 "date": "2026-12-19",
 "title": "#LesGoHiking: Homestead Trail (Last Hike of the Year!)",
 "n": 43
@@ -6191,11 +6196,6 @@
 "date": "2026-10-31",
 "title": "#LesGoHiking: Doll's Head Trail",
 "n": 68
-},
-{
-"date": "2026-10-25",
-"title": "#LesGoRead: The Book Club",
-"n": 11
 }
 ],
 "projects-for-developers-cs-majors-and-ux-designers": [
@@ -6356,6 +6356,11 @@
 ],
 "atlanta-white-hat-hacking-the-acropolis-guard-meetup": [
 {
+"date": "2026-12-20",
+"title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
+"n": 1
+},
+{
 "date": "2026-12-13",
 "title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
 "n": 1
@@ -6397,11 +6402,6 @@
 },
 {
 "date": "2026-10-18",
-"title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
-"n": 2
-},
-{
-"date": "2026-10-11",
 "title": "First Discussion at Cafe Intermezzo (Dunwoody): The Apple FBI iPhone case",
 "n": 2
 }
@@ -7257,6 +7257,16 @@
 ],
 "salsagwinnett": [
 {
+"date": "2026-12-20",
+"title": "Sunday Havana Nights Latin Night @ Tony's Peachtree Corners - No Cover",
+"n": 1
+},
+{
+"date": "2026-12-19",
+"title": "Tropical Elegance Saturday - Cha Cha, Salsa & Bachata lesson + Party",
+"n": 1
+},
+{
 "date": "2026-12-18",
 "title": "Ugly Christmas Sweater Bailemos Fridays ",
 "n": 1
@@ -7294,16 +7304,6 @@
 {
 "date": "2026-12-05",
 "title": "2hr Salsa Dance lesson - Beginner & Beyond Basic",
-"n": 1
-},
-{
-"date": "2026-12-04",
-"title": "Sexy in Red & Black Bailemos Fridays Latin Night @ Big Shots",
-"n": 1
-},
-{
-"date": "2026-11-29",
-"title": "Sunday Havana Nights Latin Night",
 "n": 1
 }
 ],
@@ -7361,6 +7361,36 @@
 ],
 "southernaffairs": [
 {
+"date": "2026-12-20",
+"title": "All I Want Is Girlfriend Time: A Holiday Cocktail Night",
+"n": 6
+},
+{
+"date": "2026-12-20",
+"title": "🎄🎨 MERRY MATS: IWU HOLIDAY DOORMAT PARTY! ✨",
+"n": 1
+},
+{
+"date": "2026-12-19",
+"title": "🎄 PAJAMAS, PAINT & CHRISTMAS CHEER — A COZY FRIENDSMAS! ☕🎨",
+"n": 4
+},
+{
+"date": "2026-12-19",
+"title": "💜 A SPECIAL HOLIDAY INVITATION — POWERED BY INTROVERT WOMEN UNITE!",
+"n": 1
+},
+{
+"date": "2026-12-19",
+"title": "Sisterhood on Set: A Holiday Hangout",
+"n": 2
+},
+{
+"date": "2026-12-19",
+"title": "Coffee and Crafts Meet and Greet",
+"n": 4
+},
+{
 "date": "2026-12-18",
 "title": "🎄🎶 JINGLE, MINGLE & BINGO: CHRISTMAS COUNTDOWN! 🎁✨",
 "n": 4
@@ -7368,7 +7398,7 @@
 {
 "date": "2026-12-15",
 "title": "🎄 Holiday Pajama Pilates: Cozy Moves & Festive Vibes 🧘🏽‍♀️💕(Virtual)",
-"n": 13
+"n": 12
 },
 {
 "date": "2026-12-14",
@@ -7378,36 +7408,6 @@
 {
 "date": "2026-12-13",
 "title": "Create a Holiday Junk Journal",
-"n": 1
-},
-{
-"date": "2026-12-12",
-"title": "🎄🥂 HOLIDAY HAPPY HOUR ON WHEELS: SIP, SPARKLE & SLEIGH! 🚌✨",
-"n": 2
-},
-{
-"date": "2026-12-12",
-"title": "Gingerbread Social",
-"n": 1
-},
-{
-"date": "2026-12-12",
-"title": "Holiday Jazz Social: Free Cocoa and Cookies",
-"n": 9
-},
-{
-"date": "2026-12-12",
-"title": "DIY Hiking Stick",
-"n": 3
-},
-{
-"date": "2026-12-12",
-"title": "💜🍼 IWU CARES: HEARTS & HELPING HANDS — TWO GROUPS, ONE MISSION! 🤲",
-"n": 6
-},
-{
-"date": "2026-12-11",
-"title": "Custom Holiday Wreath-Making -$15",
 "n": 1
 }
 ],
@@ -7851,6 +7851,16 @@
 ],
 "atl-ladies-social": [
 {
+"date": "2026-12-20",
+"title": "Soulful Stillness Rendezvous Sound Bath with Toccara Jones(Unhosted)",
+"n": 1
+},
+{
+"date": "2026-12-20",
+"title": "🎲 ATL Ladies Holiday Hangout: Game Show, Christmas Sweaters & Food Edition!🎄",
+"n": 10
+},
+{
 "date": "2026-12-13",
 "title": "🌲 ATL Ladies: Holiday Wines & Festive Vines Brunch 🥂",
 "n": 5
@@ -7889,16 +7899,6 @@
 "date": "2026-12-06",
 "title": "🎄 Holiday Brunch at Hampton Social 🥂",
 "n": 5
-},
-{
-"date": "2026-12-05",
-"title": "🍷 Sip, Savor & Socialize: A Global Wine Tasting Journey!",
-"n": 5
-},
-{
-"date": "2026-12-05",
-"title": "✨ ATL Women's Expo! 🛍️(Unhosted)",
-"n": 11
 }
 ],
 "atlanta-drunken-knitwits": [
@@ -8309,6 +8309,11 @@
 ],
 "atlantacircleofmen": [
 {
+"date": "2026-12-20",
+"title": "The The Morning Shift",
+"n": 4
+},
+{
 "date": "2026-12-16",
 "title": "ChrismaChanuKwanzFestivUS Holiday Party",
 "n": 19
@@ -8352,11 +8357,6 @@
 "date": "2026-12-01",
 "title": "Duces Meeting -  Set Your Compass (your Life Compass)",
 "n": 1
-},
-{
-"date": "2026-11-29",
-"title": "The The Morning Shift",
-"n": 2
 }
 ],
 "gwinnett-harbingers-toastmasters": [
@@ -8465,6 +8465,11 @@
 ],
 "mariettasquaremu": [
 {
+"date": "2026-12-19",
+"title": "December Coffee at Cool Beans/Brunch Sat Dec 19 @ 10:10AM",
+"n": 9
+},
+{
 "date": "2026-12-12",
 "title": "December Coffee at Cool Beans/Brunch Sat Dec 12 @ 10:10AM",
 "n": 5
@@ -8508,11 +8513,6 @@
 "date": "2026-11-14",
 "title": "Coffee at Cool Beans/Brunch Sat Nov 14 @ 10:10AM",
 "n": 6
-},
-{
-"date": "2026-11-13",
-"title": "Candlelight pub crawl",
-"n": 7
 }
 ],
 "atlanta-motorcycle-riders": [
@@ -8680,7 +8680,7 @@
 {
 "date": "2026-12-19",
 "title": "Coffee and Create",
-"n": 3
+"n": 2
 },
 {
 "date": "2026-12-13",
@@ -8825,6 +8825,553 @@
 "date": "2026-02-28",
 "title": "February Book Club:  The Weight of Heaven by Thrity Umrigar",
 "n": 9
+}
+],
+"atlanta-scrabble": [
+{
+"date": "2026-12-19",
+"title": "Saturday Scrabble Meetup 1:00 PM at Thinking Man!",
+"n": 0
+},
+{
+"date": "2026-12-12",
+"title": "Saturday Scrabble Meetup 1:00 PM at Thinking Man!",
+"n": 0
+},
+{
+"date": "2026-12-05",
+"title": "Saturday Scrabble Meetup 1:00 PM at Thinking Man!",
+"n": 0
+},
+{
+"date": "2026-11-28",
+"title": "Saturday Scrabble Meetup 1:00 PM at Thinking Man!",
+"n": 4
+},
+{
+"date": "2026-11-21",
+"title": "Saturday Scrabble Meetup 1:00 PM at Thinking Man!",
+"n": 2
+},
+{
+"date": "2026-11-14",
+"title": "Saturday Scrabble Meetup 1:00 PM at Thinking Man!",
+"n": 3
+},
+{
+"date": "2026-11-07",
+"title": "Saturday Scrabble Meetup 1:00 PM at Thinking Man!",
+"n": 0
+},
+{
+"date": "2026-10-31",
+"title": "Saturday Scrabble Meetup 1:00 PM at Thinking Man!",
+"n": 0
+},
+{
+"date": "2026-10-24",
+"title": "Saturday Scrabble Meetup 1:00 PM at Thinking Man!",
+"n": 0
+},
+{
+"date": "2026-10-17",
+"title": "Saturday Scrabble Meetup 1:00 PM at Thinking Man!",
+"n": 0
+}
+],
+"boardgame-language-exchange-spanish-and-english": [
+{
+"date": "2026-12-05",
+"title": "9th Annual Mega Meetup and Gift Exchange",
+"n": 3
+},
+{
+"date": "2026-11-22",
+"title": "Board Game Language Exchange - Intercambio de idiomas con juegos de mesa",
+"n": 5
+},
+{
+"date": "2026-10-11",
+"title": "Board Game Language Exchange - Intercambio de idiomas con juegos de mesa",
+"n": 6
+},
+{
+"date": "2026-09-13",
+"title": "Board Game Language Exchange - Intercambio de idiomas con juegos de mesa",
+"n": 11
+},
+{
+"date": "2026-08-15",
+"title": "Language Exchange with Games (English/Spanish)",
+"n": 2
+}
+],
+"clocktower": [
+{
+"date": "2026-11-28",
+"title": "Blood on the Clocktower Night Games: Intermediate/Advanced",
+"n": 16
+},
+{
+"date": "2026-11-28",
+"title": "Blood on the Clocktower - Beginner-friendly games",
+"n": 13
+},
+{
+"date": "2026-10-24",
+"title": "Halloween Edition - Costumed Blood on the Clocktower Advanced Night Games",
+"n": 16
+},
+{
+"date": "2026-10-24",
+"title": "Halloween Edition-  Blood on the Clocktower - Beginner-friendly games",
+"n": 17
+},
+{
+"date": "2026-09-26",
+"title": "Blood on the Clocktower Night Games: Intermediate/Advanced",
+"n": 15
+},
+{
+"date": "2026-09-26",
+"title": "Blood on the Clocktower - Beginner-friendly games",
+"n": 11
+},
+{
+"date": "2026-08-22",
+"title": "Blood on the Clocktower Night Games: Intermediate/Advanced",
+"n": 12
+},
+{
+"date": "2026-08-22",
+"title": "Blood on the Clocktower - Beginner-friendly games",
+"n": 18
+},
+{
+"date": "2026-07-26",
+"title": "Burgers and Blood - the 2026 Clocktower Atlanta Annual Picnic and Games",
+"n": 65
+},
+{
+"date": "2026-07-25",
+"title": "Blood on the Clocktower Night Games: Intermediate/Advanced",
+"n": 3
+}
+],
+"echo-ministries-christian-singles": [
+{
+"date": "2026-12-19",
+"title": "Echo Next Gen & PRIME: Be Nice -- Skate The Ice!",
+"n": 3
+},
+{
+"date": "2026-12-19",
+"title": "Echo: Light Hike to McDaniel Farm Park!",
+"n": 3
+},
+{
+"date": "2026-12-18",
+"title": "Echo: Movie with a Message - The Star of Bethlehem!",
+"n": 3
+},
+{
+"date": "2026-12-13",
+"title": "**CANCELLED** Echo: Heaven's Grand Finale of 2026!",
+"n": 1
+},
+{
+"date": "2026-12-13",
+"title": "Echo: Christmas Night of Worship at FBA!",
+"n": 1
+},
+{
+"date": "2026-12-12",
+"title": "Echo: Sounds of the Seasons at First Baptist Woodstock",
+"n": 3
+},
+{
+"date": "2026-12-12",
+"title": "**Rescheduled for January 9th!** to Echo: Creating a Masterpiece!",
+"n": 1
+},
+{
+"date": "2026-12-11",
+"title": "Echo: Legendary Night of Lights!",
+"n": 1
+},
+{
+"date": "2026-12-05",
+"title": "Echo PRIME & Next Gen: The Great Christmas Hunt!",
+"n": 1
+},
+{
+"date": "2026-12-05",
+"title": "Echo: Trailblazer Hike to Yonah!",
+"n": 1
+}
+],
+"fellowshipofreason": [
+{
+"date": "2026-12-20",
+"title": "FOR Walkers",
+"n": 1
+},
+{
+"date": "2026-12-16",
+"title": "Ancient Greek Language Class",
+"n": 1
+},
+{
+"date": "2026-12-13",
+"title": "FOR Walkers",
+"n": 1
+},
+{
+"date": "2026-12-09",
+"title": "Ancient Greek Language Class",
+"n": 1
+},
+{
+"date": "2026-12-06",
+"title": "FOR Walkers",
+"n": 1
+},
+{
+"date": "2026-12-02",
+"title": "Ancient Greek Language Class",
+"n": 1
+},
+{
+"date": "2026-11-29",
+"title": "FOR Walkers",
+"n": 1
+},
+{
+"date": "2026-11-25",
+"title": "Ancient Greek Language Class",
+"n": 1
+},
+{
+"date": "2026-11-22",
+"title": "FOR Walkers",
+"n": 1
+},
+{
+"date": "2026-11-18",
+"title": "Ancient Greek Language Class",
+"n": 2
+}
+],
+"meetup-group-itanqomb": [
+{
+"date": "2026-12-18",
+"title": "Salt at MODA",
+"n": 2
+},
+{
+"date": "2026-11-21",
+"title": "XocolATL Tour and Tasting",
+"n": 1
+},
+{
+"date": "2026-10-24",
+"title": "Atlanta Mac n Cheese Festival",
+"n": 3
+},
+{
+"date": "2026-09-22",
+"title": "Bona Fide Deluxe dinner and chat",
+"n": 2
+},
+{
+"date": "2026-08-22",
+"title": "Jury Experience: Angel of Death",
+"n": 1
+},
+{
+"date": "2026-07-18",
+"title": "African Drum & Dance Concert",
+"n": 2
+},
+{
+"date": "2026-06-20",
+"title": "Taiwanese + Dessert",
+"n": 3
+},
+{
+"date": "2026-05-30",
+"title": "Black Light Street art workshop",
+"n": 2
+},
+{
+"date": "2026-04-25",
+"title": "CF Women at Pickle Fest",
+"n": 3
+},
+{
+"date": "2026-03-07",
+"title": "Waffle House Museum Tour and lunch at My Parents' Basement",
+"n": 8
+}
+],
+"north-atlanta-metro-baby-boomers-meetup-group": [
+{
+"date": "2026-12-03",
+"title": "Lunch @ Opa's Greek/Persian Food",
+"n": 8
+},
+{
+"date": "2026-11-22",
+"title": "November Trivia - 'Hola! Taqueria",
+"n": 9
+},
+{
+"date": "2026-11-15",
+"title": "Brunch - 2 pm - Nov. Book Club - The Graveyard Book by Neil Gaiman",
+"n": 5
+},
+{
+"date": "2026-10-31",
+"title": "Walk to End Alzheimer's 2026 - Suwanee Town Center",
+"n": 4
+},
+{
+"date": "2026-10-18",
+"title": "Brunch - 2 pm - Oct. Book Club - 'The Calamity Club' by Kathryn Stockett",
+"n": 4
+},
+{
+"date": "2026-10-11",
+"title": "October Trivia - 'Hola! Taqueria",
+"n": 10
+},
+{
+"date": "2026-09-20",
+"title": "Sept. Book Club-'Before the Coffee Gets Cold-Book 1” by Toshikazu Kawaguchi",
+"n": 7
+},
+{
+"date": "2026-09-12",
+"title": "Lunch @ The Crossings in Norcross",
+"n": 11
+},
+{
+"date": "2026-08-30",
+"title": "August Trivia - 'Hola! Taqueria",
+"n": 9
+},
+{
+"date": "2026-08-23",
+"title": "August Book Club-Travels w/Charlie by John Steinbeck",
+"n": 5
+}
+],
+"patriots-33": [
+{
+"date": "2026-12-10",
+"title": "Game 13 -  Patriots host the Minnesota Vikings",
+"n": 2
+},
+{
+"date": "2026-12-10",
+"title": "NFL Week 14: Pats vs Vikings, Thurs 12/10",
+"n": 1
+},
+{
+"date": "2026-12-06",
+"title": "NFL Week 13: Pats vs Bills, Sun 12/6",
+"n": 1
+},
+{
+"date": "2026-12-06",
+"title": "Game 12 -  Patriots host the Buffalo Bills",
+"n": 2
+},
+{
+"date": "2026-11-29",
+"title": "NFL Week 12: Pats vs Chargers, Sun 11/29",
+"n": 1
+},
+{
+"date": "2026-11-29",
+"title": "Game 11 -  Patriots defuse the LA Chargers",
+"n": 2
+},
+{
+"date": "2026-11-15",
+"title": "NFL Week 10: Pats vs Lions, Sun 11/15",
+"n": 1
+},
+{
+"date": "2026-11-15",
+"title": "Game 10 -  Patriots face the Lions",
+"n": 2
+},
+{
+"date": "2026-11-08",
+"title": "NFL Week 9: Pats vs Packers, Sun 11/8",
+"n": 1
+},
+{
+"date": "2026-11-08",
+"title": "Game 9 -  Patriots host the Packers",
+"n": 2
+}
+],
+"playyourcourt-greater-atlanta-tennis": [
+{
+"date": "2026-12-19",
+"title": "Fun & easy way to play more tennis (please read event description for details)",
+"n": 1
+},
+{
+"date": "2026-12-17",
+"title": "Fun & easy way to play more tennis (please read event description for details)",
+"n": 1
+},
+{
+"date": "2026-12-15",
+"title": "Fun & easy way to play more tennis (please read event description for details)",
+"n": 1
+},
+{
+"date": "2026-12-12",
+"title": "Fun & easy way to play more tennis (please read event description for details)",
+"n": 1
+},
+{
+"date": "2026-12-10",
+"title": "Fun & easy way to play more tennis (please read event description for details)",
+"n": 1
+},
+{
+"date": "2026-12-08",
+"title": "Fun & easy way to play more tennis (please read event description for details)",
+"n": 1
+},
+{
+"date": "2026-12-05",
+"title": "Fun & easy way to play more tennis (please read event description for details)",
+"n": 1
+},
+{
+"date": "2026-12-03",
+"title": "Fun & easy way to play more tennis (please read event description for details)",
+"n": 1
+},
+{
+"date": "2026-12-01",
+"title": "Fun & easy way to play more tennis (please read event description for details)",
+"n": 1
+},
+{
+"date": "2026-11-28",
+"title": "Fun & easy way to play more tennis (please read event description for details)",
+"n": 1
+}
+],
+"spirituallyawakesingles": [
+{
+"date": "2026-12-13",
+"title": "Reading Group: The Road Less Traveled by M. Scott Peck ",
+"n": 1
+},
+{
+"date": "2026-11-29",
+"title": "Reading Group: The Road Less Traveled by M. Scott Peck ",
+"n": 1
+},
+{
+"date": "2026-11-15",
+"title": "Reading Group: The Road Less Traveled by M. Scott Peck ",
+"n": 1
+},
+{
+"date": "2026-11-01",
+"title": "Reading Group: The Road Less Traveled by M. Scott Peck ",
+"n": 1
+},
+{
+"date": "2026-10-18",
+"title": "Reading Group: The Road Less Traveled by M. Scott Peck ",
+"n": 1
+},
+{
+"date": "2026-10-04",
+"title": "Reading Group: The Road Less Traveled by M. Scott Peck ",
+"n": 1
+},
+{
+"date": "2026-09-20",
+"title": "Reading Group: The Road Less Traveled by M. Scott Peck ",
+"n": 1
+},
+{
+"date": "2026-09-06",
+"title": "Reading Group: The Road Less Traveled by M. Scott Peck ",
+"n": 1
+},
+{
+"date": "2026-08-23",
+"title": "Reading Group: The Road Less Traveled by M. Scott Peck ",
+"n": 1
+},
+{
+"date": "2026-08-09",
+"title": "Reading Group: The Road Less Traveled by M. Scott Peck ",
+"n": 2
+}
+],
+"the-maker-station": [
+{
+"date": "2026-11-29",
+"title": "Monthly Board Meeting",
+"n": 1
+},
+{
+"date": "2026-10-25",
+"title": "Monthly Board Meeting",
+"n": 4
+},
+{
+"date": "2026-09-27",
+"title": "Monthly Board Meeting",
+"n": 1
+},
+{
+"date": "2026-09-03",
+"title": "Makerspace Open House at The Maker Station",
+"n": 1
+},
+{
+"date": "2026-09-01",
+"title": "3D Printing 101",
+"n": 2
+},
+{
+"date": "2026-08-30",
+"title": "Monthly Board Meeting",
+"n": 5
+},
+{
+"date": "2026-08-06",
+"title": "Makerspace Open House at The Maker Station",
+"n": 13
+},
+{
+"date": "2026-08-04",
+"title": "3D Printing 101",
+"n": 2
+},
+{
+"date": "2026-07-26",
+"title": "Monthly Board Meeting",
+"n": 1
+},
+{
+"date": "2026-07-07",
+"title": "3D Printing 101",
+"n": 3
 }
 ]
 },
