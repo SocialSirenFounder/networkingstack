@@ -1,14 +1,14 @@
 {
- "at": "2026-12-22T14:25-05:00",
+ "at": "2026-12-22T15:22-05:00",
  "window": [
   "2026-12-22",
   "2026-12-28"
  ],
  "inputs": {
-  "collector": 774,
+  "collector": 776,
   "wide pull": 90
  },
- "wide_pull": "total 144 {'luma': 25, 'meetup': 119}",
+ "wide_pull": "not run this hour",
  "instagram_rows": 38,
  "instagram_sheet_read": true,
  "rooms": 168,
