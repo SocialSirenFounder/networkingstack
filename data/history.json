@@ -262,6 +262,11 @@
 ],
 "agguild": [
 {
+"date": "2026-12-22",
+"title": "Board Gaming Night",
+"n": 2
+},
+{
 "date": "2026-12-21",
 "title": "Homebrew D&D: Wealth of Nations",
 "n": 1
@@ -299,11 +304,6 @@
 {
 "date": "2026-12-15",
 "title": "Board Gaming Night",
-"n": 1
-},
-{
-"date": "2026-12-13",
-"title": "D&D 5e Sunday Madness! Tables 2 - NON-AL Legal - Homebrew Stories",
 "n": 1
 },
 {
@@ -1348,6 +1348,11 @@
 ],
 "atlrpg": [
 {
+"date": "2026-12-22",
+"title": "D&D and more at Scepter Brewing!",
+"n": 4
+},
+{
 "date": "2026-12-19",
 "title": "Dungeons & Drafts: TTRPG Saturdays",
 "n": 4
@@ -1391,11 +1396,6 @@
 "date": "2026-12-03",
 "title": "D&D and more at The Independent!",
 "n": 3
-},
-{
-"date": "2026-12-01",
-"title": "D&D and more at Scepter Brewing!",
-"n": 6
 }
 ],
 "books-by-the-beltline-book-club": [
@@ -1754,6 +1754,41 @@
 ],
 "district-213-toastmasters-meetup": [
 {
+"date": "2026-12-22",
+"title": "Victorious Voices Toastmasters - You were born with a voice...be victorious!",
+"n": 1
+},
+{
+"date": "2026-12-22",
+"title": "Welcome to Fairburn Toastmasters! We've been looking for you!",
+"n": 1
+},
+{
+"date": "2026-12-22",
+"title": "Welcome to Fairburn Toastmasters! We've been looking for you!",
+"n": 1
+},
+{
+"date": "2026-12-22",
+"title": "Northwords Club Welcomes You!",
+"n": 1
+},
+{
+"date": "2026-12-22",
+"title": "Stonecrest Library Toastmasters Club",
+"n": 1
+},
+{
+"date": "2026-12-22",
+"title": "Gain Confidence in Speaking with Athens Toastmasters Club",
+"n": 1
+},
+{
+"date": "2026-12-22",
+"title": "We invite the community to our public speaking and leadership event. Join us!",
+"n": 1
+},
+{
 "date": "2026-12-21",
 "title": "Effective communication is FUN at Savannah Toastmasters Club 705",
 "n": 1
@@ -1766,41 +1801,6 @@
 {
 "date": "2026-12-19",
 "title": "Clarkston Community Toastmasters - Encouraging, Motivating, Inspiring",
-"n": 1
-},
-{
-"date": "2026-12-19",
-"title": "Join Us For Toastmasters at Shiloh Baptist Church In McDonough",
-"n": 1
-},
-{
-"date": "2026-12-19",
-"title": "Club 6600 South Toastmasters Club",
-"n": 1
-},
-{
-"date": "2026-12-19",
-"title": "Improve your speaking and leadership skills at Grace Masters",
-"n": 1
-},
-{
-"date": "2026-12-19",
-"title": "Dogwood Club Weekly Toastmasters Meeting",
-"n": 1
-},
-{
-"date": "2026-12-18",
-"title": "Columbus Uptown Toastmasters Wants to Meet YOU!",
-"n": 1
-},
-{
-"date": "2026-12-17",
-"title": "Toastmasters of CENTERVILLE WANTS YOU! Have fun & Improve Your Speaking Skills",
-"n": 0
-},
-{
-"date": "2026-12-17",
-"title": "Village Speakers Toastmasters Meetings",
 "n": 1
 }
 ],
@@ -1858,6 +1858,11 @@
 ],
 "freeside-atlanta": [
 {
+"date": "2026-12-22",
+"title": "Open House!",
+"n": 4
+},
+{
 "date": "2026-12-20",
 "title": "Sewing 101 ($21 with promo code in description)",
 "n": 6
@@ -1900,11 +1905,6 @@
 {
 "date": "2026-12-15",
 "title": "MIG Welding for Beginners",
-"n": 4
-},
-{
-"date": "2026-12-13",
-"title": "Sewing 201: Pants",
 "n": 4
 }
 ],
@@ -2378,6 +2378,11 @@
 ],
 "hustle-in-atlanta-meetup-group": [
 {
+"date": "2026-12-22",
+"title": "Boogie Nights",
+"n": 2
+},
+{
 "date": "2026-12-15",
 "title": "Boogie Nights",
 "n": 2
@@ -2420,11 +2425,6 @@
 {
 "date": "2026-10-23",
 "title": "Friday Night Fever",
-"n": 2
-},
-{
-"date": "2026-10-20",
-"title": "Boogie Nights",
 "n": 2
 }
 ],
@@ -3054,6 +3054,11 @@
 ],
 "north-fultonyoungprofessionalssocialgroup": [
 {
+"date": "2026-12-22",
+"title": "Team Trivia",
+"n": 5
+},
+{
 "date": "2026-12-15",
 "title": "Team Trivia",
 "n": 5
@@ -3097,11 +3102,6 @@
 "date": "2026-10-20",
 "title": "Team Trivia",
 "n": 6
-},
-{
-"date": "2026-10-13",
-"title": "Team Trivia",
-"n": 5
 }
 ],
 "not-your-average-mommies": [
@@ -3158,6 +3158,11 @@
 ],
 "out-about-in-acworth": [
 {
+"date": "2026-12-22",
+"title": "Game Night",
+"n": 7
+},
+{
 "date": "2026-12-17",
 "title": "Christmas 2026 - Dinner & Pet Donations",
 "n": 17
@@ -3201,14 +3206,14 @@
 "date": "2026-11-17",
 "title": "Game Night",
 "n": 5
-},
-{
-"date": "2026-11-12",
-"title": "KB's Grill & Pub - Billiards & Eats",
-"n": 8
 }
 ],
 "outgeorgia": [
+{
+"date": "2026-12-22",
+"title": "OUT at Lunch: Savannah | Latin Chicks",
+"n": 3
+},
 {
 "date": "2026-12-16",
 "title": "Business eXchange Network (BXN): Atlanta",
@@ -3253,11 +3258,6 @@
 "date": "2026-11-24",
 "title": "OUT at Lunch: Savannah | Latin Chicks",
 "n": 9
-},
-{
-"date": "2026-11-18",
-"title": "Business eXchange Network (BXN): Atlanta",
-"n": 3
 }
 ],
 "pydata-atlanta": [
@@ -3626,6 +3626,11 @@
 ],
 "the-blue-ghost-arcade-meetup-group": [
 {
+"date": "2026-12-22",
+"title": "Dungeons and Dragons w/ Shannon",
+"n": 6
+},
+{
 "date": "2026-12-21",
 "title": "Elf Trivia",
 "n": 1
@@ -3668,11 +3673,6 @@
 {
 "date": "2026-12-07",
 "title": "The Grinch Trivia",
-"n": 1
-},
-{
-"date": "2026-12-06",
-"title": "Critical Moves Board Game Club",
 "n": 1
 }
 ],
@@ -3938,6 +3938,11 @@
 ],
 "women-20s-and-30s-north-atlanta": [
 {
+"date": "2026-12-22",
+"title": "Trivia! ",
+"n": 4
+},
+{
 "date": "2026-12-18",
 "title": "Changed Time!-CT Cantina and Taqueria-Dunwoody",
 "n": 5
@@ -3981,11 +3986,6 @@
 "date": "2026-11-21",
 "title": "Time Changed!-Dinner in Dunwoody! (Viceroy Royal Indian Dining)",
 "n": 4
-},
-{
-"date": "2026-11-19",
-"title": "Dinner! Hong Kong Star (East Cobb)",
-"n": 3
 }
 ],
 "women-of-color-workout": [
@@ -4509,6 +4509,11 @@
 }
 ],
 "best-atlanta-spades-players-group": [
+{
+"date": "2026-12-22",
+"title": "Atlanta's spectacular Spades players.",
+"n": 1
+},
 {
 "date": "2026-12-15",
 "title": "Atlanta's spectacular Spades players.",
@@ -5146,6 +5151,26 @@
 ],
 "mocha-girls-read-atlanta": [
 {
+"date": "2026-12-21",
+"title": "Reading Time - Reading Apart Together",
+"n": 0
+},
+{
+"date": "2026-12-19",
+"title": "December Book Club Meeting: In Person ",
+"n": 2
+},
+{
+"date": "2026-12-19",
+"title": "MGR Planning Power Hour",
+"n": 0
+},
+{
+"date": "2026-12-19",
+"title": "Coffee and Create",
+"n": 3
+},
+{
 "date": "2026-12-16",
 "title": "Coloring Books and Conversations",
 "n": 5
@@ -5174,26 +5199,6 @@
 "date": "2026-12-11",
 "title": "(ALL CHAPTERS) Online Book Club Meeting: \"The Joy Luck Club\" by Amy Tan",
 "n": 2
-},
-{
-"date": "2026-12-11",
-"title": "Wreaths at the Historic Hammond House",
-"n": 1
-},
-{
-"date": "2026-12-10",
-"title": "Kick off for Write It Out,Sis",
-"n": 2
-},
-{
-"date": "2026-12-09",
-"title": "Coloring Books and Conversations",
-"n": 4
-},
-{
-"date": "2026-12-07",
-"title": "Reading Time - Reading Apart Together",
-"n": 3
 }
 ],
 "my-favorite-game": [
@@ -5507,6 +5512,11 @@
 ],
 "sonsofpitchesfc": [
 {
+"date": "2026-12-22",
+"title": "SOPFC Tuesday Pickup Soccer",
+"n": 1
+},
+{
 "date": "2026-12-21",
 "title": "SOPFC Monday Pickup Soccer",
 "n": 1
@@ -5549,11 +5559,6 @@
 {
 "date": "2026-12-14",
 "title": "SOPFC Monday Pickup Soccer",
-"n": 1
-},
-{
-"date": "2026-12-13",
-"title": "SOPFC Sunday Pickup Soccer",
 "n": 1
 }
 ],
@@ -6150,12 +6155,12 @@
 {
 "date": "2026-12-20",
 "title": "#LesGoHiking: Les Mingle & Jingle, An Ugly Sweater Party",
-"n": 98
+"n": 97
 },
 {
 "date": "2026-12-19",
 "title": "#LesGoHiking: Homestead Trail (Last Hike of the Year!)",
-"n": 43
+"n": 42
 },
 {
 "date": "2026-12-17",
@@ -7903,6 +7908,11 @@
 ],
 "atlanta-drunken-knitwits": [
 {
+"date": "2026-12-22",
+"title": "Manually made at Manuel's",
+"n": 8
+},
+{
 "date": "2026-12-15",
 "title": "Sceptre? I barely know her!",
 "n": 5
@@ -7946,11 +7956,6 @@
 "date": "2026-10-25",
 "title": "Hey, Yarnold! (Atlanta Botanical Gardens",
 "n": 11
-},
-{
-"date": "2026-10-20",
-"title": "Wool and Grace (Brews & Hops)",
-"n": 6
 }
 ],
 "atlanta-lgbtq-hikers": [
@@ -8257,6 +8262,16 @@
 ],
 "atlanta-spanish-english-language-exchange-intercambio": [
 {
+"date": "2026-12-19",
+"title": "Sugar Rush: A European Pastry Adventure – Christmas Edition",
+"n": 13
+},
+{
+"date": "2026-12-19",
+"title": "Language Exchange ",
+"n": 3
+},
+{
 "date": "2026-12-18",
 "title": "Vamos a bailar salsa/Let's go salsa dancing",
 "n": 1
@@ -8295,19 +8310,19 @@
 "date": "2026-11-20",
 "title": "Vamos a bailar salsa/Let's go salsa dancing",
 "n": 3
-},
-{
-"date": "2026-11-14",
-"title": "Language Exchange ",
-"n": 4
-},
-{
-"date": "2026-11-13",
-"title": "Vamos a bailar salsa/Let's go salsa dancing",
-"n": 12
 }
 ],
 "atlantacircleofmen": [
+{
+"date": "2026-12-22",
+"title": "Team Iron  ~ Iron Sharpens Iron",
+"n": 1
+},
+{
+"date": "2026-12-22",
+"title": "Legio of TriQbe Meeting: Bring a $5 Bill (not five $1 bills or a $20)",
+"n": 2
+},
 {
 "date": "2026-12-20",
 "title": "The The Morning Shift",
@@ -8347,16 +8362,6 @@
 "date": "2026-12-06",
 "title": "The The Morning Shift",
 "n": 3
-},
-{
-"date": "2026-12-01",
-"title": "Team Iron  ~ Iron Sharpens Iron",
-"n": 1
-},
-{
-"date": "2026-12-01",
-"title": "Duces Meeting -  Set Your Compass (your Life Compass)",
-"n": 1
 }
 ],
 "gwinnett-harbingers-toastmasters": [
@@ -8465,6 +8470,11 @@
 ],
 "mariettasquaremu": [
 {
+"date": "2026-12-22",
+"title": "It's A Wonderful Life movie at the Strand",
+"n": 6
+},
+{
 "date": "2026-12-19",
 "title": "December Coffee at Cool Beans/Brunch Sat Dec 19 @ 10:10AM",
 "n": 9
@@ -8508,14 +8518,14 @@
 "date": "2026-11-19",
 "title": "Gianni & Mac's Ristorante The Square Thurs Nov 19 6:25 PM",
 "n": 10
-},
-{
-"date": "2026-11-14",
-"title": "Coffee at Cool Beans/Brunch Sat Nov 14 @ 10:10AM",
-"n": 6
 }
 ],
 "atlanta-motorcycle-riders": [
+{
+"date": "2026-12-20",
+"title": "Quick Ride w/ Lunch in Hiawassee",
+"n": 2
+},
 {
 "date": "2026-12-05",
 "title": "Ride to Georgia's Little Grand Canyon (Providence) ",
@@ -8560,11 +8570,6 @@
 "date": "2026-08-22",
 "title": "Bell Mountain Ride",
 "n": 2
-},
-{
-"date": "2026-07-26",
-"title": "Do Over Ride - Lunch in  Hiawassee",
-"n": 7
 }
 ],
 "atlantacircleoffriends": [
@@ -9170,7 +9175,7 @@
 {
 "date": "2026-12-21",
 "title": "NFL Week 15: Pats vs Chiefs, Mon 12/21",
-"n": 2
+"n": 1
 },
 {
 "date": "2026-12-21",
@@ -9220,6 +9225,11 @@
 ],
 "playyourcourt-greater-atlanta-tennis": [
 {
+"date": "2026-12-22",
+"title": "Fun & easy way to play more tennis (please read event description for details)",
+"n": 1
+},
+{
 "date": "2026-12-19",
 "title": "Fun & easy way to play more tennis (please read event description for details)",
 "n": 1
@@ -9261,11 +9271,6 @@
 },
 {
 "date": "2026-12-01",
-"title": "Fun & easy way to play more tennis (please read event description for details)",
-"n": 1
-},
-{
-"date": "2026-11-28",
 "title": "Fun & easy way to play more tennis (please read event description for details)",
 "n": 1
 }
@@ -9527,6 +9532,162 @@
 {
 "date": "2026-10-09",
 "title": "Ose Ifa Prayer & Offerings Ritual",
+"n": 1
+}
+],
+"atl-amc-a-list-squad": [
+{
+"date": "2026-12-21",
+"title": "Avengers Doomsday",
+"n": 4
+},
+{
+"date": "2026-12-12",
+"title": "Club Kid / Violent Night 2 & Lunch @ Muchacho",
+"n": 3
+},
+{
+"date": "2026-11-09",
+"title": "Wild Horse Nine",
+"n": 4
+},
+{
+"date": "2026-11-05",
+"title": "Godzilla Minus Zero",
+"n": 5
+},
+{
+"date": "2026-10-26",
+"title": "Wildwood",
+"n": 4
+},
+{
+"date": "2026-10-23",
+"title": "Clayface + Drinks",
+"n": 3
+},
+{
+"date": "2026-10-19",
+"title": "You Can See Everything",
+"n": 5
+},
+{
+"date": "2026-10-16",
+"title": "Street Fighter + Drinks",
+"n": 7
+},
+{
+"date": "2026-10-10",
+"title": "Digger/ Primetime/ The Social Reckoning",
+"n": 2
+},
+{
+"date": "2026-09-18",
+"title": "RESIDENT EVIL - Plaza Theatre Event",
+"n": 4
+}
+],
+"desiconnections": [
+{
+"date": "2026-12-20",
+"title": "Chattahoochee River Loop - Sunday Hike & Brunch",
+"n": 6
+},
+{
+"date": "2026-12-11",
+"title": "A DESI DECEMBER – BOLLYWOOD NIGHT WITH DJ TEJAS FROM INDIA ",
+"n": 3
+},
+{
+"date": "2026-11-15",
+"title": "PAGALPAN ON WHEELS 🚌🎶 -11-15",
+"n": 5
+},
+{
+"date": "2026-10-23",
+"title": "👑 THE GOLD BALL 👑 DIWALI AFFAIR • BOLLYWOOD NIGHT 10-23 -FREE ENTRY ",
+"n": 5
+},
+{
+"date": "2026-10-10",
+"title": "Game Show Battle!!",
+"n": 5
+},
+{
+"date": "2026-09-25",
+"title": "COMEDY + BOLLYWOOD NIGHT - FREE ENTRY ",
+"n": 6
+},
+{
+"date": "2026-09-12",
+"title": "Oktoberfest Opening Weekend!",
+"n": 4
+},
+{
+"date": "2026-09-05",
+"title": "AWARAPAN —  BOLLYWOOD AFTER DARK 🌙 -FREE ENTRY -SEP 5TH",
+"n": 2
+},
+{
+"date": "2026-08-15",
+"title": " DJ SHADOW DUBAI LIVE IN ATLANTA 🔥-AUGUST 15TH",
+"n": 1
+},
+{
+"date": "2026-07-31",
+"title": "BOLLYWOOD SHOWDOWN NIGHT ✨7-31 - FREE ENTRY ",
+"n": 1
+}
+],
+"spiritual-living-center-of-atl": [
+{
+"date": "2026-12-20",
+"title": "Holiday Service",
+"n": 1
+},
+{
+"date": "2026-12-13",
+"title": "Spiritually Curious",
+"n": 1
+},
+{
+"date": "2026-12-13",
+"title": "Sunday Experience",
+"n": 1
+},
+{
+"date": "2026-12-06",
+"title": "Sunday Experience",
+"n": 1
+},
+{
+"date": "2026-11-29",
+"title": "Sound Bath Experience",
+"n": 6
+},
+{
+"date": "2026-11-22",
+"title": "Game Nite",
+"n": 1
+},
+{
+"date": "2026-11-22",
+"title": "Sunday Experience",
+"n": 1
+},
+{
+"date": "2026-11-20",
+"title": "Wanda Nero Butler Live",
+"n": 1
+},
+{
+"date": "2026-11-15",
+"title": "Ram Dass Meet Up",
+"n": 1
+},
+{
+"date": "2026-11-08",
+"title": "Spiritually Curious",
 "n": 1
 }
 ]
