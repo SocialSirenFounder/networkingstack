@@ -524,7 +524,7 @@
 {
 "date": "2026-12-20",
 "title": "Third Sundays meetup in Tucker",
-"n": 5
+"n": 4
 },
 {
 "date": "2026-12-18",
@@ -932,6 +932,16 @@
 ],
 "atlanta-socializing-women-60-meetup": [
 {
+"date": "2026-12-23",
+"title": "TRIVIA Fun at Hudson Grille",
+"n": 0
+},
+{
+"date": "2026-12-23",
+"title": "Who wants to play Mahjong?",
+"n": 4
+},
+{
 "date": "2026-12-16",
 "title": "TRIVIA Fun at Hudson Grille",
 "n": 1
@@ -970,16 +980,6 @@
 "date": "2026-12-05",
 "title": "Walk through Bethlehem",
 "n": 1
-},
-{
-"date": "2026-12-02",
-"title": "TRIVIA Fun at Hudson Grille",
-"n": 7
-},
-{
-"date": "2026-12-02",
-"title": "Who wants to play Mahjong?",
-"n": 10
 }
 ],
 "atlanta-startup-drinks": [
@@ -1754,6 +1754,21 @@
 ],
 "district-213-toastmasters-meetup": [
 {
+"date": "2026-12-23",
+"title": "Okefenokee Toastmasters Club",
+"n": 1
+},
+{
+"date": "2026-12-23",
+"title": "Okefenokee Toastmasters Club",
+"n": 1
+},
+{
+"date": "2026-12-23",
+"title": "Toastmasters@Emory Weekly Meeting",
+"n": 0
+},
+{
 "date": "2026-12-22",
 "title": "Victorious Voices Toastmasters - You were born with a voice...be victorious!",
 "n": 1
@@ -1786,21 +1801,6 @@
 {
 "date": "2026-12-22",
 "title": "We invite the community to our public speaking and leadership event. Join us!",
-"n": 1
-},
-{
-"date": "2026-12-21",
-"title": "Effective communication is FUN at Savannah Toastmasters Club 705",
-"n": 1
-},
-{
-"date": "2026-12-21",
-"title": "Statesboro Toastmasters; interactive leadership workshop meets on Mondays. ",
-"n": 1
-},
-{
-"date": "2026-12-19",
-"title": "Clarkston Community Toastmasters - Encouraging, Motivating, Inspiring",
 "n": 1
 }
 ],
@@ -1858,6 +1858,21 @@
 ],
 "freeside-atlanta": [
 {
+"date": "2026-12-23",
+"title": "Beginner Fusion 360",
+"n": 2
+},
+{
+"date": "2026-12-23",
+"title": "Intro to Jewelry Smithing",
+"n": 4
+},
+{
+"date": "2026-12-23",
+"title": "Live Demo of the Xtool M2 ",
+"n": 2
+},
+{
 "date": "2026-12-22",
 "title": "Open House!",
 "n": 4
@@ -1890,21 +1905,6 @@
 {
 "date": "2026-12-17",
 "title": "Intro to Jewelry Smithing ($24 with promo code in description)",
-"n": 4
-},
-{
-"date": "2026-12-16",
-"title": "MIG Welding for Beginners",
-"n": 4
-},
-{
-"date": "2026-12-16",
-"title": "Live Demo of the Xtool M2 ",
-"n": 4
-},
-{
-"date": "2026-12-15",
-"title": "MIG Welding for Beginners",
 "n": 4
 }
 ],
@@ -2794,6 +2794,16 @@
 ],
 "metro-atlanta-night-out-30-50": [
 {
+"date": "2026-12-23",
+"title": "Trivia at $3 Cafe!!",
+"n": 3
+},
+{
+"date": "2026-12-16",
+"title": "Trivia at $3 Cafe!!",
+"n": 10
+},
+{
 "date": "2026-12-09",
 "title": "Trivia at $3 Cafe!!",
 "n": 8
@@ -2832,16 +2842,6 @@
 "date": "2026-10-21",
 "title": "Trivia at Hudson Grille",
 "n": 7
-},
-{
-"date": "2026-10-14",
-"title": "Trivia at Hudson Grille",
-"n": 6
-},
-{
-"date": "2026-10-11",
-"title": "Book Club & Brunch 📖🥂🍳 - Daisy Jones by Taylor Jenkins Reid",
-"n": 4
 }
 ],
 "mistaken-identity-2-atlanta": [
@@ -3210,6 +3210,11 @@
 ],
 "outgeorgia": [
 {
+"date": "2026-12-23",
+"title": "Business eXchange Network (BXN): Atlanta",
+"n": 2
+},
+{
 "date": "2026-12-22",
 "title": "OUT at Lunch: Savannah | Latin Chicks",
 "n": 3
@@ -3253,11 +3258,6 @@
 "date": "2026-11-25",
 "title": "Business eXchange Network (BXN): Atlanta",
 "n": 2
-},
-{
-"date": "2026-11-24",
-"title": "OUT at Lunch: Savannah | Latin Chicks",
-"n": 9
 }
 ],
 "pydata-atlanta": [
@@ -3680,7 +3680,7 @@
 {
 "date": "2026-12-19",
 "title": "Walk & Talk About Life's Big Questions",
-"n": 21
+"n": 20
 },
 {
 "date": "2026-12-12",
@@ -3834,6 +3834,16 @@
 ],
 "vsclife": [
 {
+"date": "2026-12-23",
+"title": "Vegan and Friends ",
+"n": 1
+},
+{
+"date": "2026-12-23",
+"title": "The Vegan Social of Atlanta ",
+"n": 1
+},
+{
 "date": "2026-12-20",
 "title": "Virtual Documentary Night: Which Way Home [Voting Night]",
 "n": 2
@@ -3872,16 +3882,6 @@
 "date": "2026-12-02",
 "title": "Vegan and Friends ",
 "n": 2
-},
-{
-"date": "2026-12-02",
-"title": "The Vegan Social of Atlanta ",
-"n": 3
-},
-{
-"date": "2026-11-25",
-"title": "Vegan and Friends ",
-"n": 1
 }
 ],
 "wine-on-wednesday-at-one-stop-wellness": [
@@ -5151,6 +5151,11 @@
 ],
 "mocha-girls-read-atlanta": [
 {
+"date": "2026-12-23",
+"title": "All Chapters FriendsMas: Coloring Books and Conversations",
+"n": 6
+},
+{
 "date": "2026-12-21",
 "title": "Reading Time - Reading Apart Together",
 "n": 0
@@ -5194,11 +5199,6 @@
 "date": "2026-12-12",
 "title": "MGR Planning Power Hour",
 "n": 3
-},
-{
-"date": "2026-12-11",
-"title": "(ALL CHAPTERS) Online Book Club Meeting: \"The Joy Luck Club\" by Amy Tan",
-"n": 2
 }
 ],
 "my-favorite-game": [
@@ -5512,6 +5512,11 @@
 ],
 "sonsofpitchesfc": [
 {
+"date": "2026-12-23",
+"title": "SOPFC Wednesday Pickup Soccer",
+"n": 1
+},
+{
 "date": "2026-12-22",
 "title": "SOPFC Tuesday Pickup Soccer",
 "n": 1
@@ -5554,11 +5559,6 @@
 {
 "date": "2026-12-15",
 "title": "SOPFC Tuesday Pickup Soccer",
-"n": 1
-},
-{
-"date": "2026-12-14",
-"title": "SOPFC Monday Pickup Soccer",
 "n": 1
 }
 ],
@@ -8264,7 +8264,7 @@
 {
 "date": "2026-12-19",
 "title": "Sugar Rush: A European Pastry Adventure – Christmas Edition",
-"n": 13
+"n": 12
 },
 {
 "date": "2026-12-19",
@@ -8472,7 +8472,7 @@
 {
 "date": "2026-12-22",
 "title": "It's A Wonderful Life movie at the Strand",
-"n": 6
+"n": 5
 },
 {
 "date": "2026-12-19",
@@ -9017,6 +9017,11 @@
 ],
 "fellowshipofreason": [
 {
+"date": "2026-12-23",
+"title": "Ancient Greek Language Class",
+"n": 1
+},
+{
 "date": "2026-12-20",
 "title": "FOR Walkers",
 "n": 1
@@ -9060,11 +9065,6 @@
 "date": "2026-11-22",
 "title": "FOR Walkers",
 "n": 1
-},
-{
-"date": "2026-11-18",
-"title": "Ancient Greek Language Class",
-"n": 2
 }
 ],
 "meetup-group-itanqomb": [
@@ -9433,6 +9433,11 @@
 ],
 "atlantareia": [
 {
+"date": "2026-12-23",
+"title": "Property Protege Group (Attend 1st Meeting for FREE)",
+"n": 2
+},
+{
 "date": "2026-12-17",
 "title": "Haves & Wants",
 "n": 3
@@ -9476,14 +9481,14 @@
 "date": "2026-12-01",
 "title": "Mountain REIA",
 "n": 1
-},
-{
-"date": "2026-11-26",
-"title": "Haves & Wants",
-"n": 2
 }
 ],
 "yeyes-botanica-spiritual-empowerment-meetup": [
+{
+"date": "2026-12-23",
+"title": "Ose Ifa Prayer & Offerings Ritual",
+"n": 1
+},
 {
 "date": "2026-12-19",
 "title": "Community Ose Oshun Prayer & Offerings Ritual",
@@ -9526,11 +9531,6 @@
 },
 {
 "date": "2026-10-20",
-"title": "Ose Ifa Prayer & Offerings Ritual",
-"n": 1
-},
-{
-"date": "2026-10-09",
 "title": "Ose Ifa Prayer & Offerings Ritual",
 "n": 1
 }
@@ -9689,6 +9689,162 @@
 "date": "2026-11-08",
 "title": "Spiritually Curious",
 "n": 1
+}
+],
+"brookhaven-indoor-pickleball": [
+{
+"date": "2026-12-23",
+"title": "Beginner Pickleball Lesson",
+"n": 1
+},
+{
+"date": "2026-12-23",
+"title": "Beginner Pickleball Lesson",
+"n": 1
+},
+{
+"date": "2026-12-20",
+"title": "Tactics & Strategy for Intermediate Pickleball (doubles and singles)",
+"n": 1
+},
+{
+"date": "2026-12-20",
+"title": "Briarwood Beginner Pickleball Lesson",
+"n": 1
+},
+{
+"date": "2026-12-16",
+"title": "Beginner Pickleball Lesson",
+"n": 1
+},
+{
+"date": "2026-12-16",
+"title": "Beginner Pickleball Lesson",
+"n": 1
+},
+{
+"date": "2026-12-13",
+"title": "Tactics & Strategy for Intermediate Pickleball (doubles and singles)",
+"n": 1
+},
+{
+"date": "2026-12-13",
+"title": "Briarwood Beginner Pickleball Lesson",
+"n": 1
+},
+{
+"date": "2026-12-09",
+"title": "Beginner Pickleball Lesson",
+"n": 1
+},
+{
+"date": "2026-12-09",
+"title": "Beginner Pickleball Lesson",
+"n": 1
+}
+],
+"social-outdoor-adventures": [
+{
+"date": "2026-12-20",
+"title": "Hike: Simpsonwood Park ",
+"n": 3
+},
+{
+"date": "2026-12-18",
+"title": "HIKE: JONES BRIDGE ",
+"n": 1
+},
+{
+"date": "2026-12-13",
+"title": "Hike: Simpsonwood Park ",
+"n": 2
+},
+{
+"date": "2026-12-12",
+"title": "Play Disc Golf at Wills  Park in Alpharetta",
+"n": 4
+},
+{
+"date": "2026-12-11",
+"title": "HIKE: JONES BRIDGE ",
+"n": 2
+},
+{
+"date": "2026-12-05",
+"title": "Play Disc Golf at Alexander Park in Lawrenceville",
+"n": 4
+},
+{
+"date": "2026-12-04",
+"title": "HIKE: JONES BRIDGE  ",
+"n": 4
+},
+{
+"date": "2026-11-29",
+"title": "Hike: Simpsonwood Park ",
+"n": 9
+},
+{
+"date": "2026-11-28",
+"title": "Play Disc Golf in Peachtree City, Village Green Course",
+"n": 5
+},
+{
+"date": "2026-11-22",
+"title": "Hike: Simpsonwood Park ",
+"n": 5
+}
+],
+"strive-networking": [
+{
+"date": "2026-12-23",
+"title": "General Business Networking - Denver",
+"n": 1
+},
+{
+"date": "2026-12-23",
+"title": "General Business Networking - Oklahoma City",
+"n": 1
+},
+{
+"date": "2026-12-23",
+"title": "General Business Networking - Philly",
+"n": 4
+},
+{
+"date": "2026-12-23",
+"title": "General Business Networking - DC",
+"n": 2
+},
+{
+"date": "2026-12-23",
+"title": "General Business Networking - Tampa",
+"n": 2
+},
+{
+"date": "2026-12-23",
+"title": "General Business Networking - Manchester",
+"n": 1
+},
+{
+"date": "2026-12-16",
+"title": "General Business Networking - Columbia",
+"n": 3
+},
+{
+"date": "2026-12-16",
+"title": "General Business Networking - El Paso",
+"n": 1
+},
+{
+"date": "2026-12-16",
+"title": "General Business Networking - Ft Lauderdale",
+"n": 1
+},
+{
+"date": "2026-12-16",
+"title": "General Business Networking - Columbus",
+"n": 3
 }
 ]
 },
