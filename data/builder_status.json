@@ -1,12 +1,12 @@
 {
- "at": "2026-12-25T16:22-05:00",
+ "at": "2026-12-25T18:21-05:00",
  "window": [
   "2026-12-25",
   "2026-12-31"
  ],
  "inputs": {
-  "collector": 917,
-  "wide pull": 88
+  "collector": 919,
+  "wide pull": 87
  },
  "wide_pull": "not run this hour",
  "instagram_rows": 102,
