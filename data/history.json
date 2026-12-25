@@ -522,6 +522,11 @@
 ],
 "atlanta-board-games-meetup-group": [
 {
+"date": "2026-12-24",
+"title": "Fourth Thursdays 21 AND UP VENUE in Decatur",
+"n": 3
+},
+{
 "date": "2026-12-20",
 "title": "Third Sundays meetup in Tucker",
 "n": 4
@@ -565,11 +570,6 @@
 "date": "2026-11-23",
 "title": "Weekly Board Games Meetup in Dunwoody",
 "n": 7
-},
-{
-"date": "2026-11-20",
-"title": "Board Game Night 3230 Steve Reynolds Blvd in Duluth",
-"n": 3
 }
 ],
 "atlanta-boardgames-conventions-group": [
@@ -1348,6 +1348,11 @@
 ],
 "atlrpg": [
 {
+"date": "2026-12-24",
+"title": "D&D and more at The Independent!",
+"n": 3
+},
+{
 "date": "2026-12-22",
 "title": "D&D and more at Scepter Brewing!",
 "n": 4
@@ -1391,11 +1396,6 @@
 "date": "2026-12-05",
 "title": "Dungeons & Drafts: TTRPG Saturdays",
 "n": 5
-},
-{
-"date": "2026-12-03",
-"title": "D&D and more at The Independent!",
-"n": 3
 }
 ],
 "books-by-the-beltline-book-club": [
@@ -1754,6 +1754,11 @@
 ],
 "district-213-toastmasters-meetup": [
 {
+"date": "2026-12-24",
+"title": "Toastmasters of CENTERVILLE WANTS YOU! Have fun & Improve Your Speaking Skills",
+"n": 0
+},
+{
 "date": "2026-12-23",
 "title": "Okefenokee Toastmasters Club",
 "n": 1
@@ -1796,11 +1801,6 @@
 {
 "date": "2026-12-22",
 "title": "Gain Confidence in Speaking with Athens Toastmasters Club",
-"n": 1
-},
-{
-"date": "2026-12-22",
-"title": "We invite the community to our public speaking and leadership event. Join us!",
 "n": 1
 }
 ],
@@ -2118,6 +2118,11 @@
 ],
 "georgia-eatups-and-meetups": [
 {
+"date": "2026-12-23",
+"title": "Happy Festivus for the Rest of Us @ Moon Indian Cuisine 6:15PM Marietta/Kennesaw",
+"n": 17
+},
+{
 "date": "2026-12-19",
 "title": "Christmas Dinner @ The Copper Jacket Restaurant & Lounge - Governors Gun Club",
 "n": 29
@@ -2161,11 +2166,6 @@
 "date": "2026-11-18",
 "title": "Huey Luey's Acworth - $12.99 Fajitas, $5 16oz Margarita's - 6:15PM",
 "n": 12
-},
-{
-"date": "2026-11-14",
-"title": "Let's unwind @ unWine'd and Tap, Acworth - 7:00PM",
-"n": 11
 }
 ],
 "goombayatlanta": [
@@ -2430,6 +2430,11 @@
 ],
 "intown-atlanta-board-game-monday-night-meetup": [
 {
+"date": "2026-12-21",
+"title": "Monday Night Board Games @ Manuel's Tavern",
+"n": 8
+},
+{
 "date": "2026-12-14",
 "title": "Monday Night Board Games @ Manuel's Tavern",
 "n": 6
@@ -2473,11 +2478,6 @@
 "date": "2026-11-02",
 "title": "Monday Night Board Games @ Manuel's Tavern",
 "n": 7
-},
-{
-"date": "2026-10-26",
-"title": "Monday Night Board Games @ Manuel's Tavern",
-"n": 10
 }
 ],
 "introvert-women-unite": [
@@ -2950,6 +2950,11 @@
 ],
 "needles-in-a-haystack-liberal-minds-in-north-fulton": [
 {
+"date": "2026-12-24",
+"title": "Trivia at Brimstone in Alpharetta/Roswell",
+"n": 1
+},
+{
 "date": "2026-12-21",
 "title": "Trivia Monday at Keegan's in WOODSTOCK",
 "n": 13
@@ -2993,11 +2998,6 @@
 "date": "2026-12-11",
 "title": "Roswell United Methodist Church Holiday Concert",
 "n": 6
-},
-{
-"date": "2026-12-11",
-"title": "[Final Event] Mixed Group Documentary Night: Divided Highways",
-"n": 5
 }
 ],
 "north-atlanta-walks": [
@@ -3210,6 +3210,11 @@
 ],
 "outgeorgia": [
 {
+"date": "2026-12-24",
+"title": "OUT at Lunch: Marietta-Kennesaw",
+"n": 1
+},
+{
 "date": "2026-12-23",
 "title": "Business eXchange Network (BXN): Atlanta",
 "n": 2
@@ -3253,11 +3258,6 @@
 "date": "2026-11-26",
 "title": "OUT at Lunch: Marietta-Kennesaw",
 "n": 1
-},
-{
-"date": "2026-11-25",
-"title": "Business eXchange Network (BXN): Atlanta",
-"n": 2
 }
 ],
 "pydata-atlanta": [
@@ -3418,6 +3418,16 @@
 ],
 "savvy-business-owners-network": [
 {
+"date": "2026-12-24",
+"title": "Haves And Wants - Real Estate Investing Meet-up",
+"n": 1
+},
+{
+"date": "2026-12-24",
+"title": "Haves and Wants - REal Estate Investors MeetUp ",
+"n": 1
+},
+{
 "date": "2026-12-17",
 "title": "Haves And Wants - Real Estate Investing Meet-up",
 "n": 1
@@ -3456,16 +3466,6 @@
 "date": "2026-11-26",
 "title": "Haves and Wants - REal Estate Investors MeetUp ",
 "n": 1
-},
-{
-"date": "2026-11-19",
-"title": "Haves And Wants - Real Estate Investing Meet-up",
-"n": 1
-},
-{
-"date": "2026-11-19",
-"title": "Haves and Wants - REal Estate Investors MeetUp ",
-"n": 2
 }
 ],
 "soft-life-sisterhood-atl": [
@@ -3940,7 +3940,7 @@
 {
 "date": "2026-12-22",
 "title": "Trivia! ",
-"n": 4
+"n": 3
 },
 {
 "date": "2026-12-18",
@@ -5512,6 +5512,11 @@
 ],
 "sonsofpitchesfc": [
 {
+"date": "2026-12-24",
+"title": "SOPFC Thursday Pickup Soccer",
+"n": 1
+},
+{
 "date": "2026-12-23",
 "title": "SOPFC Wednesday Pickup Soccer",
 "n": 1
@@ -5554,11 +5559,6 @@
 {
 "date": "2026-12-16",
 "title": "SOPFC Wednesday Pickup Soccer",
-"n": 1
-},
-{
-"date": "2026-12-15",
-"title": "SOPFC Tuesday Pickup Soccer",
 "n": 1
 }
 ],
@@ -6032,6 +6032,11 @@
 ],
 "atlanta-jugglers-association": [
 {
+"date": "2026-12-24",
+"title": "Atlanta Jugglers Association Weekly Meeting",
+"n": 2
+},
+{
 "date": "2026-12-17",
 "title": "Atlanta Jugglers Association Weekly Meeting",
 "n": 1
@@ -6073,11 +6078,6 @@
 },
 {
 "date": "2026-10-22",
-"title": "Atlanta Jugglers Association Weekly Meeting",
-"n": 1
-},
-{
-"date": "2026-10-15",
 "title": "Atlanta Jugglers Association Weekly Meeting",
 "n": 1
 }
@@ -6950,6 +6950,11 @@
 ],
 "atlanta-lgbt-culture-explorers": [
 {
+"date": "2026-12-19",
+"title": "Y'allmark Christmas (holiday improv) at 7 Stages + dinner at Wisteria",
+"n": 12
+},
+{
 "date": "2026-12-09",
 "title": "Joe Alterman's Holiday Jazz Show at Eddie's Attic",
 "n": 12
@@ -6993,11 +6998,6 @@
 "date": "2026-05-16",
 "title": "Cluedunnit at Out Front Theatre + Dinner at Miller Union",
 "n": 7
-},
-{
-"date": "2026-05-03",
-"title": "Vega Quartet @Emory + brunch beforehand",
-"n": 28
 }
 ],
 "boardgames-in-norcrosspeachtree": [
@@ -8470,6 +8470,11 @@
 ],
 "mariettasquaremu": [
 {
+"date": "2026-12-24",
+"title": "Christmas Eve: Lights of Life",
+"n": 2
+},
+{
 "date": "2026-12-22",
 "title": "It's A Wonderful Life movie at the Strand",
 "n": 5
@@ -8513,11 +8518,6 @@
 "date": "2026-11-21",
 "title": "Coffee at Cool Beans/Brunch Sat Nov 21 @ 10:10AM",
 "n": 8
-},
-{
-"date": "2026-11-19",
-"title": "Gianni & Mac's Ristorante The Square Thurs Nov 19 6:25 PM",
-"n": 10
 }
 ],
 "atlanta-motorcycle-riders": [
@@ -8626,6 +8626,11 @@
 ],
 "christian-social-fellowship": [
 {
+"date": "2026-12-24",
+"title": "Echo: Christmas Eve Service at River Rocks Church!",
+"n": 1
+},
+{
 "date": "2026-12-19",
 "title": "Echo Next Gen & PRIME: Be Nice -- Skate The Ice!",
 "n": 1
@@ -8668,11 +8673,6 @@
 {
 "date": "2026-12-05",
 "title": "Echo PRIME & Next Gen: The Great Christmas Hunt!",
-"n": 2
-},
-{
-"date": "2026-12-05",
-"title": "Echo: Trailblazer Hike to Yonah!",
 "n": 2
 }
 ],
@@ -9225,6 +9225,11 @@
 ],
 "playyourcourt-greater-atlanta-tennis": [
 {
+"date": "2026-12-24",
+"title": "Fun & easy way to play more tennis (please read event description for details)",
+"n": 1
+},
+{
 "date": "2026-12-22",
 "title": "Fun & easy way to play more tennis (please read event description for details)",
 "n": 1
@@ -9266,11 +9271,6 @@
 },
 {
 "date": "2026-12-03",
-"title": "Fun & easy way to play more tennis (please read event description for details)",
-"n": 1
-},
-{
-"date": "2026-12-01",
 "title": "Fun & easy way to play more tennis (please read event description for details)",
 "n": 1
 }
@@ -9433,6 +9433,11 @@
 ],
 "atlantareia": [
 {
+"date": "2026-12-24",
+"title": "Haves & Wants",
+"n": 2
+},
+{
 "date": "2026-12-23",
 "title": "Property Protege Group (Attend 1st Meeting for FREE)",
 "n": 2
@@ -9476,11 +9481,6 @@
 "date": "2026-12-02",
 "title": "Property Protege Group (Attend 1st Meeting for FREE)",
 "n": 2
-},
-{
-"date": "2026-12-01",
-"title": "Mountain REIA",
-"n": 1
 }
 ],
 "yeyes-botanica-spiritual-empowerment-meetup": [
@@ -9591,7 +9591,7 @@
 {
 "date": "2026-12-20",
 "title": "Chattahoochee River Loop - Sunday Hike & Brunch",
-"n": 6
+"n": 5
 },
 {
 "date": "2026-12-11",
@@ -9845,6 +9845,179 @@
 "date": "2026-12-16",
 "title": "General Business Networking - Columbus",
 "n": 3
+}
+],
+"acworth-kennesaw-marietta-gals": [
+{
+"date": "2026-12-06",
+"title": "Christmas Ornament Swap",
+"n": 9
+},
+{
+"date": "2026-11-28",
+"title": "Lunch at Thai Basil",
+"n": 4
+},
+{
+"date": "2026-11-13",
+"title": "Drag Bingo at Atlanta Hard Cider",
+"n": 13
+},
+{
+"date": "2026-11-07",
+"title": "Music Bingo",
+"n": 7
+},
+{
+"date": "2026-10-31",
+"title": "Halloween Brunch",
+"n": 15
+},
+{
+"date": "2026-10-24",
+"title": "Let's go walking!",
+"n": 8
+},
+{
+"date": "2026-10-09",
+"title": "Drag Bingo at Atlanta Hard Cider",
+"n": 12
+},
+{
+"date": "2026-09-26",
+"title": "Let's go walking!",
+"n": 9
+},
+{
+"date": "2026-09-11",
+"title": "Drag Bingo at Atlanta Hard Cider",
+"n": 9
+},
+{
+"date": "2026-08-22",
+"title": "Handmade Harvest Local Artisan Market",
+"n": 6
+}
+],
+"atlanta-mastermind-group": [
+{
+"date": "2026-12-22",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-12-19",
+"title": "❄️ Support Finding Your Person 🍂",
+"n": 1
+},
+{
+"date": "2026-12-15",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-12-08",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-12-01",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-11-28",
+"title": "Cha cha, Salsa & Bachata lesson + Latin dancing @ BigShots Roswell ",
+"n": 1
+},
+{
+"date": "2026-11-24",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-11-17",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-11-10",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-11-07",
+"title": "Tropical Elegance Latin Night Atlanta Cha Cha, Salsa, & Bachata lesson + Party ",
+"n": 1
+}
+],
+"atlanta-singles-20s-40s": [
+{
+"date": "2026-12-22",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-12-19",
+"title": "🍁🔓 Unblock Your Love Life🥶",
+"n": 1
+},
+{
+"date": "2026-12-15",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-12-08",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-12-01",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-11-28",
+"title": "Cha cha, Salsa & Bachata lesson + Latin Night ATL @ Big Shots Roswell ",
+"n": 1
+},
+{
+"date": "2026-11-24",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-11-17",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-11-10",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
+"date": "2026-11-07",
+"title": "Tropical Elegance Latin Night - Cha Cha, Salsa & Bachata Lesson + Party",
+"n": 1
+}
+],
+"mindful-nature-walks-retreats-atlanta": [
+{
+"date": "2026-02-21",
+"title": "One-Day Nature Meditation Retreat (Beginner-Friendly)",
+"n": 1
+},
+{
+"date": "2026-02-21",
+"title": "Wilderness Meditation Retreat: Connect - Create - Curate",
+"n": 1
+},
+{
+"date": "2025-11-15",
+"title": "Mindful Nature Retreat: Meditation, Forest Bathing & Art Healing",
+"n": 4
 }
 ]
 },
