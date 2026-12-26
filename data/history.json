@@ -262,6 +262,11 @@
 ],
 "agguild": [
 {
+"date": "2026-12-25",
+"title": "WE'LL DO IT LIVE!",
+"n": 1
+},
+{
 "date": "2026-12-22",
 "title": "Board Gaming Night",
 "n": 2
@@ -304,11 +309,6 @@
 {
 "date": "2026-12-15",
 "title": "Board Gaming Night",
-"n": 1
-},
-{
-"date": "2026-12-13",
-"title": "D&D 5e Sunday Madness! Tables 2 - NON-AL Legal - Homebrew Stories",
 "n": 1
 }
 ],
@@ -522,9 +522,14 @@
 ],
 "atlanta-board-games-meetup-group": [
 {
+"date": "2026-12-25",
+"title": "CHRISTMAS DAY 21 and Up in Decatur",
+"n": 12
+},
+{
 "date": "2026-12-24",
 "title": "Fourth Thursdays 21 AND UP VENUE in Decatur",
-"n": 3
+"n": 2
 },
 {
 "date": "2026-12-20",
@@ -565,11 +570,6 @@
 "date": "2026-11-26",
 "title": "THANKSGIVING DAY 21 and Up in Decatur",
 "n": 5
-},
-{
-"date": "2026-11-23",
-"title": "Weekly Board Games Meetup in Dunwoody",
-"n": 7
 }
 ],
 "atlanta-boardgames-conventions-group": [
@@ -1556,6 +1556,11 @@
 ],
 "contra-dance": [
 {
+"date": "2026-12-25",
+"title": "Contra Dance with live music - Every Friday night",
+"n": 2
+},
+{
 "date": "2026-12-18",
 "title": "Contra Dance with live music - Every Friday night",
 "n": 2
@@ -1597,11 +1602,6 @@
 },
 {
 "date": "2026-10-23",
-"title": "Contra Dance with live music - Every Friday night",
-"n": 2
-},
-{
-"date": "2026-10-16",
 "title": "Contra Dance with live music - Every Friday night",
 "n": 2
 }
@@ -1910,6 +1910,21 @@
 ],
 "friendshipsandfun": [
 {
+"date": "2026-12-25",
+"title": "Merry Christmas 🎄 ",
+"n": 1
+},
+{
+"date": "2026-12-20",
+"title": "Christmas Market",
+"n": 1
+},
+{
+"date": "2026-12-18",
+"title": "Favorite Things Dinner Party!!",
+"n": 9
+},
+{
 "date": "2026-12-16",
 "title": "Holiday Event!",
 "n": 12
@@ -1943,21 +1958,6 @@
 "date": "2026-12-02",
 "title": "Festive Dinner And Holiday Lights!",
 "n": 8
-},
-{
-"date": "2026-12-01",
-"title": "Outreach Event: Christmas for the young girls at Jesse’s House!",
-"n": 1
-},
-{
-"date": "2026-11-29",
-"title": "Ebeneezer Movie Sunday!",
-"n": 2
-},
-{
-"date": "2026-11-28",
-"title": "Saturday Goat Walk Lanier Lake\n10 am to 12:30",
-"n": 3
 }
 ],
 "gaming-geeks-of-atlanta": [
@@ -2222,6 +2222,11 @@
 ],
 "grown-folks-collective": [
 {
+"date": "2026-12-19",
+"title": "GFC Holiday Karaoke Bingo (30+)",
+"n": 1
+},
+{
 "date": "2026-12-12",
 "title": "Grown Folks Game Night: Last Game Night of 2026 (30+)",
 "n": 1
@@ -2265,11 +2270,6 @@
 "date": "2026-10-17",
 "title": "GFC Karaoke Bingo: 90s & 2000s R&B Edition (30+)",
 "n": 10
-},
-{
-"date": "2026-10-10",
-"title": "Grown Folks Game Night: Spades, Spades & More Spades (30+)",
-"n": 1
 }
 ],
 "hang-out-woodstock": [
@@ -3574,6 +3574,11 @@
 ],
 "terminal-south-social-club": [
 {
+"date": "2026-12-25",
+"title": "Family Game Night ",
+"n": 1
+},
+{
 "date": "2026-12-18",
 "title": "Family Game Night ",
 "n": 2
@@ -3616,11 +3621,6 @@
 {
 "date": "2026-11-20",
 "title": "Family Game Night ",
-"n": 1
-},
-{
-"date": "2026-11-14",
-"title": "Salsa Night at Terminal South",
 "n": 1
 }
 ],
@@ -3680,7 +3680,7 @@
 {
 "date": "2026-12-19",
 "title": "Walk & Talk About Life's Big Questions",
-"n": 20
+"n": 18
 },
 {
 "date": "2026-12-12",
@@ -5512,6 +5512,11 @@
 ],
 "sonsofpitchesfc": [
 {
+"date": "2026-12-25",
+"title": "SOPFC Friday Pickup Soccer",
+"n": 1
+},
+{
 "date": "2026-12-24",
 "title": "SOPFC Thursday Pickup Soccer",
 "n": 1
@@ -5554,11 +5559,6 @@
 {
 "date": "2026-12-17",
 "title": "SOPFC Thursday Pickup Soccer",
-"n": 1
-},
-{
-"date": "2026-12-16",
-"title": "SOPFC Wednesday Pickup Soccer",
 "n": 1
 }
 ],
@@ -9814,7 +9814,7 @@
 {
 "date": "2026-12-23",
 "title": "General Business Networking - DC",
-"n": 2
+"n": 1
 },
 {
 "date": "2026-12-23",
@@ -10018,6 +10018,283 @@
 "date": "2025-11-15",
 "title": "Mindful Nature Retreat: Meditation, Forest Bathing & Art Healing",
 "n": 4
+}
+],
+"ethical-hackers": [
+{
+"date": "2026-12-04",
+"title": "Monthly 2600 Meeting!",
+"n": 5
+},
+{
+"date": "2026-12-01",
+"title": "DefCon North Atlanta (DC770)",
+"n": 2
+},
+{
+"date": "2026-11-06",
+"title": "Monthly 2600 Meeting!",
+"n": 1
+},
+{
+"date": "2026-11-03",
+"title": "DefCon North Atlanta (DC770)",
+"n": 5
+},
+{
+"date": "2026-10-29",
+"title": "CTF 101",
+"n": 8
+},
+{
+"date": "2026-10-06",
+"title": "DefCon North Atlanta (DC770)",
+"n": 2
+},
+{
+"date": "2026-10-02",
+"title": "Monthly 2600 Meeting!",
+"n": 3
+},
+{
+"date": "2026-09-04",
+"title": "Monthly 2600 Meeting!",
+"n": 1
+},
+{
+"date": "2026-09-01",
+"title": "DefCon North Atlanta (DC770)",
+"n": 1
+},
+{
+"date": "2026-08-07",
+"title": "Monthly 2600 Meeting!",
+"n": 6
+}
+],
+"inner-dinner-club-sandy-springs": [
+{
+"date": "2026-05-23",
+"title": "Inner Dinner Club Goes ITP",
+"n": 4
+},
+{
+"date": "2026-04-11",
+"title": "Inner Dinner Club History Live",
+"n": 5
+},
+{
+"date": "2025-12-31",
+"title": "Inner Dinner Club New Year's Eve ",
+"n": 8
+}
+],
+"lilburn-business-association": [
+{
+"date": "2026-12-15",
+"title": "LBA Holiday Party | Mingle & Solve a Mystery",
+"n": 1
+},
+{
+"date": "2026-12-04",
+"title": "LBA Morning Networking - December 4 - IHOP",
+"n": 1
+},
+{
+"date": "2026-12-04",
+"title": "LBA Business Builders Breakfast",
+"n": 2
+},
+{
+"date": "2026-11-06",
+"title": "LBA Business Builders Breakfast",
+"n": 1
+},
+{
+"date": "2026-10-20",
+"title": "LBA Meeting - October 20th - 1910 Public House",
+"n": 1
+},
+{
+"date": "2026-10-02",
+"title": "LBA Morning Networking - October 2 - IHOP",
+"n": 1
+},
+{
+"date": "2026-09-15",
+"title": "REMINDER: New Lunch Location! LBA Meeting - September 15th - Le Sorelle",
+"n": 1
+},
+{
+"date": "2026-09-04",
+"title": "LBA Business Builders Breakfast",
+"n": 2
+},
+{
+"date": "2026-08-18",
+"title": "LBA Meeting - August 18 - Fresca Trattoria",
+"n": 1
+},
+{
+"date": "2026-08-07",
+"title": "LBA Morning Networking - August 7 - IHOP",
+"n": 1
+}
+],
+"the-hiking-league": [
+{
+"date": "2026-12-21",
+"title": "Stone Mountain Sunrise - Winter Solstice",
+"n": 7
+},
+{
+"date": "2026-12-20",
+"title": "Near Arabia Mountain - New Trails!",
+"n": 15
+},
+{
+"date": "2026-12-13",
+"title": "Cochran Mill Park",
+"n": 9
+},
+{
+"date": "2026-12-06",
+"title": "Wilderness Camp < New Trails",
+"n": 8
+},
+{
+"date": "2026-11-29",
+"title": "Tribble Mill Park",
+"n": 15
+},
+{
+"date": "2026-11-26",
+"title": "Thanksgiving Morning at Stone Mountain Cherokee Trail and Connector Trail ",
+"n": 8
+},
+{
+"date": "2026-11-22",
+"title": "Yellow River",
+"n": 14
+},
+{
+"date": "2026-11-15",
+"title": "Fort Yargo - Secret Entrance ",
+"n": 14
+},
+{
+"date": "2026-11-15",
+"title": "Cloudland Canyon - West Rim Loop & Sitton's Gulch Trails",
+"n": 2
+},
+{
+"date": "2026-11-14",
+"title": "Cloudland Canyon - West Rim Loop & Sitton's Gulch Trails",
+"n": 9
+}
+],
+"woodstock-questioners-meetup": [
+{
+"date": "2026-12-20",
+"title": "Annual Christmas Extravaganza!",
+"n": 3
+},
+{
+"date": "2026-12-05",
+"title": "Questions Nobody Can Avoid - Do We Have Free Will?",
+"n": 7
+},
+{
+"date": "2026-11-15",
+"title": "Thought Experiment: The Experiment Machine",
+"n": 1
+},
+{
+"date": "2026-11-07",
+"title": "Questions Nobody Can Avoid - Where Did We Come From?",
+"n": 7
+},
+{
+"date": "2026-10-18",
+"title": "Questions Everyone Must Answer - Where did we come from?",
+"n": 1
+},
+{
+"date": "2026-10-03",
+"title": "Questions Nobody Can Avoid - Can We Be Good Without Religion?",
+"n": 6
+},
+{
+"date": "2026-09-05",
+"title": "Questions Nobody Can Avoid - What Makes Life Worth Living?",
+"n": 6
+},
+{
+"date": "2026-08-16",
+"title": "Questions Nobody Can Avoid - Does it Matter What I Believe?",
+"n": 8
+},
+{
+"date": "2026-08-01",
+"title": "Questions Nobody Can Avoid - Why Do We Long for Justice?",
+"n": 8
+},
+{
+"date": "2026-07-19",
+"title": "Questions Nobody Can Avoid, Pt 2: Are Human Rights Real?",
+"n": 5
+}
+],
+"yolotraveltribe": [
+{
+"date": "2026-12-18",
+"title": "Notting Hill Carnival 2026 🇬🇧🔥",
+"n": 1
+},
+{
+"date": "2026-12-18",
+"title": "Notting Hill Carnival 2026 🇬🇧🔥 $850 pp",
+"n": 1
+},
+{
+"date": "2026-12-04",
+"title": "Notting Hill Carnival 2026 🇬🇧🔥",
+"n": 1
+},
+{
+"date": "2026-12-04",
+"title": "Notting Hill Carnival 2026 🇬🇧🔥 $850 pp",
+"n": 1
+},
+{
+"date": "2026-11-20",
+"title": "Notting Hill Carnival 2026 🇬🇧🔥 $850 pp",
+"n": 1
+},
+{
+"date": "2026-11-20",
+"title": "Notting Hill Carnival 2026 🇬🇧🔥",
+"n": 1
+},
+{
+"date": "2026-11-06",
+"title": "Notting Hill Carnival 2026 🇬🇧🔥 $850 pp",
+"n": 1
+},
+{
+"date": "2026-11-06",
+"title": "Notting Hill Carnival 2026 🇬🇧🔥",
+"n": 1
+},
+{
+"date": "2026-10-23",
+"title": "Notting Hill Carnival 2026 🇬🇧🔥 $850 pp",
+"n": 1
+},
+{
+"date": "2026-10-23",
+"title": "Notting Hill Carnival 2026 🇬🇧🔥",
+"n": 1
 }
 ]
 },
