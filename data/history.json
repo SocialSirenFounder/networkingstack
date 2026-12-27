@@ -1348,6 +1348,11 @@
 ],
 "atlrpg": [
 {
+"date": "2026-12-26",
+"title": "Dungeons & Drafts: TTRPG Saturdays",
+"n": 3
+},
+{
 "date": "2026-12-24",
 "title": "D&D and more at The Independent!",
 "n": 3
@@ -1391,11 +1396,6 @@
 "date": "2026-12-08",
 "title": "D&D and more at Scepter Brewing!",
 "n": 2
-},
-{
-"date": "2026-12-05",
-"title": "Dungeons & Drafts: TTRPG Saturdays",
-"n": 5
 }
 ],
 "books-by-the-beltline-book-club": [
@@ -1754,6 +1754,21 @@
 ],
 "district-213-toastmasters-meetup": [
 {
+"date": "2026-12-26",
+"title": "Join us on a Saturday for encouragement. A place to grow & be enriched.",
+"n": 1
+},
+{
+"date": "2026-12-26",
+"title": "Toastmasters at Strayer Univ in Morrow! Join us the 1st & 3rd Saturday at 9:30am",
+"n": 1
+},
+{
+"date": "2026-12-26",
+"title": "Dogwood Club Weekly Toastmasters Meeting",
+"n": 1
+},
+{
 "date": "2026-12-24",
 "title": "Toastmasters of CENTERVILLE WANTS YOU! Have fun & Improve Your Speaking Skills",
 "n": 0
@@ -1786,21 +1801,6 @@
 {
 "date": "2026-12-22",
 "title": "Welcome to Fairburn Toastmasters! We've been looking for you!",
-"n": 1
-},
-{
-"date": "2026-12-22",
-"title": "Northwords Club Welcomes You!",
-"n": 1
-},
-{
-"date": "2026-12-22",
-"title": "Stonecrest Library Toastmasters Club",
-"n": 1
-},
-{
-"date": "2026-12-22",
-"title": "Gain Confidence in Speaking with Athens Toastmasters Club",
 "n": 1
 }
 ],
@@ -2482,57 +2482,67 @@
 ],
 "introvert-women-unite": [
 {
-"date": "2026-12-15",
-"title": "🎄 Holiday Pajama Pilates: Cozy Moves & Festive Vibes 🧘🏽‍♀️💕(Virtual)",
-"n": 13
+"date": "2026-12-26",
+"title": "🎄🎶 IWU PRESENTS: SILK — A HOLIDAY R&B NIGHT OUT! 🍷✨",
+"n": 2
 },
 {
-"date": "2026-12-14",
+"date": "2026-12-23",
+"title": "🎄🍸 IWU SIP & SLEIGH: Cocktails, Mocktails & Holiday Trivia (Virtual) 🏆Prizes",
+"n": 7
+},
+{
+"date": "2026-12-21",
 "title": "💗 The Self-Love Shift: A Night of Reflection & Reconnection ✨ (Virtual)",
 "n": 1
 },
 {
-"date": "2026-12-13",
-"title": "🥂🎄 IWU HOLIDAY BRUNCH & SHOP: KOCKTAILS, CONNECTIONS & CHRISTMAS FINDS! 💕",
+"date": "2026-12-20",
+"title": "All I Want Is Girlfriend Time: A Holiday Cocktail Night",
+"n": 7
+},
+{
+"date": "2026-12-20",
+"title": "🎄🎨 MERRY MATS: IWU HOLIDAY DOORMAT PARTY! ✨",
 "n": 1
 },
 {
-"date": "2026-12-12",
-"title": "🎄🥂 IWU HOLIDAY HAPPY HOUR ON WHEELS: SIP, SPARKLE & SLEIGH! 🚌✨",
-"n": 1
-},
-{
-"date": "2026-12-12",
-"title": "🎄✨ IWU WINTER WONDERLAND: IGLOO & HOLIDAY CHEER ✨🎄",
+"date": "2026-12-20",
+"title": "🎬⚡ IWU MOVIE & DINE: AVENGERS — DOOMSDAY! 🍿💜",
 "n": 5
 },
 {
-"date": "2026-12-12",
-"title": "💕🥂 MATCHING SETS & MIMOSAS: IWU R&B BRUNCH & BINGO 🎤✨",
-"n": 3
-},
-{
-"date": "2026-12-12",
-"title": "🎄🎂 FROSTED & FABULOUS: IWU HOLIDAY CAKE PAINTING PARTY! 🎨✨",
-"n": 1
-},
-{
-"date": "2026-12-12",
-"title": "💜🍼 IWU CARES: HEARTS & HELPING HANDS — A DAY OF GIVING BACK! 🤲✨",
+"date": "2026-12-19",
+"title": "🎄 IWU: PAJAMAS, PAINT & CHRISTMAS CHEER — A COZY FRIENDSMAS! ☕🎨",
 "n": 4
 },
 {
-"date": "2026-12-12",
-"title": "🍷🎄✨ Holiday Mix Wine Tour | Signature Series ✨🎄🍷",
+"date": "2026-12-19",
+"title": "🎄🍸 IWU PRESENTS: MISTLETOE, MARTINIS & SISTERHOOD! ✨💜",
+"n": 3
+},
+{
+"date": "2026-12-19",
+"title": "🎄🏠 IWU GINGERBREAD DREAMS: A SWEET HOLIDAY ESCAPE! ☕🍬",
 "n": 1
 },
 {
-"date": "2026-12-10",
-"title": "🎄 Scattergories & Holiday Cheer: IWU Virtual Game Night",
-"n": 7
+"date": "2026-12-19",
+"title": "Sisterhood on Set: A Holiday Hangout",
+"n": 1
 }
 ],
 "kick-it-back-20-and-30-somethings": [
+{
+"date": "2026-12-20",
+"title": "BYO Crafternoon in Chamblee",
+"n": 29
+},
+{
+"date": "2026-12-19",
+"title": "Read and Recharge in Roswell",
+"n": 20
+},
 {
 "date": "2026-12-13",
 "title": "Sunday NFL Watch Party in Sandy Springs",
@@ -2541,7 +2551,7 @@
 {
 "date": "2026-12-12",
 "title": "Saturday Sips & Games in Marietta",
-"n": 56
+"n": 54
 },
 {
 "date": "2026-12-05",
@@ -2572,16 +2582,6 @@
 "date": "2026-11-19",
 "title": "Trivia Night in Alpharetta",
 "n": 14
-},
-{
-"date": "2026-11-14",
-"title": "Sandy Springs Saturday Brewery Hangout",
-"n": 38
-},
-{
-"date": "2026-11-10",
-"title": "Music Bingo Night in Dunwoody",
-"n": 12
 }
 ],
 "lets-be-friends-atl": [
@@ -2898,6 +2898,11 @@
 ],
 "natalie-martinez-paragraph-homes-neighborhood-walks-atlanta": [
 {
+"date": "2026-12-12",
+"title": "Old Decatur Historic District + Hot Cocoa, Tea, Coffee at Mark & Laura’s house",
+"n": 20
+},
+{
 "date": "2026-11-07",
 "title": "Reynoldstown Neighborhood Walk",
 "n": 12
@@ -2941,11 +2946,6 @@
 "date": "2026-03-07",
 "title": "Virginia Highland — One of Atlanta's favorite neighborhoods",
 "n": 12
-},
-{
-"date": "2025-11-01",
-"title": "Stroll through the Great Lakes in Decatur",
-"n": 15
 }
 ],
 "needles-in-a-haystack-liberal-minds-in-north-fulton": [
@@ -3678,6 +3678,11 @@
 ],
 "the-board-walks-atlanta": [
 {
+"date": "2026-12-26",
+"title": "Walk & Talk About Life's Big Questions",
+"n": 26
+},
+{
 "date": "2026-12-19",
 "title": "Walk & Talk About Life's Big Questions",
 "n": 18
@@ -3721,11 +3726,6 @@
 "date": "2026-10-24",
 "title": "Walk & Talk About Life's Big Questions",
 "n": 28
-},
-{
-"date": "2026-10-17",
-"title": "Walk & Talk About Life's Big Questions",
-"n": 27
 }
 ],
 "the-open-mind-center-health-wellness": [
@@ -4891,6 +4891,11 @@
 ],
 "georgiaadventurersgroup": [
 {
+"date": "2026-12-16",
+"title": "Weekday Mid-Day Moderate Hike Jones Bridge with optional lunch after",
+"n": 15
+},
+{
 "date": "2026-12-09",
 "title": "CANCELLED: Weekday Mid-Day Moderate Hike Jones Bridge",
 "n": 13
@@ -4934,11 +4939,6 @@
 "date": "2026-11-18",
 "title": "Weekday Mid-Day Moderate Hike Kennesaw Kolbs Farm Loop plus optional lunch after",
 "n": 16
-},
-{
-"date": "2026-11-17",
-"title": "Leisure Stroll,  Leita Thompson Park",
-"n": 10
 }
 ],
 "latenitenetworking": [
@@ -5512,6 +5512,11 @@
 ],
 "sonsofpitchesfc": [
 {
+"date": "2026-12-26",
+"title": "SOPFC Saturday Pickup Soccer",
+"n": 1
+},
+{
 "date": "2026-12-25",
 "title": "SOPFC Friday Pickup Soccer",
 "n": 1
@@ -5554,11 +5559,6 @@
 {
 "date": "2026-12-18",
 "title": "SOPFC Friday Pickup Soccer",
-"n": 1
-},
-{
-"date": "2026-12-17",
-"title": "SOPFC Thursday Pickup Soccer",
 "n": 1
 }
 ],
@@ -5876,6 +5876,11 @@
 ],
 "salsaatlanta": [
 {
+"date": "2026-12-26",
+"title": "Tropical Elegance Saturdays- Cha Cha, Salsa & Bachata lesson + Party @ Big Shots",
+"n": 1
+},
+{
 "date": "2026-12-20",
 "title": "Sunday Havana Nights Latin Night Gwinnett  @ Tony's Peachtree Corners - No Cover",
 "n": 1
@@ -5918,11 +5923,6 @@
 {
 "date": "2026-12-06",
 "title": "Sunday Salsa & Bachata lesson + Party @ Patrones ",
-"n": 1
-},
-{
-"date": "2026-12-06",
-"title": "Sunday Salsa & Bachata class  + Latin Dancing @ La Industria Mexican Grill",
 "n": 1
 }
 ],
@@ -6084,6 +6084,11 @@
 ],
 "dancing4fun": [
 {
+"date": "2026-12-26",
+"title": "Tropical Elegance Sat - Cha Cha, Salsa, Bachata lesson + Party @ Big Shots",
+"n": 1
+},
+{
 "date": "2026-12-20",
 "title": "Naughty or Nice Sunday Havana Nights - NO Cover Charge",
 "n": 1
@@ -6127,11 +6132,6 @@
 "date": "2026-12-05",
 "title": "Tropical Elegance Latin Night @ Caribbean Fiesta",
 "n": 1
-},
-{
-"date": "2026-12-05",
-"title": "2hr Salsa dance Bootcamp - Beginner & Beyond Basic",
-"n": 1
 }
 ],
 "inner-dragon-wisdom": [
@@ -6155,7 +6155,7 @@
 {
 "date": "2026-12-20",
 "title": "#LesGoHiking: Les Mingle & Jingle, An Ugly Sweater Party",
-"n": 97
+"n": 96
 },
 {
 "date": "2026-12-19",
@@ -6846,6 +6846,11 @@
 ],
 "atlanta-internet-marketing": [
 {
+"date": "2026-12-19",
+"title": "The Art of Public Speaking - # 1 SKILL IN AI ERA ",
+"n": 1
+},
+{
 "date": "2026-12-05",
 "title": "The Art of Public Speaking - # 1 SKILL IN AI ERA ",
 "n": 2
@@ -6889,14 +6894,29 @@
 "date": "2026-08-15",
 "title": "The Art of Public Speaking - # 1 SKILL IN AI ERA ",
 "n": 1
-},
-{
-"date": "2026-08-01",
-"title": "SPEAK with CONFIDENCE!",
-"n": 1
 }
 ],
 "atlanta-joie-de-vivre": [
+{
+"date": "2026-12-23",
+"title": "Alliance Française Members Weekly Conversation (High Intermediate/Advanced)",
+"n": 1
+},
+{
+"date": "2026-12-23",
+"title": "Bordeaux French-English Conversation Exchange- on Zoom! (Intermediate/Advanced)",
+"n": 4
+},
+{
+"date": "2026-12-20",
+"title": "Bordeaux French-English Conversation Exchange- on Zoom! (Intermediate/Advanced)",
+"n": 9
+},
+{
+"date": "2026-12-19",
+"title": "French Conversation at the Kennestone Panera with the Cobb French Meetup",
+"n": 10
+},
 {
 "date": "2026-12-16",
 "title": "Alliance Française Members Weekly Conversation (High Intermediate/Advanced)",
@@ -6926,26 +6946,6 @@
 "date": "2026-12-06",
 "title": "Bordeaux French-English Conversation Exchange- on Zoom! (Intermediate/Advanced)",
 "n": 6
-},
-{
-"date": "2026-12-05",
-"title": "French Conversation at the Kennestone Panera with the Cobb French Meetup",
-"n": 5
-},
-{
-"date": "2026-12-02",
-"title": "Alliance Française Members Weekly Conversation (High Intermediate/Advanced)",
-"n": 3
-},
-{
-"date": "2026-12-02",
-"title": "Bordeaux French-English Conversation Exchange- on Zoom! (Intermediate/Advanced)",
-"n": 4
-},
-{
-"date": "2026-11-29",
-"title": "Bordeaux French-English Conversation Exchange- on Zoom! (Intermediate/Advanced)",
-"n": 10
 }
 ],
 "atlanta-lgbt-culture-explorers": [
@@ -7002,6 +7002,16 @@
 ],
 "boardgames-in-norcrosspeachtree": [
 {
+"date": "2026-12-26",
+"title": "Boardgames In Norcross/Peachtree Corners at The Tavern @ Medlock",
+"n": 5
+},
+{
+"date": "2026-12-19",
+"title": "Boardgames In Norcross/Peachtree Corners at The Tavern @ Medlock",
+"n": 9
+},
+{
 "date": "2026-12-12",
 "title": "Boardgames In Norcross/Peachtree Corners at The Tavern @ Medlock",
 "n": 10
@@ -7040,16 +7050,6 @@
 "date": "2026-10-24",
 "title": "Boardgames In Norcross/Peachtree Corners at The Tavern @ Medlock",
 "n": 15
-},
-{
-"date": "2026-10-17",
-"title": "Boardgames In Norcross/Peachtree Corners at The Tavern @ Medlock",
-"n": 11
-},
-{
-"date": "2026-10-10",
-"title": "Boardgames In Norcross/Peachtree Corners at The Tavern @ Medlock",
-"n": 13
 }
 ],
 "gaygamers": [
@@ -7314,6 +7314,26 @@
 ],
 "singles-in-the-suburb": [
 {
+"date": "2026-12-26",
+"title": "Tribute to Fania Latin Night - Dance classes + Party ",
+"n": 1
+},
+{
+"date": "2026-12-20",
+"title": "Naughty or Nice Sunday Havana Nights - No Cover Charge",
+"n": 1
+},
+{
+"date": "2026-12-19",
+"title": "❄️End the dating doldrums!",
+"n": 1
+},
+{
+"date": "2026-12-19",
+"title": "Tropical Elegance Saturday - Cha Cha, Salsa, & Bachata lesson + Party ",
+"n": 1
+},
+{
 "date": "2026-12-18",
 "title": "Ugly Christmas Sweater Latin Night Gwinnett",
 "n": 1
@@ -7341,26 +7361,6 @@
 {
 "date": "2026-12-05",
 "title": "Tropical Elegance Latin Night ATL @ Caribbean Fiesta ",
-"n": 1
-},
-{
-"date": "2026-12-05",
-"title": "Salsa dance Boot Camp - Beginner & Beyond Basic",
-"n": 1
-},
-{
-"date": "2026-12-04",
-"title": "Sexy in Red & Black Bailemos Fridays @ Big shots",
-"n": 1
-},
-{
-"date": "2026-11-29",
-"title": "Sunday Havana Nights Latin Night Gwinnett @ La Industria Mexican Grill ",
-"n": 1
-},
-{
-"date": "2026-11-29",
-"title": "Sunday Salsa & Bachata lessons + Latin Night",
 "n": 1
 }
 ],
@@ -7470,6 +7470,11 @@
 ],
 "tedxatlanta-365": [
 {
+"date": "2026-12-19",
+"title": "Get Your Ted Talk Ready!",
+"n": 1
+},
+{
 "date": "2026-12-05",
 "title": "Get Your Ted Talk Ready!",
 "n": 1
@@ -7513,11 +7518,6 @@
 "date": "2026-08-15",
 "title": "The Art of Public Speaking - # 1 SKILL IN AI ERA ",
 "n": 1
-},
-{
-"date": "2026-08-01",
-"title": "Get Your Ted Talk Ready!",
-"n": 2
 }
 ],
 "thirty-fiveup": [
@@ -8574,6 +8574,11 @@
 ],
 "atlantacircleoffriends": [
 {
+"date": "2026-12-25",
+"title": "Christmas Night Board Games and Other Activities in Decatur",
+"n": 5
+},
+{
 "date": "2026-12-19",
 "title": "Ice Skating and Dinner Afterwards in Sandy Springs",
 "n": 1
@@ -8617,11 +8622,6 @@
 "date": "2026-09-04",
 "title": "Peach Crash 2026: Atlanta Bar Crawl",
 "n": 8
-},
-{
-"date": "2026-08-15",
-"title": "Pool Party in Buckhead ",
-"n": 7
 }
 ],
 "christian-social-fellowship": [
@@ -8678,6 +8678,16 @@
 ],
 "fffpf-atlanta": [
 {
+"date": "2026-12-26",
+"title": "Let’s listen to True Crime and Adult Coloring Session",
+"n": 3
+},
+{
+"date": "2026-12-26",
+"title": "☕ SIP & CHAT 🫖",
+"n": 5
+},
+{
 "date": "2026-12-19",
 "title": "Let's Paint and Sip",
 "n": 1
@@ -8716,16 +8726,6 @@
 "date": "2026-12-11",
 "title": "Let’s Make a Holiday Wreath!",
 "n": 1
-},
-{
-"date": "2026-12-06",
-"title": "Create a Hand Knit Yarn Muff",
-"n": 1
-},
-{
-"date": "2026-12-05",
-"title": "Stories, Stars, and S’mores",
-"n": 5
 }
 ],
 "ne-atlanta-social-walkers": [
@@ -10294,6 +10294,162 @@
 {
 "date": "2026-10-23",
 "title": "Notting Hill Carnival 2026 🇬🇧🔥",
+"n": 1
+}
+],
+"meetup-group-wyxsatpn": [
+{
+"date": "2026-12-25",
+"title": "Echo: Christmas Dinner, Trivia & Gift Exchange!",
+"n": 1
+},
+{
+"date": "2026-12-19",
+"title": "Echo Next Gen & PRIME: Be Nice -- Skate The Ice!",
+"n": 2
+},
+{
+"date": "2026-12-13",
+"title": "Echo: Christmas Night of Worship at FBA!",
+"n": 1
+},
+{
+"date": "2026-12-11",
+"title": "Echo: Legendary Night of Lights!",
+"n": 1
+},
+{
+"date": "2026-12-05",
+"title": "Echo PRIME & Next Gen: The Great Christmas Hunt!",
+"n": 5
+},
+{
+"date": "2026-11-27",
+"title": "Echo: OCC Warehouse Packing Party!",
+"n": 1
+},
+{
+"date": "2026-11-26",
+"title": "Echo: Thanksgiving Dinner, Trivia & Fellowship 2026!",
+"n": 1
+},
+{
+"date": "2026-11-20",
+"title": "Echo PRIME & Next Gen: Spiritual Strikes in Cumming!",
+"n": 3
+},
+{
+"date": "2026-11-15",
+"title": "Echo: Operation Christmas Child Shoebox Packing Party!",
+"n": 2
+},
+{
+"date": "2026-11-14",
+"title": "Echo: The Great Guess-Off at First Baptist Atlanta!",
+"n": 3
+}
+],
+"outworlders": [
+{
+"date": "2026-12-20",
+"title": "Regular Business Meeting",
+"n": 3
+},
+{
+"date": "2026-12-05",
+"title": "OutWorlders Game Night",
+"n": 35
+},
+{
+"date": "2026-11-24",
+"title": "Virtual Game Night",
+"n": 8
+},
+{
+"date": "2026-11-15",
+"title": "Regular Business Meeting",
+"n": 3
+},
+{
+"date": "2026-11-07",
+"title": "OutWorlders Game Day",
+"n": 10
+},
+{
+"date": "2026-10-27",
+"title": "Virtual Game Night",
+"n": 6
+},
+{
+"date": "2026-10-18",
+"title": "Regular Business Meeting",
+"n": 3
+},
+{
+"date": "2026-10-17",
+"title": "Bonus Game Day",
+"n": 8
+},
+{
+"date": "2026-10-03",
+"title": "OutWorlders Game Day",
+"n": 32
+},
+{
+"date": "2026-09-29",
+"title": "Virtual Game Night",
+"n": 2
+}
+],
+"roswell-energy-healing": [
+{
+"date": "2026-12-26",
+"title": "End of Year Cacao Ceremony & Sound Bath",
+"n": 3
+},
+{
+"date": "2026-12-21",
+"title": "Winter Solstice: Return of the Light Ceremony & Sound Bath",
+"n": 1
+},
+{
+"date": "2026-12-20",
+"title": "Shamanic Healing Circle",
+"n": 1
+},
+{
+"date": "2026-12-15",
+"title": "Elemental and Mystical Wisdom",
+"n": 1
+},
+{
+"date": "2026-12-13",
+"title": "Shamanic Drumming Journey",
+"n": 1
+},
+{
+"date": "2026-12-13",
+"title": "Conscious Dance – Dancing Freedom",
+"n": 1
+},
+{
+"date": "2026-12-12",
+"title": "12/12 Portal Activation Sound Bath",
+"n": 1
+},
+{
+"date": "2026-12-10",
+"title": "Awaken Your Inner Knowing – Part 2",
+"n": 1
+},
+{
+"date": "2026-12-08",
+"title": "Qigong Flow",
+"n": 1
+},
+{
+"date": "2026-12-07",
+"title": "Ugly Christmas Sweater Contest!",
 "n": 1
 }
 ]
