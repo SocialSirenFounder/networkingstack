@@ -1,5 +1,5 @@
 {
- "at": "2026-12-30T14:24-05:00",
+ "at": "2026-12-30T15:20-05:00",
  "window": [
   "2026-12-30",
   "2027-01-05"
@@ -8,7 +8,7 @@
   "collector": 1083,
   "wide pull": 90
  },
- "wide_pull": "total 160 {'luma': 25, 'meetup': 135}",
+ "wide_pull": "not run this hour",
  "instagram_rows": 146,
  "instagram_sheet_read": true,
  "rooms": 246,
