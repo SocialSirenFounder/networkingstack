@@ -262,6 +262,11 @@
 ],
 "agguild": [
 {
+"date": "2026-12-29",
+"title": "Board Gaming Night",
+"n": 2
+},
+{
 "date": "2026-12-27",
 "title": "D&D 5e Sunday Madness! Tables 2 - NON-AL Legal - Homebrew Stories",
 "n": 1
@@ -304,11 +309,6 @@
 {
 "date": "2026-12-19",
 "title": "RPG Crate day!",
-"n": 1
-},
-{
-"date": "2026-12-18",
-"title": "WE'LL DO IT LIVE!",
 "n": 1
 }
 ],
@@ -932,6 +932,11 @@
 ],
 "atlanta-socializing-women-60-meetup": [
 {
+"date": "2026-12-29",
+"title": "Brunch at Egg Harbor Cafe in Decatur",
+"n": 8
+},
+{
 "date": "2026-12-28",
 "title": "JUST FOR FUN Book Club",
 "n": 4
@@ -975,11 +980,6 @@
 "date": "2026-12-08",
 "title": "Empty Nesters Yesteryear - Caro Claire Burke",
 "n": 9
-},
-{
-"date": "2026-12-06",
-"title": "Love/Sick",
-"n": 1
 }
 ],
 "atlanta-startup-drinks": [
@@ -1348,6 +1348,11 @@
 ],
 "atlrpg": [
 {
+"date": "2026-12-29",
+"title": "D&D and more at Scepter Brewing!",
+"n": 2
+},
+{
 "date": "2026-12-26",
 "title": "Dungeons & Drafts: TTRPG Saturdays",
 "n": 3
@@ -1391,11 +1396,6 @@
 "date": "2026-12-10",
 "title": "D&D and more at The Independent!",
 "n": 4
-},
-{
-"date": "2026-12-08",
-"title": "D&D and more at Scepter Brewing!",
-"n": 2
 }
 ],
 "books-by-the-beltline-book-club": [
@@ -1754,6 +1754,31 @@
 ],
 "district-213-toastmasters-meetup": [
 {
+"date": "2026-12-29",
+"title": "Toastmaster Tuesdays @ NBBA ",
+"n": 1
+},
+{
+"date": "2026-12-29",
+"title": "Toastmaster Tuesdays @ NBBA ",
+"n": 1
+},
+{
+"date": "2026-12-29",
+"title": "Toastmaster Tuesdays @ NBBA ",
+"n": 1
+},
+{
+"date": "2026-12-29",
+"title": "Gain Confidence in Speaking with Athens Toastmasters Club",
+"n": 1
+},
+{
+"date": "2026-12-29",
+"title": "We invite the community to our public speaking and leadership event. Join us!",
+"n": 1
+},
+{
 "date": "2026-12-28",
 "title": "Effective communication is FUN at Savannah Toastmasters Club 705",
 "n": 1
@@ -1777,34 +1802,29 @@
 "date": "2026-12-26",
 "title": "Dogwood Club Weekly Toastmasters Meeting",
 "n": 1
-},
-{
-"date": "2026-12-24",
-"title": "Toastmasters of CENTERVILLE WANTS YOU! Have fun & Improve Your Speaking Skills",
-"n": 0
-},
-{
-"date": "2026-12-23",
-"title": "Okefenokee Toastmasters Club",
-"n": 1
-},
-{
-"date": "2026-12-23",
-"title": "Okefenokee Toastmasters Club",
-"n": 1
-},
-{
-"date": "2026-12-23",
-"title": "Toastmasters@Emory Weekly Meeting",
-"n": 0
-},
-{
-"date": "2026-12-22",
-"title": "Victorious Voices Toastmasters - You were born with a voice...be victorious!",
-"n": 1
 }
 ],
 "enterprisingnetworkreferralassociates": [
+{
+"date": "2026-12-29",
+"title": "Networking Meeting and Referral Exchange ",
+"n": 4
+},
+{
+"date": "2026-12-29",
+"title": "Networking Meeting and Referral Exchange ",
+"n": 5
+},
+{
+"date": "2026-12-22",
+"title": "Networking Meeting and Referral Exchange ",
+"n": 4
+},
+{
+"date": "2026-12-22",
+"title": "Networking Meeting and Referral Exchange ",
+"n": 5
+},
 {
 "date": "2026-12-15",
 "title": "Networking Meeting and Referral Exchange ",
@@ -1834,26 +1854,6 @@
 "date": "2026-12-01",
 "title": "Networking Meeting and Referral Exchange ",
 "n": 13
-},
-{
-"date": "2026-12-01",
-"title": "Networking Meeting and Referral Exchange ",
-"n": 5
-},
-{
-"date": "2026-11-24",
-"title": "Networking Meeting and Referral Exchange ",
-"n": 5
-},
-{
-"date": "2026-11-24",
-"title": "Networking Meeting and Referral Exchange ",
-"n": 5
-},
-{
-"date": "2026-11-17",
-"title": "Networking Meeting and Referral Exchange ",
-"n": 10
 }
 ],
 "freeside-atlanta": [
@@ -2378,6 +2378,11 @@
 ],
 "hustle-in-atlanta-meetup-group": [
 {
+"date": "2026-12-29",
+"title": "Boogie Nights",
+"n": 2
+},
+{
 "date": "2026-12-22",
 "title": "Boogie Nights",
 "n": 2
@@ -2421,11 +2426,6 @@
 "date": "2026-10-27",
 "title": "Boogie Nights",
 "n": 3
-},
-{
-"date": "2026-10-23",
-"title": "Friday Night Fever",
-"n": 2
 }
 ],
 "intown-atlanta-board-game-monday-night-meetup": [
@@ -3054,6 +3054,11 @@
 ],
 "north-fultonyoungprofessionalssocialgroup": [
 {
+"date": "2026-12-29",
+"title": "Team Trivia",
+"n": 3
+},
+{
 "date": "2026-12-22",
 "title": "Team Trivia",
 "n": 5
@@ -3095,11 +3100,6 @@
 },
 {
 "date": "2026-10-27",
-"title": "Team Trivia",
-"n": 6
-},
-{
-"date": "2026-10-20",
 "title": "Team Trivia",
 "n": 6
 }
@@ -3158,6 +3158,11 @@
 ],
 "out-about-in-acworth": [
 {
+"date": "2026-12-29",
+"title": "Game Night",
+"n": 6
+},
+{
 "date": "2026-12-22",
 "title": "Game Night",
 "n": 7
@@ -3201,11 +3206,6 @@
 "date": "2026-11-19",
 "title": "Dinner at TapTown",
 "n": 7
-},
-{
-"date": "2026-11-17",
-"title": "Game Night",
-"n": 5
 }
 ],
 "outgeorgia": [
@@ -3626,6 +3626,11 @@
 ],
 "the-blue-ghost-arcade-meetup-group": [
 {
+"date": "2026-12-29",
+"title": "Dungeons and Dragons w/ Shannon",
+"n": 7
+},
+{
 "date": "2026-12-27",
 "title": "Beginner D&D - Learn to Play!",
 "n": 4
@@ -3669,18 +3674,13 @@
 "date": "2026-12-11",
 "title": "Karaoke Bingo",
 "n": 1
-},
-{
-"date": "2026-12-10",
-"title": "The Game Awards Watch Party",
-"n": 2
 }
 ],
 "the-board-walks-atlanta": [
 {
 "date": "2026-12-26",
 "title": "Walk & Talk About Life's Big Questions",
-"n": 24
+"n": 23
 },
 {
 "date": "2026-12-19",
@@ -3938,6 +3938,11 @@
 ],
 "women-20s-and-30s-north-atlanta": [
 {
+"date": "2026-12-29",
+"title": "Trivia! ",
+"n": 5
+},
+{
 "date": "2026-12-22",
 "title": "Trivia! ",
 "n": 3
@@ -3981,11 +3986,6 @@
 "date": "2026-11-24",
 "title": "Trivia! ",
 "n": 5
-},
-{
-"date": "2026-11-21",
-"title": "Time Changed!-Dinner in Dunwoody! (Viceroy Royal Indian Dining)",
-"n": 4
 }
 ],
 "women-of-color-workout": [
@@ -4146,6 +4146,26 @@
 ],
 "alpharetta-actors-presenters-meetup-group": [
 {
+"date": "2026-12-28",
+"title": "Multimedia adult class",
+"n": 1
+},
+{
+"date": "2026-12-28",
+"title": "Multimedia adult class",
+"n": 1
+},
+{
+"date": "2026-12-21",
+"title": "Multimedia adult class",
+"n": 1
+},
+{
+"date": "2026-12-21",
+"title": "Multimedia adult class",
+"n": 1
+},
+{
 "date": "2026-12-14",
 "title": "Multimedia adult class",
 "n": 1
@@ -4174,29 +4194,14 @@
 "date": "2026-11-30",
 "title": "Multimedia adult class",
 "n": 1
-},
-{
-"date": "2026-11-23",
-"title": "Multimedia adult class",
-"n": 2
-},
-{
-"date": "2026-11-23",
-"title": "Multimedia adult class",
-"n": 1
-},
-{
-"date": "2026-11-23",
-"title": "Multimedia adult class",
-"n": 1
-},
-{
-"date": "2026-11-16",
-"title": "Multimedia adult class",
-"n": 2
 }
 ],
 "alpharetta-pottery-meetup-group": [
+{
+"date": "2026-12-12",
+"title": "Adult Pottery Event",
+"n": 1
+},
 {
 "date": "2026-12-05",
 "title": "Adult Pottery Event",
@@ -4239,11 +4244,6 @@
 },
 {
 "date": "2026-10-10",
-"title": "Adult Pottery Event",
-"n": 1
-},
-{
-"date": "2026-09-26",
 "title": "Adult Pottery Event",
 "n": 1
 }
@@ -4509,6 +4509,11 @@
 }
 ],
 "best-atlanta-spades-players-group": [
+{
+"date": "2026-12-29",
+"title": "Atlanta's spectacular Spades players.",
+"n": 9
+},
 {
 "date": "2026-12-22",
 "title": "Atlanta's spectacular Spades players.",
@@ -5324,6 +5329,11 @@
 ],
 "real-estate-connections": [
 {
+"date": "2026-12-15",
+"title": "Real Estate Connections",
+"n": 14
+},
+{
 "date": "2026-12-01",
 "title": "Real Estate Connections",
 "n": 10
@@ -5367,11 +5377,6 @@
 "date": "2026-08-04",
 "title": "Real Estate Connections",
 "n": 16
-},
-{
-"date": "2026-07-21",
-"title": "Real Estate Connections",
-"n": 9
 }
 ],
 "roswell-empty-nest-meetup-group": [
@@ -6725,54 +6730,54 @@
 ],
 "atl-ecollective": [
 {
-"date": "2026-12-18",
-"title": "Conscious Connection YouTube Live",
-"n": 3
+"date": "2026-12-29",
+"title": "Is It a Twin Flame, Karmic Relationship or Soulmate?",
+"n": 4
 },
 {
-"date": "2026-12-17",
-"title": "Online Intuition Development Virtual Lab",
-"n": 6
-},
-{
-"date": "2026-12-16",
-"title": "In Person Intuition & Spiritual Development Interactive Lab",
-"n": 8
-},
-{
-"date": "2026-12-15",
+"date": "2026-12-29",
 "title": "Tuesdays Tarot Learn & Practice",
-"n": 3
-},
-{
-"date": "2026-12-13",
-"title": "Sunday E. Sessions | Exploring the Human Design System",
-"n": 5
-},
-{
-"date": "2026-12-13",
-"title": "The Raise Your Vibration Lab | The Science & Energetics of Christhood",
-"n": 2
-},
-{
-"date": "2026-12-13",
-"title": "Chakras Sundays With Baba XL",
-"n": 2
-},
-{
-"date": "2026-12-12",
-"title": "Astral Projection 101: Practical Techniques for Out-of-Body Travel",
-"n": 14
-},
-{
-"date": "2026-12-12",
-"title": "The Raise Your Vibration Symposium",
 "n": 1
 },
 {
-"date": "2026-12-11",
+"date": "2026-12-28",
+"title": "Is It Necessary To Heal Completely Before Entering A New Relationship?",
+"n": 5
+},
+{
+"date": "2026-12-27",
+"title": "The Sunday E. Sessions\n | Presenter: Phoenix the Revelator ",
+"n": 11
+},
+{
+"date": "2026-12-27",
+"title": "Rhythmic Grounding Workshop: The Reset and Replenish Approach",
+"n": 13
+},
+{
+"date": "2026-12-27",
+"title": "The Raise Your Vibration Lab | The Science & Energetics of Christhood",
+"n": 1
+},
+{
+"date": "2026-12-26",
+"title": "The Chakra Energy Healing Circle w/ Lia the Sunstar",
+"n": 1
+},
+{
+"date": "2026-12-26",
+"title": "How To Protect And Bless Your True Name",
+"n": 7
+},
+{
+"date": "2026-12-25",
 "title": "Friday Ground & Flow: Beltline Sessions",
-"n": 4
+"n": 2
+},
+{
+"date": "2026-12-24",
+"title": "Would You Recognize The Person You Have Been Manifesting?",
+"n": 6
 }
 ],
 "atl-zillennial-hangouts": [
@@ -9225,6 +9230,11 @@
 ],
 "playyourcourt-greater-atlanta-tennis": [
 {
+"date": "2026-12-29",
+"title": "Fun & easy way to play more tennis (please read event description for details)",
+"n": 2
+},
+{
 "date": "2026-12-26",
 "title": "Fun & easy way to play more tennis (please read event description for details)",
 "n": 1
@@ -9266,11 +9276,6 @@
 },
 {
 "date": "2026-12-08",
-"title": "Fun & easy way to play more tennis (please read event description for details)",
-"n": 1
-},
-{
-"date": "2026-12-05",
 "title": "Fun & easy way to play more tennis (please read event description for details)",
 "n": 1
 }
@@ -9901,6 +9906,11 @@
 ],
 "atlanta-mastermind-group": [
 {
+"date": "2026-12-29",
+"title": "Laughter yoga free ",
+"n": 1
+},
+{
 "date": "2026-12-22",
 "title": "Laughter yoga free ",
 "n": 1
@@ -9944,14 +9954,14 @@
 "date": "2026-11-10",
 "title": "Laughter yoga free ",
 "n": 1
-},
-{
-"date": "2026-11-07",
-"title": "Tropical Elegance Latin Night Atlanta Cha Cha, Salsa, & Bachata lesson + Party ",
-"n": 1
 }
 ],
 "atlanta-singles-20s-40s": [
+{
+"date": "2026-12-29",
+"title": "Laughter yoga free ",
+"n": 1
+},
 {
 "date": "2026-12-22",
 "title": "Laughter yoga free ",
@@ -9995,11 +10005,6 @@
 {
 "date": "2026-11-10",
 "title": "Laughter yoga free ",
-"n": 1
-},
-{
-"date": "2026-11-07",
-"title": "Tropical Elegance Latin Night - Cha Cha, Salsa & Bachata Lesson + Party",
 "n": 1
 }
 ],
@@ -10197,7 +10202,7 @@
 {
 "date": "2026-12-20",
 "title": "Annual Christmas Extravaganza!",
-"n": 3
+"n": 1
 },
 {
 "date": "2026-12-05",
@@ -10351,6 +10356,11 @@
 ],
 "outworlders": [
 {
+"date": "2026-12-29",
+"title": "Virtual Game Night",
+"n": 3
+},
+{
 "date": "2026-12-20",
 "title": "Regular Business Meeting",
 "n": 3
@@ -10394,14 +10404,14 @@
 "date": "2026-10-03",
 "title": "OutWorlders Game Day",
 "n": 32
-},
-{
-"date": "2026-09-29",
-"title": "Virtual Game Night",
-"n": 2
 }
 ],
 "roswell-energy-healing": [
+{
+"date": "2026-12-29",
+"title": "Qigong Flow",
+"n": 1
+},
 {
 "date": "2026-12-26",
 "title": "End of Year Cacao Ceremony & Sound Bath",
@@ -10445,11 +10455,6 @@
 {
 "date": "2026-12-08",
 "title": "Qigong Flow",
-"n": 1
-},
-{
-"date": "2026-12-07",
-"title": "Ugly Christmas Sweater Contest!",
 "n": 1
 }
 ],
@@ -10507,6 +10512,11 @@
 ],
 "lady-geeks-of-atlanta": [
 {
+"date": "2026-12-29",
+"title": "Online Edition | Anything But Scary Clowns: Seek The Traitor's Son",
+"n": 1
+},
+{
 "date": "2026-12-11",
 "title": "Holiday Karaoke Night",
 "n": 8
@@ -10550,11 +10560,6 @@
 "date": "2026-10-18",
 "title": "Anything But Scary Clowns Book Club: Henry Tudor Must Die",
 "n": 10
-},
-{
-"date": "2026-10-17",
-"title": "Anime Watch Party: Miss Hokusai",
-"n": 3
 }
 ],
 "melanated-kings-in-mindfulness": [
@@ -10659,6 +10664,110 @@
 "date": "2026-04-05",
 "title": "Next Dance Apr 5, 2026 - Lesson Cross-Step Waltz",
 "n": 2
+}
+],
+"atl-jewish-singles": [
+{
+"date": "2026-12-06",
+"title": "OTP Eats",
+"n": 7
+},
+{
+"date": "2026-12-05",
+"title": "White Elephant Hanukkah Party",
+"n": 34
+},
+{
+"date": "2026-12-01",
+"title": "Team Trivia Night",
+"n": 10
+},
+{
+"date": "2026-11-15",
+"title": "ITP Eats",
+"n": 5
+},
+{
+"date": "2026-11-10",
+"title": "Team Trivia Night",
+"n": 10
+},
+{
+"date": "2026-10-31",
+"title": "Halloween Costume & Potluck Party",
+"n": 20
+},
+{
+"date": "2026-10-05",
+"title": "Team Trivia Night",
+"n": 11
+},
+{
+"date": "2026-09-21",
+"title": "Yom Kippur Break Fast Pot Luck",
+"n": 6
+},
+{
+"date": "2026-09-12",
+"title": "Rosh Hashanah Pot Luck Dinner",
+"n": 21
+},
+{
+"date": "2026-09-09",
+"title": "NFL 2026 Season Opener",
+"n": 4
+}
+],
+"east-atlanta-spanish": [
+{
+"date": "2026-12-22",
+"title": "East Atlanta Spanish Club",
+"n": 12
+},
+{
+"date": "2026-12-08",
+"title": "East Atlanta Spanish Club",
+"n": 43
+},
+{
+"date": "2026-11-24",
+"title": "East Atlanta Spanish Club",
+"n": 19
+},
+{
+"date": "2026-11-10",
+"title": "East Atlanta Spanish Club",
+"n": 15
+},
+{
+"date": "2026-10-27",
+"title": "East Atlanta Spanish Club",
+"n": 31
+},
+{
+"date": "2026-10-13",
+"title": "East Atlanta Spanish Club",
+"n": 22
+},
+{
+"date": "2026-09-29",
+"title": "East Atlanta Spanish Club",
+"n": 33
+},
+{
+"date": "2026-09-15",
+"title": "East Atlanta Spanish Club",
+"n": 40
+},
+{
+"date": "2026-09-01",
+"title": "East Atlanta Spanish Club",
+"n": 37
+},
+{
+"date": "2026-08-18",
+"title": "East Atlanta Spanish Club",
+"n": 44
 }
 ]
 },
