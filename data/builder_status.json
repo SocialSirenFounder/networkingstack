@@ -1,11 +1,11 @@
 {
- "at": "2026-12-31T15:20-05:00",
+ "at": "2026-12-31T16:20-05:00",
  "window": [
   "2026-12-31",
   "2027-01-06"
  ],
  "inputs": {
-  "collector": 1135,
+  "collector": 1137,
   "wide pull": 86
  },
  "wide_pull": "not run this hour",
