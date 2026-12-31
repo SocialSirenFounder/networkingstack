@@ -2,6 +2,21 @@
 "meetup_groups": {
 "575-social": [
 {
+"date": "2026-12-29",
+"title": "Dinner at Rally Point Grill/PLEASE NOTE DATE CHANGE",
+"n": 10
+},
+{
+"date": "2026-12-15",
+"title": "Hibachi night at Volcano",
+"n": 10
+},
+{
+"date": "2026-12-08",
+"title": "Dinner at Three Dollar Cafe",
+"n": 12
+},
+{
 "date": "2026-12-05",
 "title": "Season's 52 Perimeter",
 "n": 6
@@ -35,21 +50,6 @@
 "date": "2026-10-28",
 "title": "Hacienda Vieja",
 "n": 16
-},
-{
-"date": "2026-10-24",
-"title": "Dinner @ Seed (limited seating)",
-"n": 12
-},
-{
-"date": "2026-10-20",
-"title": " Dinner at Taco Mac",
-"n": 11
-},
-{
-"date": "2026-10-15",
-"title": "🪦Capturing the Spirit of Oakland Cemetery Halloween Tour - $53.50",
-"n": 1
 }
 ],
 "aaii-atlanta": [
@@ -262,6 +262,11 @@
 ],
 "agguild": [
 {
+"date": "2026-12-30",
+"title": "Castles & Crusades (Greyhawk)",
+"n": 1
+},
+{
 "date": "2026-12-29",
 "title": "Board Gaming Night",
 "n": 2
@@ -305,11 +310,6 @@
 "date": "2026-12-19",
 "title": "Greyhawk Adventures (5.5e /AD&D 2e)",
 "n": 3
-},
-{
-"date": "2026-12-19",
-"title": "RPG Crate day!",
-"n": 1
 }
 ],
 "ai-ship-and-social": [
@@ -712,6 +712,11 @@
 ],
 "atlanta-networking-und-business-networking-meetup-group": [
 {
+"date": "2026-12-14",
+"title": "🎄 Atlanta Holiday Business Mixer| Pitches & Networking",
+"n": 2
+},
+{
 "date": "2026-12-13",
 "title": "Atlanta Teens Game Night (Ages 13–17)",
 "n": 1
@@ -755,11 +760,6 @@
 "date": "2026-11-17",
 "title": "MORNING COFEEE MEETUP | Atlanta Homeschool Moms Networking",
 "n": 1
-},
-{
-"date": "2026-11-10",
-"title": "AI, Startups, Investors, Business & Technology: Pitch & Networking Evening",
-"n": 3
 }
 ],
 "atlanta-recruiter-community-arc": [
@@ -932,6 +932,46 @@
 ],
 "atlanta-socializing-women-60-meetup": [
 {
+"date": "2026-12-30",
+"title": "TRIVIA Fun at Hudson Grille",
+"n": 0
+},
+{
+"date": "2026-12-30",
+"title": "Who wants to play Mahjong?",
+"n": 8
+},
+{
+"date": "2026-12-30",
+"title": "Who wants to play Mahjong?",
+"n": 1
+},
+{
+"date": "2026-12-30",
+"title": "Who wants to play Mahjong?",
+"n": 1
+},
+{
+"date": "2026-12-30",
+"title": "Who wants to play Mahjong?",
+"n": 1
+},
+{
+"date": "2026-12-30",
+"title": "Who wants to play Mahjong?",
+"n": 1
+},
+{
+"date": "2026-12-30",
+"title": "Who wants to play Mahjong?",
+"n": 1
+},
+{
+"date": "2026-12-30",
+"title": "Who wants to play Mahjong?",
+"n": 2
+},
+{
 "date": "2026-12-29",
 "title": "Brunch at Egg Harbor Cafe in Decatur",
 "n": 8
@@ -940,46 +980,6 @@
 "date": "2026-12-28",
 "title": "JUST FOR FUN Book Club",
 "n": 4
-},
-{
-"date": "2026-12-23",
-"title": "TRIVIA Fun at Hudson Grille",
-"n": 0
-},
-{
-"date": "2026-12-23",
-"title": "Who wants to play Mahjong?",
-"n": 4
-},
-{
-"date": "2026-12-16",
-"title": "TRIVIA Fun at Hudson Grille",
-"n": 1
-},
-{
-"date": "2026-12-16",
-"title": "Who wants to play Mahjong?",
-"n": 4
-},
-{
-"date": "2026-12-15",
-"title": "INFLECT BOOK CLUB (open to all)",
-"n": 5
-},
-{
-"date": "2026-12-09",
-"title": "TRIVIA Fun at Hudson Grille",
-"n": 2
-},
-{
-"date": "2026-12-09",
-"title": "Who wants to play Mahjong?",
-"n": 12
-},
-{
-"date": "2026-12-08",
-"title": "Empty Nesters Yesteryear - Caro Claire Burke",
-"n": 9
 }
 ],
 "atlanta-startup-drinks": [
@@ -1754,6 +1754,21 @@
 ],
 "district-213-toastmasters-meetup": [
 {
+"date": "2026-12-30",
+"title": "Okefenokee Toastmasters Club",
+"n": 1
+},
+{
+"date": "2026-12-30",
+"title": "Okefenokee Toastmasters Club",
+"n": 1
+},
+{
+"date": "2026-12-30",
+"title": "Toastmasters@Emory Weekly Meeting",
+"n": 0
+},
+{
 "date": "2026-12-29",
 "title": "Toastmaster Tuesdays @ NBBA ",
 "n": 1
@@ -1786,21 +1801,6 @@
 {
 "date": "2026-12-28",
 "title": "Statesboro Toastmasters; interactive leadership workshop meets on Mondays. ",
-"n": 1
-},
-{
-"date": "2026-12-26",
-"title": "Join us on a Saturday for encouragement. A place to grow & be enriched.",
-"n": 1
-},
-{
-"date": "2026-12-26",
-"title": "Toastmasters at Strayer Univ in Morrow! Join us the 1st & 3rd Saturday at 9:30am",
-"n": 1
-},
-{
-"date": "2026-12-26",
-"title": "Dogwood Club Weekly Toastmasters Meeting",
 "n": 1
 }
 ],
@@ -2430,9 +2430,14 @@
 ],
 "intown-atlanta-board-game-monday-night-meetup": [
 {
+"date": "2026-12-28",
+"title": "Monday Night Board Games @ Manuel's Tavern",
+"n": 12
+},
+{
 "date": "2026-12-21",
 "title": "Monday Night Board Games @ Manuel's Tavern",
-"n": 8
+"n": 7
 },
 {
 "date": "2026-12-14",
@@ -2472,11 +2477,6 @@
 {
 "date": "2026-11-05",
 "title": "Heavy Games - Monthly Meetup at Manuel's Tavern",
-"n": 7
-},
-{
-"date": "2026-11-02",
-"title": "Monday Night Board Games @ Manuel's Tavern",
 "n": 7
 }
 ],
@@ -2551,7 +2551,7 @@
 {
 "date": "2026-12-12",
 "title": "Saturday Sips & Games in Marietta",
-"n": 54
+"n": 53
 },
 {
 "date": "2026-12-05",
@@ -2794,6 +2794,11 @@
 ],
 "metro-atlanta-night-out-30-50": [
 {
+"date": "2026-12-30",
+"title": "Trivia at $3 Cafe!!",
+"n": 11
+},
+{
 "date": "2026-12-23",
 "title": "Trivia at $3 Cafe!!",
 "n": 3
@@ -2835,11 +2840,6 @@
 },
 {
 "date": "2026-10-28",
-"title": "Trivia at Hudson Grille",
-"n": 7
-},
-{
-"date": "2026-10-21",
 "title": "Trivia at Hudson Grille",
 "n": 7
 }
@@ -3210,6 +3210,11 @@
 ],
 "outgeorgia": [
 {
+"date": "2026-12-30",
+"title": "Business eXchange Network (BXN): Atlanta",
+"n": 2
+},
+{
 "date": "2026-12-24",
 "title": "OUT at Lunch: Marietta-Kennesaw",
 "n": 1
@@ -3253,11 +3258,6 @@
 "date": "2026-12-02",
 "title": "Business eXchange Network (BXN): Atlanta",
 "n": 3
-},
-{
-"date": "2026-11-26",
-"title": "OUT at Lunch: Marietta-Kennesaw",
-"n": 1
 }
 ],
 "pydata-atlanta": [
@@ -3522,6 +3522,16 @@
 ],
 "spark-a-philosophical-discussion-group": [
 {
+"date": "2026-12-20",
+"title": "Logical Fallacies - Part 1 of 2",
+"n": 14
+},
+{
+"date": "2026-12-11",
+"title": "Spark Social - Monday Night Brewery - The Grove",
+"n": 8
+},
+{
 "date": "2026-12-06",
 "title": "Logical Fallacies - Part 1 of 2",
 "n": 7
@@ -3560,16 +3570,6 @@
 "date": "2026-09-27",
 "title": "The Analects of Confucius ",
 "n": 5
-},
-{
-"date": "2026-09-16",
-"title": "Living Well with AI–Exploring Prospects for Human Flourishing",
-"n": 4
-},
-{
-"date": "2026-06-21",
-"title": "SPARK Social!",
-"n": 4
 }
 ],
 "terminal-south-social-club": [
@@ -3626,6 +3626,16 @@
 ],
 "the-blue-ghost-arcade-meetup-group": [
 {
+"date": "2026-12-30",
+"title": "Mario Kart Tournament",
+"n": 4
+},
+{
+"date": "2026-12-30",
+"title": "Golden Tee Club",
+"n": 1
+},
+{
 "date": "2026-12-29",
 "title": "Dungeons and Dragons w/ Shannon",
 "n": 7
@@ -3664,16 +3674,6 @@
 "date": "2026-12-15",
 "title": "Dungeons and Dragons w/ Shannon",
 "n": 5
-},
-{
-"date": "2026-12-14",
-"title": "The Nightmare Before Christmas Trivia",
-"n": 1
-},
-{
-"date": "2026-12-11",
-"title": "Karaoke Bingo",
-"n": 1
 }
 ],
 "the-board-walks-atlanta": [
@@ -3685,7 +3685,7 @@
 {
 "date": "2026-12-19",
 "title": "Walk & Talk About Life's Big Questions",
-"n": 18
+"n": 17
 },
 {
 "date": "2026-12-12",
@@ -3834,6 +3834,16 @@
 ],
 "vsclife": [
 {
+"date": "2026-12-30",
+"title": "Vegan and Friends ",
+"n": 1
+},
+{
+"date": "2026-12-30",
+"title": "The Vegan Social of Atlanta ",
+"n": 1
+},
+{
 "date": "2026-12-23",
 "title": "Vegan and Friends ",
 "n": 1
@@ -3871,16 +3881,6 @@
 {
 "date": "2026-12-09",
 "title": "The Vegan Social of Atlanta ",
-"n": 2
-},
-{
-"date": "2026-12-06",
-"title": "Special Virtual Documentary Night: Aftermath - The Remnants of War",
-"n": 2
-},
-{
-"date": "2026-12-02",
-"title": "Vegan and Friends ",
 "n": 2
 }
 ],
@@ -3990,6 +3990,21 @@
 ],
 "women-of-color-workout": [
 {
+"date": "2026-12-30",
+"title": "🎨 Coloring Books and Conversation (Virtual)",
+"n": 4
+},
+{
+"date": "2026-12-30",
+"title": "Wednesday Zumba Fitness Classes $8",
+"n": 1
+},
+{
+"date": "2026-12-30",
+"title": "AcquaPole ($15)",
+"n": 2
+},
+{
 "date": "2026-12-28",
 "title": "Aqua Zumba ($10)",
 "n": 1
@@ -4022,21 +4037,6 @@
 {
 "date": "2026-12-23",
 "title": "Wednesday Zumba Fitness Classes $8",
-"n": 1
-},
-{
-"date": "2026-12-23",
-"title": "AcquaPole ($15)",
-"n": 1
-},
-{
-"date": "2026-12-21",
-"title": "Aqua Zumba ($10)",
-"n": 1
-},
-{
-"date": "2026-12-20",
-"title": "Sunday Morning Walk",
 "n": 1
 }
 ],
@@ -4512,7 +4512,7 @@
 {
 "date": "2026-12-29",
 "title": "Atlanta's spectacular Spades players.",
-"n": 9
+"n": 6
 },
 {
 "date": "2026-12-22",
@@ -5465,6 +5465,11 @@
 ],
 "shutupandwriteatlanta": [
 {
+"date": "2026-12-30",
+"title": "Shut Up & Write!® Marietta",
+"n": 7
+},
+{
 "date": "2026-12-23",
 "title": "Shut Up & Write!® with Malaika Online (Zoom) ",
 "n": 6
@@ -5508,14 +5513,24 @@
 "date": "2026-12-09",
 "title": "Shut Up & Write!® Marietta",
 "n": 1
-},
-{
-"date": "2026-12-06",
-"title": "Shut Up & Write!® Decatur (Oakview Coffee)",
-"n": 9
 }
 ],
 "sonsofpitchesfc": [
+{
+"date": "2026-12-30",
+"title": "SOPFC Wednesday Pickup Soccer",
+"n": 1
+},
+{
+"date": "2026-12-29",
+"title": "SOPFC Tuesday Pickup Soccer",
+"n": 1
+},
+{
+"date": "2026-12-28",
+"title": "SOPFC Monday Pickup Soccer",
+"n": 1
+},
 {
 "date": "2026-12-27",
 "title": "SOPFC Sunday Pickup Soccer",
@@ -5549,21 +5564,6 @@
 {
 "date": "2026-12-22",
 "title": "SOPFC Tuesday Pickup Soccer",
-"n": 1
-},
-{
-"date": "2026-12-21",
-"title": "SOPFC Monday Pickup Soccer",
-"n": 1
-},
-{
-"date": "2026-12-20",
-"title": "SOPFC Sunday Pickup Soccer",
-"n": 1
-},
-{
-"date": "2026-12-20",
-"title": "SOPFC Sunday Family Pickup",
 "n": 1
 }
 ],
@@ -6903,6 +6903,16 @@
 ],
 "atlanta-joie-de-vivre": [
 {
+"date": "2026-12-30",
+"title": "Alliance Française Members Weekly Conversation (High Intermediate/Advanced)",
+"n": 3
+},
+{
+"date": "2026-12-30",
+"title": "Bordeaux French-English Conversation Exchange- on Zoom! (Intermediate/Advanced)",
+"n": 7
+},
+{
 "date": "2026-12-27",
 "title": "Bordeaux French-English Conversation Exchange- on Zoom! (Intermediate/Advanced)",
 "n": 5
@@ -6941,16 +6951,6 @@
 "date": "2026-12-13",
 "title": "Bordeaux French-English Conversation Exchange- on Zoom! (Intermediate/Advanced)",
 "n": 10
-},
-{
-"date": "2026-12-09",
-"title": "Alliance Française Members Weekly Conversation (High Intermediate/Advanced)",
-"n": 3
-},
-{
-"date": "2026-12-09",
-"title": "Bordeaux French-English Conversation Exchange- on Zoom! (Intermediate/Advanced)",
-"n": 5
 }
 ],
 "atlanta-lgbt-culture-explorers": [
@@ -7371,6 +7371,21 @@
 ],
 "southernaffairs": [
 {
+"date": "2026-12-27",
+"title": "Sunday morning hike",
+"n": 1
+},
+{
+"date": "2026-12-26",
+"title": "Adult Coloring and True Crime",
+"n": 1
+},
+{
+"date": "2026-12-26",
+"title": "Members Meet and Greet",
+"n": 4
+},
+{
 "date": "2026-12-21",
 "title": "💗 The Self-Love Shift: A Night of Reflection & Reconnection ✨ (Virtual)",
 "n": 3
@@ -7404,21 +7419,6 @@
 "date": "2026-12-19",
 "title": "Coffee and Crafts Meet and Greet",
 "n": 4
-},
-{
-"date": "2026-12-18",
-"title": "🎄🎶 JINGLE, MINGLE & BINGO: CHRISTMAS COUNTDOWN! 🎁✨",
-"n": 4
-},
-{
-"date": "2026-12-15",
-"title": "🎄 Holiday Pajama Pilates: Cozy Moves & Festive Vibes 🧘🏽‍♀️💕(Virtual)",
-"n": 12
-},
-{
-"date": "2026-12-14",
-"title": "💗 The Self-Love Shift: A Night of Reflection & Reconnection ✨ (Virtual)",
-"n": 2
 }
 ],
 "spades-in-sandy-springs-ish": [
@@ -7757,6 +7757,11 @@
 ],
 "gamma-in-atlanta": [
 {
+"date": "2026-12-16",
+"title": "GAMMA ATL In Person Meeting",
+"n": 6
+},
+{
 "date": "2026-12-02",
 "title": "GAMMA ATL In Person Meeting",
 "n": 9
@@ -7800,11 +7805,6 @@
 "date": "2026-09-16",
 "title": "GAMMA ATL In Person Meeting",
 "n": 5
-},
-{
-"date": "2026-09-02",
-"title": "GAMMA ATL In Person Meeting",
-"n": 8
 }
 ],
 "inside-atlanta": [
@@ -7861,6 +7861,11 @@
 ],
 "atl-ladies-social": [
 {
+"date": "2026-12-30",
+"title": "🍣 Sushi, Sips & Sisterhood: A Toast to 2027 🥂✨",
+"n": 3
+},
+{
 "date": "2026-12-23",
 "title": "🍸✨Holiday Glamour at Polaris ✨🍸",
 "n": 5
@@ -7903,11 +7908,6 @@
 {
 "date": "2026-12-11",
 "title": "Jingle Bar : Holiday Cocktail Bar 2026",
-"n": 7
-},
-{
-"date": "2026-12-10",
-"title": "🎄✨ A Very Merry Farewell: Christmas Holiday Dinner at Two Urban Licks ✨🎄",
 "n": 6
 }
 ],
@@ -8319,6 +8319,11 @@
 ],
 "atlantacircleofmen": [
 {
+"date": "2026-12-29",
+"title": "Duces Meeting -  Set Your Compass (your Life Compass)",
+"n": 1
+},
+{
 "date": "2026-12-22",
 "title": "Team Iron  ~ Iron Sharpens Iron",
 "n": 1
@@ -8362,11 +8367,6 @@
 "date": "2026-12-08",
 "title": "Team Duces Meeting -  Set Your Compass (your Life Compass)",
 "n": 1
-},
-{
-"date": "2026-12-06",
-"title": "The The Morning Shift",
-"n": 3
 }
 ],
 "gwinnett-harbingers-toastmasters": [
@@ -10768,6 +10768,110 @@
 "date": "2026-08-18",
 "title": "East Atlanta Spanish Club",
 "n": 44
+}
+],
+"atl-tech-meetup": [
+{
+"date": "2026-12-01",
+"title": "Atlanta Tech Meet-Up",
+"n": 77
+},
+{
+"date": "2026-11-03",
+"title": "Atlanta Tech Meet-Up",
+"n": 73
+},
+{
+"date": "2026-10-06",
+"title": "Atlanta Tech Meet-Up",
+"n": 109
+},
+{
+"date": "2026-09-01",
+"title": "Atlanta Tech Meet-Up",
+"n": 18
+},
+{
+"date": "2026-08-04",
+"title": "Atlanta Tech Meet-Up",
+"n": 96
+},
+{
+"date": "2026-07-07",
+"title": "Atlanta Tech Meet-Up",
+"n": 115
+},
+{
+"date": "2026-06-02",
+"title": "Atlanta Tech Meet-Up",
+"n": 117
+},
+{
+"date": "2026-05-05",
+"title": "Atlanta Tech Meet-Up",
+"n": 104
+},
+{
+"date": "2026-04-07",
+"title": "Atlanta Tech Meet-Up",
+"n": 83
+},
+{
+"date": "2026-03-03",
+"title": "Atlanta Tech Meet-Up",
+"n": 2
+}
+],
+"peach-city-sapphics": [
+{
+"date": "2026-12-17",
+"title": "Virtual Watch Party Night: Featuring the Body!",
+"n": 1
+},
+{
+"date": "2026-12-10",
+"title": "Virtual Watch Party Night: Featuring the Body!",
+"n": 5
+},
+{
+"date": "2026-12-09",
+"title": "🎄 Jingle & Mingle: A Sapphic Holiday Party 🎄",
+"n": 12
+},
+{
+"date": "2026-11-22",
+"title": "Peach City Sapphics x PALS Atlanta: Volunteer Day! 🐾",
+"n": 10
+},
+{
+"date": "2026-11-18",
+"title": "PCS Karaoke Night!",
+"n": 18
+},
+{
+"date": "2026-11-07",
+"title": "💃🏾Sapphic Swing Dance Night | Peach City Sapphics x Hot Jam Atlanta💃🏾 ",
+"n": 9
+},
+{
+"date": "2026-10-25",
+"title": "Spooky Craft Night with Queer Craft Night!",
+"n": 16
+},
+{
+"date": "2026-10-17",
+"title": "Sapphic Vehicle Maintenance Workshop 🚗🔧",
+"n": 13
+},
+{
+"date": "2026-10-01",
+"title": "🤠 Queer Line Dancing Night @ The Heretic",
+"n": 44
+},
+{
+"date": "2026-08-29",
+"title": "🌼 Golden Hour: Black Sapphics Flirting in the Park 🌼",
+"n": 43
 }
 ]
 },
